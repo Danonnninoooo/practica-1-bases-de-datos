@@ -14,3 +14,6 @@ services:
       DB_NAME: practica45
       DB_USER: usuario_app_renta
       DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en web/.env}
+      SISMOS_HOST: host.docker.internal
+      SISMOS_PORT: "5433"
+      SISMOS_PASSWORD: ${SISMOS_PASSWORD:-}
