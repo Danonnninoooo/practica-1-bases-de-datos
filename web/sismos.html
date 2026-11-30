@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sismos México | Bases de Datos</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: #f4f6f5; color: #20332d; }
+header { background: #214b40; color: white; padding: 26px 20px; }
+main, .wrap { max-width: 1000px; margin: auto; }
+main { padding: 24px 20px; }
+h1, h2 { margin: 0 0 12px; }
+header p { margin: 0; }
+section { background: white; border: 1px solid #d5dfd9; padding: 22px; margin-bottom: 20px; border-radius: 8px; }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+label { display: grid; gap: 4px; }
+input, button { font: inherit; padding: 9px; border: 1px solid #a2b5ab; border-radius: 4px; }
+button { background: #214b40; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; border-bottom: 1px solid #dce4df; padding: 10px; }
+pre { overflow-x: auto; background: #f4f6f5; padding: 12px; font-size: 13px; }
+a { color: #24634f; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Sismos México</h1><p>Proyecto de Bases de Datos · Consulta del almacén PostgreSQL</p></div></header>
+<main>
+<p><a href="/">Volver a Semanal Autos</a></p>
+<section>
+<h2>Estado de la base de datos</h2>
+<p id="conexion" role="status">Comprobando conexión...</p>
+<p id="inventario"></p>
+</section>
+<section>
+<h2>Consultar sismos</h2>
+<p>Consulta de las observaciones relacionadas con la tabla de hechos del almacén; no representa todos los sismos de los catálogos originales.</p>
+<form id="consulta">
+<label>Año <input name="anio" type="number" min="1900" max="2100" value="2017" required></label>
+<label>Magnitud mínima <input name="magnitud" type="number" min="0" max="10" step="0.1" value="6" required></label>
+<button id="buscar">Consultar PostgreSQL</button>
+</form>
+<p id="mensaje" role="status"></p>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Fecha</th><th>Magnitud</th><th>Profundidad (km)</th><th>Ubicación</th></tr></thead>
+<tbody id="resultados"></tbody>
+</table></div>
+<details><summary>Ver consulta SQL (selección y reunión)</summary>
+<pre>SELECT DISTINCT s.id_sismo, t.fecha, s.magnitud,
+       s.profundidad, s.referencia_de_localizacion
+FROM dim_sismos s
+JOIN fact_impacto_sismos_imputed f ON s.id_sismo = f.id_sismo
+JOIN dim_tiempo t ON t.id_tiempo = f.id_tiempo
+WHERE t.anio = %s AND s.magnitud &gt;= %s
+ORDER BY t.fecha, s.id_sismo
+LIMIT 100;</pre>
+<p>Los parámetros se envían por separado mediante psycopg. El backend añade un conteo de coincidencias antes del límite.</p>
+</details>
+</section>
+<section><h2>Fuente del proyecto</h2>
+<p>Interfaz educativa de consulta construida sobre el almacén del proyecto asignado. Se conserva la autoría original y no se modifican sus tablas.</p>
+<p><a href="https://github.com/gabrielhuav/Seismic_Data_Geosciences">Observatorio original y autoría</a> · <a href="https://github.com/Danonnninoooo/Seismic-Data-Visualization-System">Fork del almacén PostgreSQL</a> · <a href="https://danonnninoooo.github.io/Seismic_Data_Geosciences/">Observatorio completo publicado</a></p>
+</section>
+</main>
+<script>
+const form = document.getElementById("consulta");
+const cuerpo = document.getElementById("resultados");
+const mensaje = document.getElementById("mensaje");
+const buscar = document.getElementById("buscar");
+async function comprobarConexion() {
+    try {
+        const respuesta = await fetch("/api/sismos/health");
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error);
+        document.getElementById("conexion").textContent =
+            "Conectado a PostgreSQL: " + datos.base + " | usuario: " + datos.usuario;
+        document.getElementById("inventario").textContent =
+            datos.sismos.toLocaleString("es-MX") + " registros en dim_sismos · " + datos.zonas + " zonas.";
+    } catch (error) {
+        document.getElementById("conexion").textContent = "Conexión no disponible: " + error.message;
+    }
+}
+async function consultar(evento) {
+    if (evento) evento.preventDefault();
+    buscar.disabled = true;
+    cuerpo.replaceChildren();
+    mensaje.textContent = "Consultando...";
+    try {
+        const parametros = new URLSearchParams(new FormData(form));
+        const respuesta = await fetch("/api/sismos?" + parametros);
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error);
+        for (const sismo of datos.sismos) {
+            const fila = cuerpo.insertRow();
+            for (const valor of [sismo.id_sismo, sismo.fecha, sismo.magnitud, sismo.profundidad, sismo.ubicacion]) {
+                fila.insertCell().textContent = valor ?? "Sin dato";
+            }
+        }
+        mensaje.textContent = "Coincidencias: " + datos.total + ". Mostrando " + datos.sismos.length + " filas.";
+    } catch (error) {
+        mensaje.textContent = error.message;
+    } finally { buscar.disabled = false; }
+}
+form.addEventListener("submit", consultar);
+comprobarConexion();
+consultar();
+</script>
+</body>
+</html>
