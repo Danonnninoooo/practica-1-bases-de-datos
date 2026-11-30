@@ -114,6 +114,28 @@ def health():
         return jsonify({"estado": "error", "mensaje": "No se puede conectar a PostgreSQL."}), 503
 
 
+@app.get("/api/vehiculos")
+def consultar_vehiculos():
+    try:
+        with conectar() as conn, conn.cursor() as cur:
+            cur.execute("""
+                SELECT v.vin, m.marca, m.nombre AS modelo, m.litros_motor,
+                       v.anio, v.color,
+                       CASE WHEN EXISTS (
+                           SELECT 1 FROM contrato c
+                           WHERE c.vin = v.vin AND c.estado = 'VIGENTE'
+                       ) THEN 'Rentado' ELSE 'Sin contrato vigente' END AS estado
+                FROM vehiculo v
+                JOIN modelo m ON m.id_modelo = v.id_modelo
+                ORDER BY m.marca, m.nombre, v.vin
+            """)
+            vehiculos = cur.fetchall()
+        return jsonify({"vehiculos": vehiculos, "total": len(vehiculos)})
+    except (psycopg.Error, OSError, KeyError, ValueError):
+        app.logger.exception("Error al consultar vehículos")
+        return jsonify({"error": "No se pudo consultar la base de datos."}), 503
+
+
 @app.post("/api/clientes")
 def registrar_cliente():
     datos, error = normalizar_y_validar(request.get_json(silent=True))
