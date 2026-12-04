@@ -1,15 +1,16 @@
 """Backend de demostración de Semanal Autos.
 
-La app es intencionalmente LOCAL (http://localhost:8081).
-No publicarla en Internet sin autenticación, HTTPS y protección de datos.
+Demostración local o remota mediante HTTPS y autenticación de acceso.
+Solo se admiten datos ficticios en la demostración.
 """
 
+import hmac
 import os
 import re
 from pathlib import Path
 
 import psycopg
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, Response, jsonify, request, send_file
 from psycopg.errors import CheckViolation, NotNullViolation, UniqueViolation
 from psycopg.rows import dict_row
 
@@ -32,6 +33,45 @@ CAMPOS_OBLIGATORIOS = {
 CAMPOS_OPCIONALES = {"ap_materno": 40}
 
 
+
+def acceso_remoto():
+    return os.getenv("RENDER", "").lower() == "true" or os.getenv("DEMO_ACCESS_REQUIRED") == "1"
+
+
+@app.get("/healthz")
+def healthz():
+    # Render comprueba el proceso, sin exponer registros ni despertar Neon.
+    if acceso_remoto() and not os.getenv("DEMO_PASSWORD"):
+        return "Configuración de acceso pendiente", 503
+    return "ok", 200
+
+
+@app.before_request
+def proteger_demostracion():
+    if not acceso_remoto() or request.endpoint == "healthz":
+        return None
+    clave = os.getenv("DEMO_PASSWORD")
+    if not clave:
+        return "Configuración de acceso pendiente", 503
+    auth = request.authorization
+    usuario = os.getenv("DEMO_USER", "profesor")
+    if (auth and auth.type == "basic" and
+        hmac.compare_digest((auth.username or "").encode(), usuario.encode()) and
+        hmac.compare_digest((auth.password or "").encode(), clave.encode())):
+        return None
+    return Response("Acceso a la demostración escolar requerido.", 401,
+                    {"WWW-Authenticate": 'Basic realm="Semanal Autos", charset="UTF-8"'})
+
+
+@app.after_request
+def proteger_cache(respuesta):
+    if acceso_remoto():
+        respuesta.headers["Cache-Control"] = "no-store"
+        respuesta.headers["X-Content-Type-Options"] = "nosniff"
+        respuesta.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return respuesta
+
+
 def conectar():
     return psycopg.connect(
         host=os.getenv("DB_HOST", "host.docker.internal"),
@@ -39,7 +79,9 @@ def conectar():
         dbname=os.getenv("DB_NAME", "practica45"),
         user=os.getenv("DB_USER", "usuario_app_renta"),
         password=os.environ["DB_PASSWORD"],
-        connect_timeout=5,
+        connect_timeout=10,
+        sslmode=os.getenv("DB_SSLMODE", "prefer"),
+        channel_binding=os.getenv("DB_CHANNEL_BINDING", "prefer"),
         row_factory=dict_row,
     )
 
