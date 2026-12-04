@@ -1,6 +1,15 @@
 # Aplicación web de Semanal Autos — segundo parcial
 
-Esta carpeta implementa el formulario de la portada original (`index.html`) y su conexión **local** con PostgreSQL 16. La aplicación usa Python/Flask y se ejecuta en Docker; **no elimina ni recrea** el contenedor `pg-curso` ni el proyecto de Sismos.
+## Despliegue remoto — 4 de diciembre de 2026
+
+- [Aplicación en Render](https://semanal-autos.onrender.com/): despliegue exitoso, catálogo de 240 vehículos y registro ficticio comprobado en Neon mediante pgAdmin (código 2).
+- Backend Flask en Render, PostgreSQL 16 en Neon, base practica45; conexión con el usuario de aplicación y TLS. Las variables DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, DB_SSLMODE y DB_CHANNEL_BINDING se configuran en Render, junto con DEMO_ACCESS_REQUIRED, DEMO_USER, DEMO_PASSWORD y PORT. No publicar valores secretos.
+- La rama desplegada es rescate-practicas-4-5; Dockerfile: web/Dockerfile, contexto raíz. Health check: /healthz. La autenticación de demostración restringe el acceso; usar solo datos ficticios.
+- Las instrucciones siguientes conservan el montaje local como alternativa. GitHub Pages sigue siendo estático. El alojamiento gratuito puede suspenderse por inactividad; no garantiza ejecución continua. Pendientes: subir capturas remotas y comprobar con Docker detenido.
+
+[Índice de exposición](../exposicion/README.md)
+
+Esta carpeta implementa el formulario de la portada original (`index.html`) y su conexión con PostgreSQL 16. La aplicación usa Python/Flask y se ejecuta en Docker; **no elimina ni recrea** el contenedor `pg-curso` ni el proyecto de Sismos.
 
 ## Antes de empezar
 
@@ -105,11 +114,11 @@ PostgreSQL 16 / practica45
 
 Si falla cualquiera de los dos INSERT, la transacción completa se revierte. El servidor usa `usuario_app_renta`, no `postgres`. El navegador nunca recibe las credenciales.
 
-También existe `GET /api/clientes/<codigo>` para comprobar la fila a través del backend. **Esta versión está prevista exclusivamente para una demostración local**: todavía no implementa autenticación ni medidas necesarias para tratar datos personales en Internet. No debe exponerse a la red pública.
+También existe `GET /api/clientes/<codigo>` para comprobar la fila a través del backend. El montaje local original no se diseñó para datos personales en Internet. La versión remota incorpora autenticación de demostración; tampoco está destinada a datos personales reales.
 
 ## Nota sobre GitHub Pages
 
-GitHub Pages solo publica archivos estáticos: no ejecuta Flask ni se conecta a PostgreSQL. La página publicada conserva el diseño y muestra el formulario, pero el registro solo funciona en la instancia local `http://localhost:8081`. El PDF del segundo parcial permite incluir **instrucciones para ejecutarla localmente**. Si después se necesita un registro público, el backend tendrá que desplegarse en un servidor con HTTPS, autenticación y medidas de privacidad.
+GitHub Pages solo publica archivos estáticos: no ejecuta Flask ni se conecta a PostgreSQL. La página publicada conserva el diseño y muestra el formulario, pero el registro no funciona directamente en GitHub Pages; sí funciona en la instancia local y en el backend remoto de Render. El PDF del segundo parcial permite incluir **instrucciones para ejecutarla localmente**. La demostración remota ya se desplegó con HTTPS y autenticación; no es un servicio de producción para datos personales.
 
 ## Solución de problemas
 

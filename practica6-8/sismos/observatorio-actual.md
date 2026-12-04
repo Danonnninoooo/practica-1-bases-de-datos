@@ -5,7 +5,7 @@
 - [Fork propio](https://github.com/Danonnninoooo/Seismic_Data_Geosciences), derivado de [repositorio original](https://github.com/gabrielhuav/Seismic_Data_Geosciences).
 - [Versión pública original](https://gabrielhuav.github.io/Seismic_Data_Geosciences/).
 - Montaje local comprobado el 24 de noviembre de 2026: http://localhost:8787/; versión visible 2026.11.18.1, cuatro catálogos y 287936 registros fuente (no necesariamente eventos físicos distintos).
-- Publicación del fork propio pendiente de verificación.
+- [Publicación del fork propio en GitHub Pages](https://danonnninoooo.github.io/Seismic_Data_Geosciences/), comprobada y documentada en [evidencia 36](evidencias/36-sismos-github-pages.png).
 
 En CMD, desde una carpeta externa al repositorio de Semanal Autos:
 
@@ -74,7 +74,7 @@ ORDER BY year;
 
 ## Evidencias y límites
 
-Consulta 01 observada el 24 de noviembre de 2026: 10 filas de 2017, 11 ms mostrados por la interfaz (no constituye un benchmark). Consultas 02 y 03 observadas: 10 filas (10 ms) y 9 filas (225 ms), respectivamente. Las evidencias 27–35 y los archivos de exportación quedaron subidos en el commit `ee7eeed`; la comparación con RelaX se verificó. Pendiente publicar el fork propio. Los 10 registros no equivalen necesariamente a diez eventos físicos distintos; el almacén anterior también utilizaba otra cobertura y un JOIN con una tabla de hechos. Los resultados dependerán de los filtros de la instantánea, no del total inicial de registros. Las evidencias del sistema anterior PHP/PostgreSQL se conservan en consultas.md; no son evidencias del nuevo SQLite.
+Consulta 01 observada el 24 de noviembre de 2026: 10 filas de 2017, 11 ms mostrados por la interfaz (no constituye un benchmark). Consultas 02 y 03 observadas: 10 filas (10 ms) y 9 filas (225 ms), respectivamente. Las evidencias 27–35 y los archivos de exportación quedaron subidos en el commit `ee7eeed`; la comparación con RelaX se verificó. El fork propio se publicó posteriormente en GitHub Pages (evidencia 36). Los 10 registros no equivalen necesariamente a diez eventos físicos distintos; el almacén anterior también utilizaba otra cobertura y un JOIN con una tabla de hechos. Los resultados dependerán de los filtros de la instantánea, no del total inicial de registros. Las evidencias del sistema anterior PHP/PostgreSQL se conservan en consultas.md; no son evidencias del nuevo SQLite.
 
 Evidencias de montaje adjuntas en evidencias/: 27-sismos-version-publicada.png, 28-sismos-fork-actualizado.png y 29-sismos-observatorio-local.png.
 
