@@ -1,0 +1,143 @@
+// Semanal Autos | modelo relacional tras migraciones 001 y 002
+// Solo estructura: no contiene datos ni credenciales. DDL SQL es la fuente normativa.
+
+Table cliente {
+  cod_cliente integer [pk, not null, increment]
+  nombre varchar(60) [not null]
+  ap_paterno varchar(40) [not null]
+  ap_materno varchar(40)
+  curp char(18) [not null, unique]
+  correo varchar(100) [not null, unique]
+  calle varchar(80) [not null]
+  colonia varchar(60) [not null]
+  cp char(5) [not null]
+  municipio varchar(60) [not null]
+  cuenta_banco varchar(20)
+}
+
+Table cliente_telefono {
+  cod_cliente int [not null]
+  telefono d_telefono_mx [not null]
+  indexes {
+    (cod_cliente, telefono) [pk]
+  }
+}
+
+Table modelo {
+  id_modelo integer [pk, not null, increment]
+  marca varchar(30) [not null]
+  nombre varchar(30) [not null]
+  litros_motor numeric(2,1)
+  indexes {
+    (marca, nombre, litros_motor) [unique]
+  }
+}
+
+Table vehiculo {
+  vin char(17) [pk, not null]
+  color varchar(20) [not null]
+  anio smallint [not null]
+  id_modelo int [not null]
+}
+
+Table empleado {
+  cod_empleado integer [pk, not null, increment]
+  nombre varchar(60) [not null]
+  ap_paterno varchar(40) [not null]
+  fecha_ingreso date [not null]
+  tipo varchar(15) [not null]
+  indexes {
+    (cod_empleado, tipo) [unique]
+  }
+}
+
+Table mecanico {
+  cod_empleado int [pk, not null]
+  tipo varchar(15) [not null]
+  especialidad varchar(40) [not null]
+  certificacion varchar(60)
+}
+
+Table administrativo {
+  cod_empleado int [pk, not null]
+  tipo varchar(15) [not null]
+  area varchar(40) [not null]
+  turno varchar(10) [not null]
+}
+
+Table contrato {
+  id_contrato integer [pk, not null, increment]
+  cod_cliente int [not null]
+  vin char(17) [not null]
+  fecha_inicio date [not null]
+  pago_semanal d_monto [not null]
+  estado varchar(10) [not null]
+  fecha_cierre date
+}
+
+Table pago_semanal {
+  id_contrato int [not null]
+  num_semana smallint [not null]
+  monto d_monto [not null]
+  fecha date [not null]
+  indexes {
+    (id_contrato, num_semana) [pk]
+  }
+}
+
+Table revision {
+  folio integer [pk, not null, increment]
+  vin char(17) [not null]
+  cod_empleado int [not null]
+  fecha date [not null]
+  calificacion d_calificacion [not null]
+  indicio_reparacion_externa boolean [not null]
+  observaciones text
+  indexes {
+    (vin, fecha) [unique]
+  }
+}
+
+Table inspeccion {
+  folio int [not null]
+  tipo varchar(10) [not null]
+  resultado d_calificacion [not null]
+  detalle text
+  indexes {
+    (folio, tipo) [pk]
+  }
+}
+
+Table refaccion {
+  cod_refaccion integer [pk, not null, increment]
+  nombre varchar(60) [not null, unique]
+  costo numeric(8,2) [not null]
+}
+
+Table reparacion {
+  cod_empleado int [not null]
+  vin char(17) [not null]
+  cod_refaccion int [not null]
+  fecha date [not null]
+  cantidad smallint [not null]
+  costo numeric(8,2) [not null]
+  indexes {
+    (cod_empleado, vin, cod_refaccion, fecha) [pk]
+  }
+}
+
+Ref: cliente_telefono.cod_cliente > cliente.cod_cliente [delete: cascade, update: cascade]
+Ref: vehiculo.id_modelo > modelo.id_modelo [delete: restrict, update: cascade]
+Ref: mecanico.(cod_empleado, tipo) - empleado.(cod_empleado, tipo) [delete: cascade, update: cascade]
+Ref: administrativo.(cod_empleado, tipo) - empleado.(cod_empleado, tipo) [delete: cascade, update: cascade]
+Ref: contrato.cod_cliente > cliente.cod_cliente [delete: restrict, update: cascade]
+Ref: contrato.vin > vehiculo.vin [delete: restrict, update: cascade]
+Ref: pago_semanal.id_contrato > contrato.id_contrato [delete: cascade, update: cascade]
+Ref: revision.vin > vehiculo.vin [delete: restrict, update: cascade]
+Ref: revision.cod_empleado > mecanico.cod_empleado [delete: restrict, update: cascade]
+Ref: inspeccion.folio > revision.folio [delete: cascade, update: cascade]
+Ref: reparacion.cod_empleado > mecanico.cod_empleado [delete: restrict, update: cascade]
+Ref: reparacion.vin > vehiculo.vin [delete: restrict, update: cascade]
+Ref: reparacion.cod_refaccion > refaccion.cod_refaccion [delete: restrict, update: cascade]
+
+// Nota: los índices únicos parciales de contrato (estado VIGENTE), CHECK, dominios y NULLS NOT DISTINCT se consultan en las migraciones SQL. Los subtipos son disjuntos; la cobertura total es regla del modelo conceptual, no garantizada por estas FK.

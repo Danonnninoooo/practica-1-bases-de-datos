@@ -35,6 +35,10 @@ La aplicación de Autos requiere las credenciales de demostración entregadas po
 | [exposicion](exposicion/) | Índice para la defensa y materiales de exposición. |
 | [entorno](entorno/) | Configuración del entorno Docker local. |
 
+## Modelo relacional actualizado
+
+[Diagrama navegable en GitHub](exposicion/modelo-relacional.md) · [DBML para dbdiagram.io](exposicion/modelo-relacional.dbml) · [Editable draw.io](exposicion/modelo-relacional.drawio). Se conserva el diagrama original como antecedente.
+
 ## Arquitectura y datos
 
 ```text
@@ -70,7 +74,7 @@ La fuente de modelos es NHTSA/vPIC; los vehículos, identificadores y clientes d
 ## Referencias y entrega
 
 - [Manuscrito R3 y dos propuestas de mejora](practica6-8/sismos/manuscrito-r3.md).
-- [Presentación del primer parcial](exposicion/Presentaci%C3%B3n%20Propuesta%20Proyecto%20Corporativo%20Elegante%20Negro_compressed.pdf) y [fichas de artículos](exposicion/fichas-articulos.md).
+- [Presentación del primer parcial](exposicion/presentacion-del-proyecto.pdf) y [fichas de artículos](exposicion/fichas-articulos.md).
 - [Landing original en GitHub Pages](https://danonnninoooo.github.io/practica-1-bases-de-datos/).
 - [Pull Request de integración #9](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/9).
 

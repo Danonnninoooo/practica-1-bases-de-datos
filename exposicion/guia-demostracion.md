@@ -32,7 +32,7 @@ Resultado observado: Chevrolet Aveo, una fila. En [RelaX](https://dbis-uibk.gith
 
 ## Sismos — 5 minutos
 
-Abrir el [mapa rojo](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7.0): se observaron dos sismos. PHP usa pg_connect y consultas parametrizadas. [Conexión y SQL](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/d4608c461eed228b2c3715ae6cc7bce26e3f8dd6/src/sismos.php#L33-L82). La interfaz muestra hasta 500 filas. La capa de población fue retirada de la interfaz; no se borraron las tablas.
+Abrir el [mapa rojo](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7.0): se observaron dos sismos. PHP usa pg_connect y consultas parametrizadas. [Conexión y SQL](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/render-sismos/src/sismos.php#L33-L82). La interfaz muestra hasta 500 filas. La capa de población fue retirada de la interfaz; no se borraron las tablas.
 
 En pgAdmin, conectado a datawarehouse de Neon, demostrar:
 

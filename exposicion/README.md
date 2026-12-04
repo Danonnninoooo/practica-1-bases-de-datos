@@ -18,6 +18,10 @@
 
 Abrir también pgAdmin con ambos servidores registrados. Despertar las instancias gratuitas antes de empezar. No mostrar contraseñas ni datos personales reales.
 
+## Modelo relacional actualizado
+
+[Ver diagrama en GitHub](modelo-relacional.md) · [DBML editable](modelo-relacional.dbml) · [draw.io editable](modelo-relacional.drawio). Basado en las 13 tablas del DDL y las migraciones.
+
 ## 2. ¿Dónde está el código que preguntará el profesor?
 
 | Pregunta | Enlace directo |
@@ -28,9 +32,9 @@ Abrir también pgAdmin con ambos servidores registrados. Despertar las instancia
 | ¿Dónde se consultan los autos? | [GET /api/vehiculos, líneas 159–179](../web/app.py#L159-L179) |
 | ¿Dónde se verifica la conexión? | [GET /api/health, líneas 148–157](../web/app.py#L148-L157) |
 | ¿Dónde se configura Docker de Autos? | [Dockerfile](../web/Dockerfile) · [compose](../web/compose.yaml) · [variables de ejemplo](../web/.env.example) |
-| ¿Dónde se conecta Sismos? | [PHP, líneas 33–50](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/d4608c461eed228b2c3715ae6cc7bce26e3f8dd6/src/sismos.php#L33-L50) |
-| ¿Dónde se realiza la consulta de Sismos? | [PHP, líneas 51–82](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/d4608c461eed228b2c3715ae6cc7bce26e3f8dd6/src/sismos.php#L51-L82) |
-| ¿Dónde se carga el mapa? | [Leaflet, líneas 373–387](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/d4608c461eed228b2c3715ae6cc7bce26e3f8dd6/src/sismos.php#L373-L387) |
+| ¿Dónde se conecta Sismos? | [PHP, líneas 33–50](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/render-sismos/src/sismos.php#L33-L50) |
+| ¿Dónde se realiza la consulta de Sismos? | [PHP, líneas 51–82](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/render-sismos/src/sismos.php#L51-L82) |
+| ¿Dónde se carga el mapa? | [Leaflet, líneas 373–387](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/blob/render-sismos/src/sismos.php#L373-L387) |
 
 ## 3. Material por bloque
 
@@ -44,6 +48,6 @@ Abrir también pgAdmin con ambos servidores registrados. Despertar las instancia
 
 ## 4. Material anterior
 
-[Presentación del primer parcial](Presentaci%C3%B3n%20Propuesta%20Proyecto%20Corporativo%20Elegante%20Negro_compressed.pdf) · [Fichas de artículos](fichas-articulos.md).
+[Presentación del primer parcial](presentacion-del-proyecto.pdf) · [Fichas de artículos](fichas-articulos.md).
 
 La guía de demostración no sustituye la presentación del segundo parcial ni la grabación de respaldo. Prepararlas y comprobarlas antes del turno.
