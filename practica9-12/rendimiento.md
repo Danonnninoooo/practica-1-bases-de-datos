@@ -12,4 +12,18 @@ Las migraciones 005 y 006 crean la tabla y el índice B-tree sobre (color,anio).
 
 ## Resultados medidos
 
-Pendientes de ejecutar. Registrar los planes completos, tiempos de consulta antes/después, cociente tiempo antes / tiempo después, operador utilizado, tamaño del índice y tiempos de INSERT antes/después. Verificar que las filas finales sean 300 000 y que ambas consultas de filtro devuelvan el mismo conteo. El log de terminal es la evidencia primaria.
+La captura 14-rendimiento-indices muestra RENDIMIENTO COMPLETO y los siguientes tiempos reales:
+
+| Medición | Tiempo (ms) | Operador |
+|---|---:|---|
+| Q04 sin índice compuesto | 31.166 | Parallel Seq Scan |
+| Q04 con índice compuesto | 7.697 | Bitmap Index Scan + Bitmap Heap Scan |
+| Filtro por id_modelo | 16.030 | Parallel Seq Scan en vehiculo_rendimiento |
+| INSERT 50 000 sin índice compuesto | 964.967 | — |
+| INSERT 50 000 con índice compuesto | 778.987 | — |
+
+Mejora observada: 31.166 / 7.697 = 4.049 veces; reducción del tiempo 75.30%. El plan con índice muestra 2571 filas. El plan paralelo sin índice muestra 1286 filas por loop (promedio redondeado), por lo que el conteo exacto se debe recuperar de la salida de COUNT(*).
+
+La segunda inserción fue 19.27% más rápida en esta medición. Esto no demuestra que el índice reduzca el costo de escribir: las dos mediciones son secuenciales, con posibles diferencias de caché, limpieza y estado de páginas. Mantener un índice requiere trabajo y espacio adicionales. La consulta por id_modelo no usa el índice compuesto de color y año; sí usa la PK de modelo para resolver su subconsulta.
+
+Pendiente: recuperar bytes y tamaño del índice, conteos inicial/final y coincidencias de ambos filtros, y anexar el log completo con EXPLAIN ANALYZE. No se inventan estos valores.

@@ -15,4 +15,6 @@ Generative AI assisted in drafting code and documentation. Actual results, indiv
 
 - [27 domain SQL queries](consultas.md): all ten categories executed locally; complete output and individual correctness checks pending.
 
-- [Performance benchmark](rendimiento.md): 300,000 synthetic vehicles; EXPLAIN ANALYZE, index size and bulk insertion cost; measurements pending.
+- [Performance benchmark](rendimiento.md): 300,000 synthetic vehicles; EXPLAIN ANALYZE, index size and bulk insertion cost; query plans and timings verified locally; index size and full log pending.
+
+- [Assigned seismic warehouse analytics](sismos.md): three grouped queries with window functions; verification pending.
