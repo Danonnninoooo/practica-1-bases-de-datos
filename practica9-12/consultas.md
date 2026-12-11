@@ -1,6 +1,6 @@
 # Ejercicio 3.1 — Consultas SQL sobre Semanal Autos
 
-Las 27 consultas se ejecutan sobre la carga base reconstruida de `practica912_lab`, antes de archivar pagos. Las preguntas y comprobaciones propuestas se distinguen de los resultados observados, pendientes de ejecución local. El archivo `resultados-consultas.txt` conservará la salida íntegra de psql (incluye cada pregunta y número de filas).
+Las 27 consultas se ejecutan sobre la carga base reconstruida de `practica912_lab`, antes de archivar pagos. La ejecución local terminó con COMMIT y 27 CONSULTAS COMPLETAS. Los conteos Q03–Q27 se transcriben de la captura. Q01–Q02 y los valores completos deben recuperarse del log; las comprobaciones propuestas aún no se han ejecutado todas. El archivo `resultados-consultas.txt` conservará la salida íntegra de psql (incluye cada pregunta y número de filas).
 
 ## Q01. ¿Qué combinaciones de marca y nombre ofrece el catálogo?
 
@@ -12,7 +12,7 @@ SELECT DISTINCT marca,nombre FROM modelo ORDER BY marca,nombre;
 
 **Comprobación propuesta:** Comparar con GROUP BY marca,nombre; no se repite una combinación.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** ejecución terminada; conteo fuera de la captura, pendiente de leer log.
 
 ## Q02. ¿Qué combinaciones de año y color tienen los vehículos?
 
@@ -24,7 +24,7 @@ SELECT DISTINCT anio,color FROM vehiculo ORDER BY anio DESC,color;
 
 **Comprobación propuesta:** Comparar con GROUP BY anio,color; como máximo 7 años por 4 colores.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** ejecución terminada; conteo fuera de la captura, pendiente de leer log.
 
 ## Q03. ¿Qué modelos Chevrolet comienzan con la letra C?
 
@@ -36,7 +36,7 @@ SELECT id_modelo,marca,nombre FROM modelo WHERE marca='Chevrolet' AND nombre LIK
 
 **Comprobación propuesta:** Verificar marca y prefijo en cada fila.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 2 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q04. ¿Qué vehículos de 2020 a 2022 son blancos o azules?
 
@@ -48,7 +48,7 @@ SELECT vin,anio,color FROM vehiculo WHERE anio BETWEEN 2020 AND 2022 AND color I
 
 **Comprobación propuesta:** Comprobar ambos límites inclusivos y los dos colores.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 52 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q05. ¿Qué modelos no tienen cilindrada registrada?
 
@@ -60,7 +60,7 @@ SELECT id_modelo,marca,nombre FROM modelo WHERE litros_motor IS NULL ORDER BY ma
 
 **Comprobación propuesta:** COUNT(*) menos COUNT(litros_motor) debe coincidir con el número de filas.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 5 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q06. ¿Cuánto se cobró y cuál fue el pago promedio, mínimo y máximo?
 
@@ -72,7 +72,7 @@ SELECT COUNT(*) AS pagos,SUM(monto) AS total,ROUND(AVG(monto),2) AS promedio,MIN
 
 **Comprobación propuesta:** 960 pagos; comparar SUM con el total agrupado por contrato. Los montos son NOT NULL.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 1 fila según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q07. ¿Cuántos modelos tienen cilindrada conocida y cuál es su promedio?
 
@@ -84,7 +84,7 @@ SELECT COUNT(*) AS modelos,COUNT(litros_motor) AS conocidos,COUNT(*)-COUNT(litro
 
 **Comprobación propuesta:** COUNT(columna), AVG, MIN y MAX ignoran NULL; conocidos más desconocidos son 73.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 1 fila según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q08. ¿Qué marcas tienen al menos 30 vehículos?
 
@@ -96,7 +96,7 @@ SELECT m.marca,COUNT(*) AS unidades FROM vehiculo v JOIN modelo m USING(id_model
 
 **Comprobación propuesta:** Sumar unidades por marca antes de HAVING y comprobar el umbral.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 4 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q09. ¿Qué contratos tienen al menos 9000 pesos registrados en pagos?
 
@@ -108,7 +108,7 @@ SELECT id_contrato,SUM(monto) AS total FROM pago_semanal GROUP BY id_contrato HA
 
 **Comprobación propuesta:** Cuatro pagos por contrato, cada monto de al menos 2300; WHERE filtra filas, HAVING grupos.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q10. ¿Qué mecánicos realizaron al menos dos revisiones con calificación de 10 o más?
 
@@ -120,7 +120,7 @@ SELECT cod_empleado,COUNT(*) AS revisiones FROM revision WHERE calificacion>=10 
 
 **Comprobación propuesta:** WHERE filtra calificaciones; HAVING exige dos revisiones por mecánico.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 20 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q11. ¿Qué marca y modelo corresponde a cada VIN?
 
@@ -132,7 +132,7 @@ SELECT v.vin,m.marca,m.nombre FROM vehiculo v INNER JOIN modelo m USING(id_model
 
 **Comprobación propuesta:** La FK obligatoria garantiza una coincidencia por vehículo: 240 filas.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q12. ¿Qué vehículos tienen o no contrato vigente?
 
@@ -144,7 +144,7 @@ SELECT v.vin,c.id_contrato AS contrato_vigente FROM vehiculo v LEFT JOIN contrat
 
 **Comprobación propuesta:** 240 filas; 48 con NULL. INNER JOIN perdería esos 48 vehículos.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q13. ¿Qué pares de vehículos comparten modelo y color?
 
@@ -156,7 +156,7 @@ SELECT a.vin AS vin_a,b.vin AS vin_b,a.id_modelo,a.color FROM vehiculo a JOIN ve
 
 **Comprobación propuesta:** La desigualdad evita autopares y pares invertidos; un resultado vacío también es válido.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 0 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q14. ¿Qué contrato, cliente y modelo corresponden a cada renta?
 
@@ -168,7 +168,7 @@ SELECT c.id_contrato,cl.cod_cliente,v.vin,m.marca,m.nombre FROM contrato c JOIN 
 
 **Comprobación propuesta:** Las tres FK obligatorias preservan los 240 contratos.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q15. ¿Qué vehículos tienen revisión o reparación registrada?
 
@@ -180,7 +180,7 @@ SELECT vin FROM revision UNION SELECT vin FROM reparacion ORDER BY vin;
 
 **Comprobación propuesta:** UNION elimina duplicados; comparar con DISTINCT sobre UNION ALL.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q16. ¿Qué vehículos no tienen contrato vigente?
 
@@ -192,7 +192,7 @@ SELECT vin FROM vehiculo EXCEPT SELECT vin FROM contrato WHERE estado='VIGENTE' 
 
 **Comprobación propuesta:** 240 menos 192 vigentes son 48; comparar con LEFT JOIN IS NULL.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 48 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q17. ¿Qué contratos tienen pagos por encima del monto promedio de todos los pagos?
 
@@ -204,7 +204,7 @@ SELECT DISTINCT id_contrato FROM pago_semanal WHERE monto>(SELECT AVG(monto) FRO
 
 **Comprobación propuesta:** La subconsulta escalar devuelve un promedio; cada contrato listado tiene al menos un pago superior.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 96 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q18. ¿Qué vehículos pertenecen a modelos Honda o Toyota?
 
@@ -216,7 +216,7 @@ SELECT vin,id_modelo FROM vehiculo WHERE id_modelo IN (SELECT id_modelo FROM mod
 
 **Comprobación propuesta:** Comparar con JOIN y filtro de marcas.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 66 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q19. ¿Qué refacciones cuestan más que todos los precios de refacciones menores a 200 pesos?
 
@@ -228,7 +228,7 @@ SELECT cod_refaccion,nombre,costo FROM refaccion WHERE costo>ALL (SELECT costo F
 
 **Comprobación propuesta:** Comparar con el máximo del conjunto de referencia, que no es vacío en la carga.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 192 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q20. ¿Cuál es el promedio del total pagado por contrato?
 
@@ -240,7 +240,7 @@ SELECT ROUND(AVG(t.total),2) AS promedio_por_contrato FROM (SELECT id_contrato,S
 
 **Comprobación propuesta:** Comparar SUM de todos los pagos dividido entre el número de contratos con pagos.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 1 fila según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q21. ¿Cuántos modelos distintos de cada marca están representados en la flota?
 
@@ -252,7 +252,7 @@ SELECT t.marca,COUNT(*) AS modelos_en_flota FROM (SELECT DISTINCT m.marca,m.id_m
 
 **Comprobación propuesta:** Comparar COUNT(DISTINCT m.id_modelo) por marca.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 8 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q22. ¿Qué vehículos tienen indicios de reparación externa en alguna revisión?
 
@@ -264,7 +264,7 @@ SELECT v.vin FROM vehiculo v WHERE EXISTS (SELECT 1 FROM revision r WHERE r.vin=
 
 **Comprobación propuesta:** Comparar con DISTINCT vin de revision filtrada por el indicador.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 18 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q23. ¿Qué vehículos carecen de una revisión registrada?
 
@@ -276,7 +276,7 @@ SELECT v.vin FROM vehiculo v WHERE NOT EXISTS (SELECT 1 FROM revision r WHERE r.
 
 **Comprobación propuesta:** En la carga inicial todos tienen revisión; 0 filas es el resultado esperado.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 0 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q24. ¿Qué contratos tienen pagos para todas las semanas 1 a 4?
 
@@ -288,7 +288,7 @@ SELECT c.id_contrato FROM contrato c WHERE NOT EXISTS (SELECT 1 FROM generate_se
 
 **Comprobación propuesta:** Comparar con GROUP BY y COUNT(DISTINCT num_semana)=4 filtrando semanas 1 a 4.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 240 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q25. ¿Cuánto se ha pagado por marca de vehículo?
 
@@ -300,7 +300,7 @@ WITH totales AS (SELECT id_contrato,SUM(monto) AS total FROM pago_semanal GROUP 
 
 **Comprobación propuesta:** La suma de cobrado por marca debe ser igual al total de pagos.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 8 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q26. ¿Cómo se acumulan los pagos por semana dentro de cada contrato?
 
@@ -312,7 +312,7 @@ SELECT id_contrato,num_semana,monto,SUM(monto) OVER (PARTITION BY id_contrato OR
 
 **Comprobación propuesta:** El acumulado de la semana 4 coincide con SUM(monto) de cada contrato; 960 filas.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 960 filas según captura local. Valores completos en el log local pendiente de incorporar.
 
 ## Q27. ¿Qué marcas ocupan los primeros lugares por tamaño de flota?
 
@@ -324,5 +324,5 @@ SELECT m.marca,COUNT(*) AS unidades,DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) A
 
 **Comprobación propuesta:** La suma de unidades es 240; marcas empatadas comparten posición.
 
-**Resultado observado y filas:** pendiente de ejecución.
+**Resultado observado y filas:** 8 filas según captura local. Valores completos en el log local pendiente de incorporar.
 

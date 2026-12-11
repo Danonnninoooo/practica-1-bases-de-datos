@@ -13,4 +13,6 @@ Generative AI assisted in drafting code and documentation. Actual results, indiv
 
 - [Batch archiving](creacion.md#24-edición-de-valores-en-lote): transactional transfer with exact conservation checks verified locally.
 
-- [27 domain SQL queries](consultas.md): all ten categories; execution and result verification pending.
+- [27 domain SQL queries](consultas.md): all ten categories executed locally; complete output and individual correctness checks pending.
+
+- [Performance benchmark](rendimiento.md): 300,000 synthetic vehicles; EXPLAIN ANALYZE, index size and bulk insertion cost; measurements pending.
