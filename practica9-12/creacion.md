@@ -30,4 +30,6 @@ El usuario ejecutó dos veces consecutivas `reconstruir.sh` en el contenedor loc
 
 Evidencia observada en la captura de terminal del usuario; archivo `09-reconstruccion-base.png` y log `resultados-reconstruccion.txt` pendientes de incorporar desde el equipo local. La igualdad de conteos no implica por sí sola igualdad de todos los valores.
 
-Pruebas de vistas (2.2): pendientes de ejecución local.
+## Resultados observados de 2.2
+
+La captura de terminal muestra 5 filas en el reporte; el rol usuario_consulta_renta tiene SELECT sobre la vista y no sobre cliente (f/t), se observó SQLSTATE 42501 al consultar la tabla original y 3 filas de la vista. information_schema muestra YES para v_cliente_publico y v_vehiculo_edicion, NO para v_reporte_rentas. La actualización de la vista cambió el vehículo TEST0000000000001 de Gris a Verde y ROLLBACK restauró Gris. La prueba de actualización se ejecutó como postgres. Evidencia 10-pruebas-vistas.png pendiente de subir desde el equipo.

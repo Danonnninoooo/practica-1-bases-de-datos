@@ -8,3 +8,5 @@ Work in progress. The branch was created from main after merging PR #9. Do not r
 Generative AI assisted in drafting code and documentation. Actual results, individual contributions and reviews must be verified and reported honestly.
 
 - [Rebuild and views](creacion.md): isolated local database and three new views; execution pending.
+
+- [Portability to SQLite](portabilidad.md): schema and five full-set comparisons; execution pending.
