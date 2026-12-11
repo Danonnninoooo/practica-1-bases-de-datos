@@ -62,6 +62,22 @@
   .btn:hover { background: #ffd333; }
   .cta p { color: var(--muted); margin-bottom: 20px; }
 
+
+  .form-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:30px; box-shadow:0 12px 30px rgba(16,35,58,.06); }
+  .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .form-grid label { display:flex; flex-direction:column; font-size:.9rem; font-weight:700; gap:6px; }
+  .form-grid input { width:100%; padding:11px 12px; border:1px solid #aab9bd; border-radius:6px; font:inherit; background:#fff; }
+  .form-grid input:focus { outline:2px solid var(--road); outline-offset:1px; }
+  .form-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:22px; }
+  .form-actions button { cursor:pointer; border:0; border-radius:6px; padding:13px 22px; font:inherit; font-weight:750; background:var(--signal); color:var(--ink); }
+  .form-actions button.secondary { background:#e7edf1; }
+  .form-actions button:disabled { opacity:.65; cursor:wait; }
+  .system-message { margin:14px 0 20px; color:var(--muted); font-size:.95rem; }
+  .result { padding:14px; border-radius:7px; margin-top:18px; white-space:pre-wrap; overflow-wrap:anywhere; background:#eef5f8; }
+  .result[hidden] { display:none; }
+  .form-intro { color:var(--muted); max-width:78ch; margin-bottom:22px; }
+  @media (max-width:650px) { .form-grid {grid-template-columns:1fr;} .form-card {padding:18px;} }
+
   footer { background: var(--ink); color: #c7d3de; padding: 28px 0; font-size: .9rem; }
   @media (max-width: 560px) { .week { grid-template-columns: repeat(4, 1fr); } }
 </style>
@@ -75,12 +91,14 @@
       <div>
         <a class="link" href="#como">Cómo funciona</a>
         <a class="link" href="#autos">Autos</a>
-        <a class="link" href="#contacto">Contacto</a>
+        <a class="link" href="#registro">Registrar cliente</a>
+        <a class="link" href="#proyecto">Proyecto</a>
+
       </div>
     </nav>
     <div class="hero">
       <h1>Un auto compacto, una renta por semana.</h1>
-      <p class="lead">Rentas un March o un Versa, pagas cada semana y lo usas para trabajar. Nosotros lo revisamos cada ocho días para que siempre esté en buen estado.</p>
+      <p class="lead">Rentas un vehículo, pagas cada semana y lo usas para trabajar. Nosotros lo revisamos cada ocho días para que siempre esté en buen estado.</p>
       <div class="week" role="img" aria-label="Seis días de uso y el día ocho de revisión">
         <div class="day"><b>1</b>Uso</div>
         <div class="day"><b>2</b>Uso</div>
@@ -117,23 +135,64 @@
 
   <section class="cars" id="autos">
     <div class="wrap">
-      <h2>Autos disponibles</h2>
+      <h2>Catálogo de vehículos</h2>
+      <p class="form-intro">Consulta directa a PostgreSQL. Los VIN y vehículos son sintéticos; la cilindrada corresponde a una versión documentada del modelo en México, no necesariamente al año de la unidad.</p>
+      <div class="form-actions" style="margin-bottom:18px"><label>Marca: <select id="filtro-marca"><option value="">Todas</option></select></label><label><input type="checkbox" id="filtro-disponibles"> Sin contrato vigente</label><button type="button" id="actualizar-autos">Consultar PostgreSQL</button></div>
+      <p id="estado-autos" class="system-message" role="status">Consultando vehículos...</p>
       <div class="scroll">
         <table>
-          <thead><tr><th>Modelo</th><th>Motor</th><th>Año</th><th>Estado</th></tr></thead>
-          <tbody>
-            <tr><td>Nissan March</td><td>1.6 L</td><td>2022</td><td><span class="tag">Disponible</span></td></tr>
-            <tr><td>Nissan Versa</td><td>1.6 L</td><td>2022</td><td><span class="tag">Disponible</span></td></tr>
-          </tbody>
+          <thead><tr><th>VIN de prueba</th><th>Modelo</th><th>Motor</th><th>Año</th><th>Color</th><th>Estado contractual</th></tr></thead>
+          <tbody id="lista-autos"></tbody>
         </table>
       </div>
     </div>
   </section>
 
+
+  <section id="registro">
+    <div class="wrap">
+      <h2>Registrar un cliente</h2>
+      <p class="form-intro">Demostración escolar de registro real en PostgreSQL. Utiliza solamente datos ficticios: no introduzcas información personal auténtica.</p>
+      <div class="form-card">
+        <p class="system-message" id="estado-servidor" role="status">Comprobando conexión con el backend...</p>
+        <form id="form-cliente">
+          <div class="form-grid">
+            <label>Nombre(s) <input name="nombre" maxlength="60" required autocomplete="off"></label>
+            <label>Apellido paterno <input name="ap_paterno" maxlength="40" required autocomplete="off"></label>
+            <label>Apellido materno (opcional) <input name="ap_materno" maxlength="40" autocomplete="off"></label>
+            <label>CURP de prueba <input name="curp" minlength="18" maxlength="18" required autocomplete="off" placeholder="DEMO991231HABCDE10"></label>
+            <label>Correo de prueba <input name="correo" type="email" maxlength="100" required autocomplete="off" placeholder="demo@ejemplo.test"></label>
+            <label>Teléfono de prueba (10 dígitos) <input name="telefono" pattern="[0-9]{10}" maxlength="10" required autocomplete="off"></label>
+            <label>Calle <input name="calle" maxlength="80" required autocomplete="off"></label>
+            <label>Colonia <input name="colonia" maxlength="60" required autocomplete="off"></label>
+            <label>Código postal (5 dígitos) <input name="cp" pattern="[0-9]{5}" maxlength="5" required autocomplete="off"></label>
+            <label>Municipio <input name="municipio" maxlength="60" required autocomplete="off"></label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="secondary" id="rellenar-demo">Rellenar datos ficticios</button>
+            <button type="submit" id="btn-guardar">Registrar en PostgreSQL</button>
+          </div>
+        </form>
+        <pre id="resultado-registro" class="result" role="status" aria-live="polite" hidden></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyecto">
+    <div class="wrap">
+      <h2>Proyecto de Bases de Datos — Renta semanal de vehículos</h2>
+      <p class="form-intro">El problema consiste en organizar clientes, vehículos, contratos, pagos semanales y mantenimiento sin duplicar rentas vigentes ni perder el historial de reparaciones.</p>
+      <div class="steps">
+        <div><h3>Integrantes</h3><p>Daniel Patiño Farias<br>Arath Sebastian Sanchez Valenzuela<br>Alejandro Rivas Ramirez</p><p>ESCOM-IPN · 3CV4</p></div>
+        <div><h3>Diseño de la base</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/diagramas_BD.pdf">Diagramas del proyecto (PDF)</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/practica3/proyecto-propio/diagrama-relacional.png">Diagrama relacional</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/practica3/sql/esquema.sql">Esquema SQL</a></p></div>
+        <div><h3>Repositorios</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Semanal Autos</a><br><a href="https://github.com/Danonnninoooo/Seismic-Data-Visualization-System">Sismos — almacén PostgreSQL</a><br><a href="https://danonnninoooo.github.io/Seismic_Data_Geosciences/">Observatorio publicado (fork)</a></p></div>
+      </div>
+    </div>
+  </section>
   <section class="cta" id="contacto">
     <div class="wrap">
       <h2>Empieza esta semana</h2>
-      <p>Esta página es la portada del sistema terminado: la base de datos y el sistema completo viven en el repositorio del proyecto.</p>
+      <p>El registro se demuestra en la versión local con Docker y PostgreSQL. GitHub Pages muestra la portada; las claves de acceso solo se guardan en el servidor.</p>
       <a class="btn" href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Ver el repositorio</a>
     </div>
   </section>
@@ -142,6 +201,129 @@
 <footer>
   <div class="wrap">Proyecto de Bases de Datos, ESCOM-IPN, grupo 3CV4. Daniel Patiño Farias, Arath Sebastian Sanchez Valenzuela y Alejandro Rivas Ramirez.</div>
 </footer>
+
+
+<script>
+(() => {
+  "use strict";
+  const formulario = document.getElementById("form-cliente");
+  const estado = document.getElementById("estado-servidor");
+  const resultado = document.getElementById("resultado-registro");
+  const boton = document.getElementById("btn-guardar");
+  const mostrar = (mensaje) => {
+    resultado.hidden = false;
+    resultado.textContent = mensaje;
+  };
+
+  async function comprobarConexion() {
+    try {
+      const respuesta = await fetch("/api/health", {cache: "no-store"});
+      if (!respuesta.ok) throw new Error("Backend no disponible");
+      const info = await respuesta.json();
+      if (info.estado !== "ok") throw new Error("PostgreSQL no disponible");
+      estado.textContent = "Conectado a PostgreSQL: " + info.base + " | usuario: " + info.usuario;
+    } catch (_) {
+      estado.textContent = "Registro disponible desde http://localhost:8081 después de iniciar el backend local. La versión de GitHub Pages no almacena registros.";
+    }
+  }
+
+  document.getElementById("rellenar-demo").addEventListener("click", () => {
+    const numeros = String(Math.floor(100000 + Math.random() * 900000));
+    const demo = {
+      nombre: "Persona", ap_paterno: "Demostracion", ap_materno: "Sintetica",
+      curp: "DEMO" + numeros + "HABCDE10",
+      correo: "demo" + numeros + "@ejemplo.test",
+      telefono: "55" + String(Math.floor(10000000 + Math.random() * 90000000)),
+      calle: "Calle de prueba " + numeros, colonia: "Colonia Demo",
+      cp: "55000", municipio: "Ecatepec de Morelos"
+    };
+    for (const [campo, valor] of Object.entries(demo)) {
+      formulario.elements.namedItem(campo).value = valor;
+    }
+    mostrar("Datos ficticios listos. Presiona Registrar en PostgreSQL para enviarlos.");
+  });
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    boton.disabled = true;
+    mostrar("Guardando registro...");
+    const datos = Object.fromEntries(new FormData(formulario).entries());
+    try {
+      const respuesta = await fetch("/api/clientes", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(datos)
+      });
+      const texto = await respuesta.text();
+      let info;
+      try { info = JSON.parse(texto); }
+      catch (_) { throw new Error("El backend no respondió con JSON. Abre http://localhost:8081 para realizar el registro."); }
+      if (!respuesta.ok) throw new Error(info.error || "No se pudo registrar.");
+      mostrar(info.mensaje + "\nCódigo de cliente: " + info.cliente.cod_cliente +
+        "\nNombre: " + info.cliente.nombre + " " + info.cliente.ap_paterno +
+        "\nCorreo: " + info.cliente.correo +
+        "\nTeléfono: " + info.cliente.telefono +
+        "\n\nVerificar con SQL:\nSELECT cod_cliente, nombre, ap_paterno, correo FROM cliente WHERE cod_cliente = " +
+        info.cliente.cod_cliente + ";");
+    } catch (error) {
+      mostrar("No se guardó el registro: " + error.message);
+    } finally {
+      boton.disabled = false;
+    }
+  });
+  const marca = document.getElementById("filtro-marca");
+  const disponibles = document.getElementById("filtro-disponibles");
+  const lista = document.getElementById("lista-autos");
+  const estadoAutos = document.getElementById("estado-autos");
+  let autos = [];
+
+  function mostrarAutos() {
+    const filtrados = autos.filter(a =>
+      (!marca.value || a.marca === marca.value) &&
+      (!disponibles.checked || a.estado === "Sin contrato vigente"));
+    lista.replaceChildren();
+    for (const a of filtrados) {
+      const fila = document.createElement("tr");
+      for (const valor of [a.vin, a.marca + " " + a.modelo,
+          a.litros_motor == null ? "Sin confirmar" : a.litros_motor + " L",
+          a.anio, a.color, a.estado]) {
+        const celda = document.createElement("td");
+        celda.textContent = valor;
+        fila.appendChild(celda);
+      }
+      lista.appendChild(fila);
+    }
+    estadoAutos.textContent = "PostgreSQL: " + filtrados.length + " de " + autos.length + " vehículos. " +
+      autos.filter(a => a.estado === "Sin contrato vigente").length + " sin contrato vigente.";
+  }
+
+  async function consultarAutos() {
+    estadoAutos.textContent = "Consultando PostgreSQL...";
+    try {
+      const respuesta = await fetch("/api/vehiculos", {cache: "no-store"});
+      if (!respuesta.ok) throw new Error("Consulta no disponible");
+      const info = await respuesta.json();
+      autos = info.vehiculos;
+      const anterior = marca.value;
+      marca.replaceChildren(new Option("Todas", ""));
+      for (const m of [...new Set(autos.map(a => a.marca))]) {
+        marca.add(new Option(m, m));
+      }
+      if ([...marca.options].some(o => o.value === anterior)) marca.value = anterior;
+      mostrarAutos();
+    } catch (_) {
+      autos = [];
+      lista.replaceChildren();
+      estadoAutos.textContent = "Consulta no disponible. Inicia el backend local y abre http://localhost:8081/. GitHub Pages no se conecta directamente a PostgreSQL.";
+    }
+  }
+  marca.addEventListener("change", mostrarAutos);
+  disponibles.addEventListener("change", mostrarAutos);
+  document.getElementById("actualizar-autos").addEventListener("click", consultarAutos);
+  consultarAutos();
+  comprobarConexion();
+})();
+</script>
 
 </body>
 </html>
