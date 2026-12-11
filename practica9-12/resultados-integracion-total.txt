@@ -1,0 +1,3967 @@
+ Container pg-practicas912-ci Running 
+ Container pg-practicas912-ci Waiting 
+ Container pg-practicas912-ci Healthy 
+=== RECONSTRUCCION LOCAL: pg-practicas912-ci / practica912_lab ===
+DROP DATABASE
+CREATE DATABASE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+=== practica4/migraciones/001-dominios.sql ===
+BEGIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+DROP VIEW
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE VIEW
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+=== practica4/migraciones/002-motores-mx.sql ===
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+DO
+GRANT ROLE
+NOTICE:  role "usuario_app_renta" has already been granted membership in role "rol_app_renta" by role "postgres"
+GRANT ROLE
+NOTICE:  role "usuario_consulta_renta" has already been granted membership in role "rol_consulta_renta" by role "postgres"
+GRANT ROLE
+NOTICE:  role "usuario_admin_renta" has already been granted membership in role "rol_admin_renta" by role "postgres"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+        rolname         | rolcanlogin 
+------------------------+-------------
+ rol_admin_renta        | f
+ rol_app_renta          | f
+ rol_consulta_renta     | f
+ usuario_admin_renta    | t
+ usuario_app_renta      | t
+ usuario_consulta_renta | t
+(6 rows)
+
+Base: practica912_lab | Contenedor: pg-practicas912-ci | Usuario de aplicacion: postgres
+La carga se ejecuta en UNA sola transaccion; un error revierte todos los INSERT/COPY.
+BEGIN
+CREATE TABLE
+SELECT 13
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+CREATE TABLE
+INSERT 0 73
+SELECT 723
+SELECT 73
+DO
+ cilindradas_actualizadas 
+--------------------------
+                        0
+(1 row)
+
+ tabla  | leidos | descartados_por_filtro | insertados | ya_existian 
+--------+--------+------------------------+------------+-------------
+ modelo |    723 |                    650 |         73 |           0
+(1 row)
+
+ modelos | cilindradas_documentadas | sin_confirmar 
+---------+--------------------------+---------------
+      73 |                       68 |             5
+(1 row)
+
+   marca    | aceptados |                                             modelos                                              
+------------+-----------+--------------------------------------------------------------------------------------------------
+ Chevrolet  |        12 | Aveo, Colorado, Cruze, Equinox, Malibu, Silverado, Sonic, Spark, Suburban, Tahoe, Traverse, Trax
+ Honda      |         9 | Accord, Civic, CR-V, Fit, HR-V, Insight, Odyssey, Pilot, Ridgeline
+ Hyundai    |         8 | Accent, Elantra, Kona, Santa Fe, Sonata, Tucson, Veloster, Venue
+ Kia        |        12 | Carnival, Forte, K5, Optima, Rio, Rondo, Sedona, Seltos, Sorento, Soul, Sportage, Telluride
+ Mazda      |         6 | CX-3, CX-30, CX-5, CX-9, Mazda3, Mazda6
+ Nissan     |         9 | Altima, Frontier, Kicks, Maxima, Murano, Pathfinder, Rogue, Sentra, Versa
+ Toyota     |        10 | 4Runner, Camry, Corolla, Highlander, Prius, RAV4, Sienna, Tacoma, Tundra, Yaris
+ Volkswagen |         7 | Atlas, Beetle, Golf, Jetta, Passat, Taos, Tiguan
+(8 rows)
+
+DO
+INSERT 0 240
+INSERT 0 240
+INSERT 0 440
+INSERT 0 220
+INSERT 0 220
+INSERT 0 240
+INSERT 0 240
+INSERT 0 960
+INSERT 0 240
+INSERT 0 720
+INSERT 0 240
+INSERT 0 240
+      tabla       | antes | insertados | rechazados_por_restriccion | total_actual 
+------------------+-------+------------+----------------------------+--------------
+ administrativo   |     0 |        220 |                          0 |          220
+ cliente          |     0 |        240 |                          0 |          240
+ cliente_telefono |     0 |        240 |                          0 |          240
+ contrato         |     0 |        240 |                          0 |          240
+ empleado         |     0 |        440 |                          0 |          440
+ inspeccion       |     0 |        720 |                          0 |          720
+ mecanico         |     0 |        220 |                          0 |          220
+ modelo           |     0 |         73 |                          0 |           73
+ pago_semanal     |     0 |        960 |                          0 |          960
+ refaccion        |     0 |        240 |                          0 |          240
+ reparacion       |     0 |        240 |                          0 |          240
+ revision         |     0 |        240 |                          0 |          240
+ vehiculo         |     0 |        240 |                          0 |          240
+(13 rows)
+
+ registros_vpic | modelos_seleccionados | fuera_de_lista 
+----------------+-----------------------+----------------
+            723 |                    73 |            650
+(1 row)
+
+COMMIT
+CARGA COMPLETADA: ejecutala una segunda vez para verificar que inserte 0 filas.
+=== practica9-12/migraciones/003-vistas.sql ===
+BEGIN
+CREATE VIEW
+CREATE VIEW
+REVOKE
+GRANT
+CREATE VIEW
+GRANT
+GRANT
+COMMIT
+=== practica9-12/migraciones/004-historial-pagos.sql ===
+BEGIN
+CREATE TABLE
+COMMIT
+=== practica9-12/migraciones/005-tabla-rendimiento.sql ===
+CREATE TABLE
+=== practica9-12/migraciones/006-indice-rendimiento.sql ===
+CREATE INDEX
+=== practica9-12/migraciones/007-disparadores.sql ===
+BEGIN
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+GRANT
+ALTER TABLE
+UPDATE 240
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+REVOKE
+GRANT
+COMMIT
+=== practica9-12/migraciones/008-procedimientos.sql ===
+BEGIN
+CREATE PROCEDURE
+CREATE PROCEDURE
+REVOKE
+REVOKE
+GRANT
+REVOKE
+REVOKE
+REVOKE
+COMMIT
+=== CONTEOS FINALES ===
+      base       
+-----------------
+ practica912_lab
+(1 row)
+
+      tabla       | filas 
+------------------+-------
+ administrativo   |   220
+ cliente          |   240
+ cliente_telefono |   240
+ contrato         |   240
+ empleado         |   440
+ inspeccion       |   720
+ mecanico         |   220
+ modelo           |    73
+ pago_semanal     |   960
+ refaccion        |   240
+ reparacion       |   240
+ revision         |   240
+ vehiculo         |   240
+(13 rows)
+
+=== RECONSTRUCCION COMPLETA ===
+=== VISTAS ===
+Pager usage is off.
+DO
+BEGIN
+=== VISTA DE REPORTE ===
+ id_contrato | estado  | fecha_inicio | pago_semanal |        vin        |   marca   |  modelo  | cod_cliente 
+-------------+---------+--------------+--------------+-------------------+-----------+----------+-------------
+      920001 | VIGENTE | 2025-01-02   |      2350.00 | TEST0000000000001 | Chevrolet | Aveo     |      900001
+      920002 | VIGENTE | 2025-01-03   |      2400.00 | TEST0000000000002 | Chevrolet | Colorado |      900002
+      920003 | VIGENTE | 2025-01-04   |      2450.00 | TEST0000000000003 | Chevrolet | Cruze    |      900003
+      920004 | VIGENTE | 2025-01-05   |      2500.00 | TEST0000000000004 | Chevrolet | Equinox  |      900004
+      920005 | CERRADO | 2025-01-06   |      2300.00 | TEST0000000000005 | Chevrolet | Malibu   |      900005
+(5 rows)
+
+=== VISTA DE SEGURIDAD ===
+SET
+      current_user      | puede_leer_tabla | puede_leer_vista 
+------------------------+------------------+------------------
+ usuario_consulta_renta | f                | t
+(1 row)
+
+ cod_cliente |   nombre    | ap_paterno | ap_materno 
+-------------+-------------+------------+------------
+      900001 | Cliente 001 | Prueba     | Sintetico
+      900002 | Cliente 002 | Prueba     | Sintetico
+      900003 | Cliente 003 | Prueba     | Sintetico
+(3 rows)
+
+DO
+RESET
+=== VISTA ACTUALIZABLE ===
+NOTICE:  RECHAZO ESPERADO: 42501 | permission denied for table cliente
+     table_name     | is_updatable 
+--------------------+--------------
+ v_cliente_publico  | YES
+ v_reporte_rentas   | NO
+ v_vehiculo_edicion | YES
+(3 rows)
+
+        vin        | color 
+-------------------+-------
+ TEST0000000000001 | Gris
+(1 row)
+
+        vin        | color 
+-------------------+-------
+ TEST0000000000001 | Verde
+(1 row)
+
+UPDATE 1
+        vin        | color 
+-------------------+-------
+ TEST0000000000001 | Verde
+(1 row)
+
+ROLLBACK
+        vin        | color 
+-------------------+-------
+ TEST0000000000001 | Gris
+(1 row)
+
+=== FIN: CAMBIOS DE PRUEBA REVERTIDOS ===
+=== 27 CONSULTAS DEL PROYECTO ===
+BEGIN
+=== Q01: ¿Qué combinaciones de marca y nombre ofrece el catálogo? ===
+   marca    |   nombre   
+------------+------------
+ Chevrolet  | Aveo
+ Chevrolet  | Colorado
+ Chevrolet  | Cruze
+ Chevrolet  | Equinox
+ Chevrolet  | Malibu
+ Chevrolet  | Silverado
+ Chevrolet  | Sonic
+ Chevrolet  | Spark
+ Chevrolet  | Suburban
+ Chevrolet  | Tahoe
+ Chevrolet  | Traverse
+ Chevrolet  | Trax
+ Honda      | Accord
+ Honda      | Civic
+ Honda      | CR-V
+ Honda      | Fit
+ Honda      | HR-V
+ Honda      | Insight
+ Honda      | Odyssey
+ Honda      | Pilot
+ Honda      | Ridgeline
+ Hyundai    | Accent
+ Hyundai    | Elantra
+ Hyundai    | Kona
+ Hyundai    | Santa Fe
+ Hyundai    | Sonata
+ Hyundai    | Tucson
+ Hyundai    | Veloster
+ Hyundai    | Venue
+ Kia        | Carnival
+ Kia        | Forte
+ Kia        | K5
+ Kia        | Optima
+ Kia        | Rio
+ Kia        | Rondo
+ Kia        | Sedona
+ Kia        | Seltos
+ Kia        | Sorento
+ Kia        | Soul
+ Kia        | Sportage
+ Kia        | Telluride
+ Mazda      | CX-3
+ Mazda      | CX-30
+ Mazda      | CX-5
+ Mazda      | CX-9
+ Mazda      | Mazda3
+ Mazda      | Mazda6
+ Nissan     | Altima
+ Nissan     | Frontier
+ Nissan     | Kicks
+ Nissan     | Maxima
+ Nissan     | Murano
+ Nissan     | Pathfinder
+ Nissan     | Rogue
+ Nissan     | Sentra
+ Nissan     | Versa
+ Toyota     | 4Runner
+ Toyota     | Camry
+ Toyota     | Corolla
+ Toyota     | Highlander
+ Toyota     | Prius
+ Toyota     | RAV4
+ Toyota     | Sienna
+ Toyota     | Tacoma
+ Toyota     | Tundra
+ Toyota     | Yaris
+ Volkswagen | Atlas
+ Volkswagen | Beetle
+ Volkswagen | Golf
+ Volkswagen | Jetta
+ Volkswagen | Passat
+ Volkswagen | Taos
+ Volkswagen | Tiguan
+(73 rows)
+
+=== Q02: ¿Qué combinaciones de año y color tienen los vehículos? ===
+ anio | color  
+------+--------
+ 2024 | Azul
+ 2024 | Blanco
+ 2024 | Gris
+ 2024 | Negro
+ 2023 | Azul
+ 2023 | Blanco
+ 2023 | Gris
+ 2023 | Negro
+ 2022 | Azul
+ 2022 | Blanco
+ 2022 | Gris
+ 2022 | Negro
+ 2021 | Azul
+ 2021 | Blanco
+ 2021 | Gris
+ 2021 | Negro
+ 2020 | Azul
+ 2020 | Blanco
+ 2020 | Gris
+ 2020 | Negro
+ 2019 | Azul
+ 2019 | Blanco
+ 2019 | Gris
+ 2019 | Negro
+ 2018 | Azul
+ 2018 | Blanco
+ 2018 | Gris
+ 2018 | Negro
+(28 rows)
+
+=== Q03: ¿Qué modelos Chevrolet comienzan con la letra C? ===
+ id_modelo |   marca   |  nombre  
+-----------+-----------+----------
+         2 | Chevrolet | Colorado
+         3 | Chevrolet | Cruze
+(2 rows)
+
+=== Q04: ¿Qué vehículos de 2020 a 2022 son blancos o azules? ===
+        vin        | anio | color  
+-------------------+------+--------
+ TEST0000000000016 | 2020 | Blanco
+ TEST0000000000023 | 2020 | Azul
+ TEST0000000000044 | 2020 | Blanco
+ TEST0000000000051 | 2020 | Azul
+ TEST0000000000072 | 2020 | Blanco
+ TEST0000000000079 | 2020 | Azul
+ TEST0000000000100 | 2020 | Blanco
+ TEST0000000000107 | 2020 | Azul
+ TEST0000000000128 | 2020 | Blanco
+ TEST0000000000135 | 2020 | Azul
+ TEST0000000000156 | 2020 | Blanco
+ TEST0000000000163 | 2020 | Azul
+ TEST0000000000184 | 2020 | Blanco
+ TEST0000000000191 | 2020 | Azul
+ TEST0000000000212 | 2020 | Blanco
+ TEST0000000000219 | 2020 | Azul
+ TEST0000000000240 | 2020 | Blanco
+ TEST0000000000003 | 2021 | Azul
+ TEST0000000000024 | 2021 | Blanco
+ TEST0000000000031 | 2021 | Azul
+ TEST0000000000052 | 2021 | Blanco
+ TEST0000000000059 | 2021 | Azul
+ TEST0000000000080 | 2021 | Blanco
+ TEST0000000000087 | 2021 | Azul
+ TEST0000000000108 | 2021 | Blanco
+ TEST0000000000115 | 2021 | Azul
+ TEST0000000000136 | 2021 | Blanco
+ TEST0000000000143 | 2021 | Azul
+ TEST0000000000164 | 2021 | Blanco
+ TEST0000000000171 | 2021 | Azul
+ TEST0000000000192 | 2021 | Blanco
+ TEST0000000000199 | 2021 | Azul
+ TEST0000000000220 | 2021 | Blanco
+ TEST0000000000227 | 2021 | Azul
+ TEST0000000000004 | 2022 | Blanco
+ TEST0000000000011 | 2022 | Azul
+ TEST0000000000032 | 2022 | Blanco
+ TEST0000000000039 | 2022 | Azul
+ TEST0000000000060 | 2022 | Blanco
+ TEST0000000000067 | 2022 | Azul
+ TEST0000000000088 | 2022 | Blanco
+ TEST0000000000095 | 2022 | Azul
+ TEST0000000000116 | 2022 | Blanco
+ TEST0000000000123 | 2022 | Azul
+ TEST0000000000144 | 2022 | Blanco
+ TEST0000000000151 | 2022 | Azul
+ TEST0000000000172 | 2022 | Blanco
+ TEST0000000000179 | 2022 | Azul
+ TEST0000000000200 | 2022 | Blanco
+ TEST0000000000207 | 2022 | Azul
+ TEST0000000000228 | 2022 | Blanco
+ TEST0000000000235 | 2022 | Azul
+(52 rows)
+
+=== Q05: ¿Qué modelos no tienen cilindrada registrada? ===
+ id_modelo |  marca  |  nombre  
+-----------+---------+----------
+        24 | Hyundai | Kona
+        28 | Hyundai | Veloster
+        30 | Kia     | Carnival
+        32 | Kia     | K5
+        35 | Kia     | Rondo
+(5 rows)
+
+=== Q06: ¿Cuánto se cobró y cuál fue el pago promedio, mínimo y máximo? ===
+ pagos |   total    | promedio | minimo  | maximo  
+-------+------------+----------+---------+---------
+   960 | 2304000.00 |  2400.00 | 2300.00 | 2500.00
+(1 row)
+
+=== Q07: ¿Cuántos modelos tienen cilindrada conocida y cuál es su promedio? ===
+ modelos | conocidos | desconocidos | promedio | minimo | maximo 
+---------+-----------+--------------+----------+--------+--------
+      73 |        68 |            5 |     2.44 |    1.0 |    6.2
+(1 row)
+
+=== Q08: ¿Qué marcas tienen al menos 30 vehículos? ===
+   marca   | unidades 
+-----------+----------
+ Chevrolet |       48
+ Honda     |       36
+ Kia       |       36
+ Toyota    |       30
+(4 rows)
+
+=== Q09: ¿Qué contratos tienen al menos 9000 pesos registrados en pagos? ===
+ id_contrato |  total   
+-------------+----------
+      920001 |  9400.00
+      920002 |  9600.00
+      920003 |  9800.00
+      920004 | 10000.00
+      920005 |  9200.00
+      920006 |  9400.00
+      920007 |  9600.00
+      920008 |  9800.00
+      920009 | 10000.00
+      920010 |  9200.00
+      920011 |  9400.00
+      920012 |  9600.00
+      920013 |  9800.00
+      920014 | 10000.00
+      920015 |  9200.00
+      920016 |  9400.00
+      920017 |  9600.00
+      920018 |  9800.00
+      920019 | 10000.00
+      920020 |  9200.00
+      920021 |  9400.00
+      920022 |  9600.00
+      920023 |  9800.00
+      920024 | 10000.00
+      920025 |  9200.00
+      920026 |  9400.00
+      920027 |  9600.00
+      920028 |  9800.00
+      920029 | 10000.00
+      920030 |  9200.00
+      920031 |  9400.00
+      920032 |  9600.00
+      920033 |  9800.00
+      920034 | 10000.00
+      920035 |  9200.00
+      920036 |  9400.00
+      920037 |  9600.00
+      920038 |  9800.00
+      920039 | 10000.00
+      920040 |  9200.00
+      920041 |  9400.00
+      920042 |  9600.00
+      920043 |  9800.00
+      920044 | 10000.00
+      920045 |  9200.00
+      920046 |  9400.00
+      920047 |  9600.00
+      920048 |  9800.00
+      920049 | 10000.00
+      920050 |  9200.00
+      920051 |  9400.00
+      920052 |  9600.00
+      920053 |  9800.00
+      920054 | 10000.00
+      920055 |  9200.00
+      920056 |  9400.00
+      920057 |  9600.00
+      920058 |  9800.00
+      920059 | 10000.00
+      920060 |  9200.00
+      920061 |  9400.00
+      920062 |  9600.00
+      920063 |  9800.00
+      920064 | 10000.00
+      920065 |  9200.00
+      920066 |  9400.00
+      920067 |  9600.00
+      920068 |  9800.00
+      920069 | 10000.00
+      920070 |  9200.00
+      920071 |  9400.00
+      920072 |  9600.00
+      920073 |  9800.00
+      920074 | 10000.00
+      920075 |  9200.00
+      920076 |  9400.00
+      920077 |  9600.00
+      920078 |  9800.00
+      920079 | 10000.00
+      920080 |  9200.00
+      920081 |  9400.00
+      920082 |  9600.00
+      920083 |  9800.00
+      920084 | 10000.00
+      920085 |  9200.00
+      920086 |  9400.00
+      920087 |  9600.00
+      920088 |  9800.00
+      920089 | 10000.00
+      920090 |  9200.00
+      920091 |  9400.00
+      920092 |  9600.00
+      920093 |  9800.00
+      920094 | 10000.00
+      920095 |  9200.00
+      920096 |  9400.00
+      920097 |  9600.00
+      920098 |  9800.00
+      920099 | 10000.00
+      920100 |  9200.00
+      920101 |  9400.00
+      920102 |  9600.00
+      920103 |  9800.00
+      920104 | 10000.00
+      920105 |  9200.00
+      920106 |  9400.00
+      920107 |  9600.00
+      920108 |  9800.00
+      920109 | 10000.00
+      920110 |  9200.00
+      920111 |  9400.00
+      920112 |  9600.00
+      920113 |  9800.00
+      920114 | 10000.00
+      920115 |  9200.00
+      920116 |  9400.00
+      920117 |  9600.00
+      920118 |  9800.00
+      920119 | 10000.00
+      920120 |  9200.00
+      920121 |  9400.00
+      920122 |  9600.00
+      920123 |  9800.00
+      920124 | 10000.00
+      920125 |  9200.00
+      920126 |  9400.00
+      920127 |  9600.00
+      920128 |  9800.00
+      920129 | 10000.00
+      920130 |  9200.00
+      920131 |  9400.00
+      920132 |  9600.00
+      920133 |  9800.00
+      920134 | 10000.00
+      920135 |  9200.00
+      920136 |  9400.00
+      920137 |  9600.00
+      920138 |  9800.00
+      920139 | 10000.00
+      920140 |  9200.00
+      920141 |  9400.00
+      920142 |  9600.00
+      920143 |  9800.00
+      920144 | 10000.00
+      920145 |  9200.00
+      920146 |  9400.00
+      920147 |  9600.00
+      920148 |  9800.00
+      920149 | 10000.00
+      920150 |  9200.00
+      920151 |  9400.00
+      920152 |  9600.00
+      920153 |  9800.00
+      920154 | 10000.00
+      920155 |  9200.00
+      920156 |  9400.00
+      920157 |  9600.00
+      920158 |  9800.00
+      920159 | 10000.00
+      920160 |  9200.00
+      920161 |  9400.00
+      920162 |  9600.00
+      920163 |  9800.00
+      920164 | 10000.00
+      920165 |  9200.00
+      920166 |  9400.00
+      920167 |  9600.00
+      920168 |  9800.00
+      920169 | 10000.00
+      920170 |  9200.00
+      920171 |  9400.00
+      920172 |  9600.00
+      920173 |  9800.00
+      920174 | 10000.00
+      920175 |  9200.00
+      920176 |  9400.00
+      920177 |  9600.00
+      920178 |  9800.00
+      920179 | 10000.00
+      920180 |  9200.00
+      920181 |  9400.00
+      920182 |  9600.00
+      920183 |  9800.00
+      920184 | 10000.00
+      920185 |  9200.00
+      920186 |  9400.00
+      920187 |  9600.00
+      920188 |  9800.00
+      920189 | 10000.00
+      920190 |  9200.00
+      920191 |  9400.00
+      920192 |  9600.00
+      920193 |  9800.00
+      920194 | 10000.00
+      920195 |  9200.00
+      920196 |  9400.00
+      920197 |  9600.00
+      920198 |  9800.00
+      920199 | 10000.00
+      920200 |  9200.00
+      920201 |  9400.00
+      920202 |  9600.00
+      920203 |  9800.00
+      920204 | 10000.00
+      920205 |  9200.00
+      920206 |  9400.00
+      920207 |  9600.00
+      920208 |  9800.00
+      920209 | 10000.00
+      920210 |  9200.00
+      920211 |  9400.00
+      920212 |  9600.00
+      920213 |  9800.00
+      920214 | 10000.00
+      920215 |  9200.00
+      920216 |  9400.00
+      920217 |  9600.00
+      920218 |  9800.00
+      920219 | 10000.00
+      920220 |  9200.00
+      920221 |  9400.00
+      920222 |  9600.00
+      920223 |  9800.00
+      920224 | 10000.00
+      920225 |  9200.00
+      920226 |  9400.00
+      920227 |  9600.00
+      920228 |  9800.00
+      920229 | 10000.00
+      920230 |  9200.00
+      920231 |  9400.00
+      920232 |  9600.00
+      920233 |  9800.00
+      920234 | 10000.00
+      920235 |  9200.00
+      920236 |  9400.00
+      920237 |  9600.00
+      920238 |  9800.00
+      920239 | 10000.00
+      920240 |  9200.00
+(240 rows)
+
+=== Q10: ¿Qué mecánicos realizaron al menos dos revisiones con calificación de 10 o más? ===
+ cod_empleado | revisiones 
+--------------+------------
+       910001 |          2
+       910002 |          2
+       910003 |          2
+       910004 |          2
+       910005 |          2
+       910006 |          2
+       910007 |          2
+       910008 |          2
+       910009 |          2
+       910010 |          2
+       910011 |          2
+       910012 |          2
+       910013 |          2
+       910014 |          2
+       910015 |          2
+       910016 |          2
+       910017 |          2
+       910018 |          2
+       910019 |          2
+       910020 |          2
+(20 rows)
+
+=== Q11: ¿Qué marca y modelo corresponde a cada VIN? ===
+        vin        |   marca    |   nombre   
+-------------------+------------+------------
+ TEST0000000000001 | Chevrolet  | Aveo
+ TEST0000000000002 | Chevrolet  | Colorado
+ TEST0000000000003 | Chevrolet  | Cruze
+ TEST0000000000004 | Chevrolet  | Equinox
+ TEST0000000000005 | Chevrolet  | Malibu
+ TEST0000000000006 | Chevrolet  | Silverado
+ TEST0000000000007 | Chevrolet  | Sonic
+ TEST0000000000008 | Chevrolet  | Spark
+ TEST0000000000009 | Chevrolet  | Suburban
+ TEST0000000000010 | Chevrolet  | Tahoe
+ TEST0000000000011 | Chevrolet  | Traverse
+ TEST0000000000012 | Chevrolet  | Trax
+ TEST0000000000013 | Honda      | Accord
+ TEST0000000000014 | Honda      | Civic
+ TEST0000000000015 | Honda      | CR-V
+ TEST0000000000016 | Honda      | Fit
+ TEST0000000000017 | Honda      | HR-V
+ TEST0000000000018 | Honda      | Insight
+ TEST0000000000019 | Honda      | Odyssey
+ TEST0000000000020 | Honda      | Pilot
+ TEST0000000000021 | Honda      | Ridgeline
+ TEST0000000000022 | Hyundai    | Accent
+ TEST0000000000023 | Hyundai    | Elantra
+ TEST0000000000024 | Hyundai    | Kona
+ TEST0000000000025 | Hyundai    | Santa Fe
+ TEST0000000000026 | Hyundai    | Sonata
+ TEST0000000000027 | Hyundai    | Tucson
+ TEST0000000000028 | Hyundai    | Veloster
+ TEST0000000000029 | Hyundai    | Venue
+ TEST0000000000030 | Kia        | Carnival
+ TEST0000000000031 | Kia        | Forte
+ TEST0000000000032 | Kia        | K5
+ TEST0000000000033 | Kia        | Optima
+ TEST0000000000034 | Kia        | Rio
+ TEST0000000000035 | Kia        | Rondo
+ TEST0000000000036 | Kia        | Sedona
+ TEST0000000000037 | Kia        | Seltos
+ TEST0000000000038 | Kia        | Sorento
+ TEST0000000000039 | Kia        | Soul
+ TEST0000000000040 | Kia        | Sportage
+ TEST0000000000041 | Kia        | Telluride
+ TEST0000000000042 | Mazda      | CX-3
+ TEST0000000000043 | Mazda      | CX-30
+ TEST0000000000044 | Mazda      | CX-5
+ TEST0000000000045 | Mazda      | CX-9
+ TEST0000000000046 | Mazda      | Mazda3
+ TEST0000000000047 | Mazda      | Mazda6
+ TEST0000000000048 | Nissan     | Altima
+ TEST0000000000049 | Nissan     | Frontier
+ TEST0000000000050 | Nissan     | Kicks
+ TEST0000000000051 | Nissan     | Maxima
+ TEST0000000000052 | Nissan     | Murano
+ TEST0000000000053 | Nissan     | Pathfinder
+ TEST0000000000054 | Nissan     | Rogue
+ TEST0000000000055 | Nissan     | Sentra
+ TEST0000000000056 | Nissan     | Versa
+ TEST0000000000057 | Toyota     | 4Runner
+ TEST0000000000058 | Toyota     | Camry
+ TEST0000000000059 | Toyota     | Corolla
+ TEST0000000000060 | Toyota     | Highlander
+ TEST0000000000061 | Toyota     | Prius
+ TEST0000000000062 | Toyota     | RAV4
+ TEST0000000000063 | Toyota     | Sienna
+ TEST0000000000064 | Toyota     | Tacoma
+ TEST0000000000065 | Toyota     | Tundra
+ TEST0000000000066 | Toyota     | Yaris
+ TEST0000000000067 | Volkswagen | Atlas
+ TEST0000000000068 | Volkswagen | Beetle
+ TEST0000000000069 | Volkswagen | Golf
+ TEST0000000000070 | Volkswagen | Jetta
+ TEST0000000000071 | Volkswagen | Passat
+ TEST0000000000072 | Volkswagen | Taos
+ TEST0000000000073 | Volkswagen | Tiguan
+ TEST0000000000074 | Chevrolet  | Aveo
+ TEST0000000000075 | Chevrolet  | Colorado
+ TEST0000000000076 | Chevrolet  | Cruze
+ TEST0000000000077 | Chevrolet  | Equinox
+ TEST0000000000078 | Chevrolet  | Malibu
+ TEST0000000000079 | Chevrolet  | Silverado
+ TEST0000000000080 | Chevrolet  | Sonic
+ TEST0000000000081 | Chevrolet  | Spark
+ TEST0000000000082 | Chevrolet  | Suburban
+ TEST0000000000083 | Chevrolet  | Tahoe
+ TEST0000000000084 | Chevrolet  | Traverse
+ TEST0000000000085 | Chevrolet  | Trax
+ TEST0000000000086 | Honda      | Accord
+ TEST0000000000087 | Honda      | Civic
+ TEST0000000000088 | Honda      | CR-V
+ TEST0000000000089 | Honda      | Fit
+ TEST0000000000090 | Honda      | HR-V
+ TEST0000000000091 | Honda      | Insight
+ TEST0000000000092 | Honda      | Odyssey
+ TEST0000000000093 | Honda      | Pilot
+ TEST0000000000094 | Honda      | Ridgeline
+ TEST0000000000095 | Hyundai    | Accent
+ TEST0000000000096 | Hyundai    | Elantra
+ TEST0000000000097 | Hyundai    | Kona
+ TEST0000000000098 | Hyundai    | Santa Fe
+ TEST0000000000099 | Hyundai    | Sonata
+ TEST0000000000100 | Hyundai    | Tucson
+ TEST0000000000101 | Hyundai    | Veloster
+ TEST0000000000102 | Hyundai    | Venue
+ TEST0000000000103 | Kia        | Carnival
+ TEST0000000000104 | Kia        | Forte
+ TEST0000000000105 | Kia        | K5
+ TEST0000000000106 | Kia        | Optima
+ TEST0000000000107 | Kia        | Rio
+ TEST0000000000108 | Kia        | Rondo
+ TEST0000000000109 | Kia        | Sedona
+ TEST0000000000110 | Kia        | Seltos
+ TEST0000000000111 | Kia        | Sorento
+ TEST0000000000112 | Kia        | Soul
+ TEST0000000000113 | Kia        | Sportage
+ TEST0000000000114 | Kia        | Telluride
+ TEST0000000000115 | Mazda      | CX-3
+ TEST0000000000116 | Mazda      | CX-30
+ TEST0000000000117 | Mazda      | CX-5
+ TEST0000000000118 | Mazda      | CX-9
+ TEST0000000000119 | Mazda      | Mazda3
+ TEST0000000000120 | Mazda      | Mazda6
+ TEST0000000000121 | Nissan     | Altima
+ TEST0000000000122 | Nissan     | Frontier
+ TEST0000000000123 | Nissan     | Kicks
+ TEST0000000000124 | Nissan     | Maxima
+ TEST0000000000125 | Nissan     | Murano
+ TEST0000000000126 | Nissan     | Pathfinder
+ TEST0000000000127 | Nissan     | Rogue
+ TEST0000000000128 | Nissan     | Sentra
+ TEST0000000000129 | Nissan     | Versa
+ TEST0000000000130 | Toyota     | 4Runner
+ TEST0000000000131 | Toyota     | Camry
+ TEST0000000000132 | Toyota     | Corolla
+ TEST0000000000133 | Toyota     | Highlander
+ TEST0000000000134 | Toyota     | Prius
+ TEST0000000000135 | Toyota     | RAV4
+ TEST0000000000136 | Toyota     | Sienna
+ TEST0000000000137 | Toyota     | Tacoma
+ TEST0000000000138 | Toyota     | Tundra
+ TEST0000000000139 | Toyota     | Yaris
+ TEST0000000000140 | Volkswagen | Atlas
+ TEST0000000000141 | Volkswagen | Beetle
+ TEST0000000000142 | Volkswagen | Golf
+ TEST0000000000143 | Volkswagen | Jetta
+ TEST0000000000144 | Volkswagen | Passat
+ TEST0000000000145 | Volkswagen | Taos
+ TEST0000000000146 | Volkswagen | Tiguan
+ TEST0000000000147 | Chevrolet  | Aveo
+ TEST0000000000148 | Chevrolet  | Colorado
+ TEST0000000000149 | Chevrolet  | Cruze
+ TEST0000000000150 | Chevrolet  | Equinox
+ TEST0000000000151 | Chevrolet  | Malibu
+ TEST0000000000152 | Chevrolet  | Silverado
+ TEST0000000000153 | Chevrolet  | Sonic
+ TEST0000000000154 | Chevrolet  | Spark
+ TEST0000000000155 | Chevrolet  | Suburban
+ TEST0000000000156 | Chevrolet  | Tahoe
+ TEST0000000000157 | Chevrolet  | Traverse
+ TEST0000000000158 | Chevrolet  | Trax
+ TEST0000000000159 | Honda      | Accord
+ TEST0000000000160 | Honda      | Civic
+ TEST0000000000161 | Honda      | CR-V
+ TEST0000000000162 | Honda      | Fit
+ TEST0000000000163 | Honda      | HR-V
+ TEST0000000000164 | Honda      | Insight
+ TEST0000000000165 | Honda      | Odyssey
+ TEST0000000000166 | Honda      | Pilot
+ TEST0000000000167 | Honda      | Ridgeline
+ TEST0000000000168 | Hyundai    | Accent
+ TEST0000000000169 | Hyundai    | Elantra
+ TEST0000000000170 | Hyundai    | Kona
+ TEST0000000000171 | Hyundai    | Santa Fe
+ TEST0000000000172 | Hyundai    | Sonata
+ TEST0000000000173 | Hyundai    | Tucson
+ TEST0000000000174 | Hyundai    | Veloster
+ TEST0000000000175 | Hyundai    | Venue
+ TEST0000000000176 | Kia        | Carnival
+ TEST0000000000177 | Kia        | Forte
+ TEST0000000000178 | Kia        | K5
+ TEST0000000000179 | Kia        | Optima
+ TEST0000000000180 | Kia        | Rio
+ TEST0000000000181 | Kia        | Rondo
+ TEST0000000000182 | Kia        | Sedona
+ TEST0000000000183 | Kia        | Seltos
+ TEST0000000000184 | Kia        | Sorento
+ TEST0000000000185 | Kia        | Soul
+ TEST0000000000186 | Kia        | Sportage
+ TEST0000000000187 | Kia        | Telluride
+ TEST0000000000188 | Mazda      | CX-3
+ TEST0000000000189 | Mazda      | CX-30
+ TEST0000000000190 | Mazda      | CX-5
+ TEST0000000000191 | Mazda      | CX-9
+ TEST0000000000192 | Mazda      | Mazda3
+ TEST0000000000193 | Mazda      | Mazda6
+ TEST0000000000194 | Nissan     | Altima
+ TEST0000000000195 | Nissan     | Frontier
+ TEST0000000000196 | Nissan     | Kicks
+ TEST0000000000197 | Nissan     | Maxima
+ TEST0000000000198 | Nissan     | Murano
+ TEST0000000000199 | Nissan     | Pathfinder
+ TEST0000000000200 | Nissan     | Rogue
+ TEST0000000000201 | Nissan     | Sentra
+ TEST0000000000202 | Nissan     | Versa
+ TEST0000000000203 | Toyota     | 4Runner
+ TEST0000000000204 | Toyota     | Camry
+ TEST0000000000205 | Toyota     | Corolla
+ TEST0000000000206 | Toyota     | Highlander
+ TEST0000000000207 | Toyota     | Prius
+ TEST0000000000208 | Toyota     | RAV4
+ TEST0000000000209 | Toyota     | Sienna
+ TEST0000000000210 | Toyota     | Tacoma
+ TEST0000000000211 | Toyota     | Tundra
+ TEST0000000000212 | Toyota     | Yaris
+ TEST0000000000213 | Volkswagen | Atlas
+ TEST0000000000214 | Volkswagen | Beetle
+ TEST0000000000215 | Volkswagen | Golf
+ TEST0000000000216 | Volkswagen | Jetta
+ TEST0000000000217 | Volkswagen | Passat
+ TEST0000000000218 | Volkswagen | Taos
+ TEST0000000000219 | Volkswagen | Tiguan
+ TEST0000000000220 | Chevrolet  | Aveo
+ TEST0000000000221 | Chevrolet  | Colorado
+ TEST0000000000222 | Chevrolet  | Cruze
+ TEST0000000000223 | Chevrolet  | Equinox
+ TEST0000000000224 | Chevrolet  | Malibu
+ TEST0000000000225 | Chevrolet  | Silverado
+ TEST0000000000226 | Chevrolet  | Sonic
+ TEST0000000000227 | Chevrolet  | Spark
+ TEST0000000000228 | Chevrolet  | Suburban
+ TEST0000000000229 | Chevrolet  | Tahoe
+ TEST0000000000230 | Chevrolet  | Traverse
+ TEST0000000000231 | Chevrolet  | Trax
+ TEST0000000000232 | Honda      | Accord
+ TEST0000000000233 | Honda      | Civic
+ TEST0000000000234 | Honda      | CR-V
+ TEST0000000000235 | Honda      | Fit
+ TEST0000000000236 | Honda      | HR-V
+ TEST0000000000237 | Honda      | Insight
+ TEST0000000000238 | Honda      | Odyssey
+ TEST0000000000239 | Honda      | Pilot
+ TEST0000000000240 | Honda      | Ridgeline
+(240 rows)
+
+=== Q12: ¿Qué vehículos tienen o no contrato vigente? ===
+        vin        | contrato_vigente 
+-------------------+------------------
+ TEST0000000000001 |           920001
+ TEST0000000000002 |           920002
+ TEST0000000000003 |           920003
+ TEST0000000000004 |           920004
+ TEST0000000000005 |                 
+ TEST0000000000006 |           920006
+ TEST0000000000007 |           920007
+ TEST0000000000008 |           920008
+ TEST0000000000009 |           920009
+ TEST0000000000010 |                 
+ TEST0000000000011 |           920011
+ TEST0000000000012 |           920012
+ TEST0000000000013 |           920013
+ TEST0000000000014 |           920014
+ TEST0000000000015 |                 
+ TEST0000000000016 |           920016
+ TEST0000000000017 |           920017
+ TEST0000000000018 |           920018
+ TEST0000000000019 |           920019
+ TEST0000000000020 |                 
+ TEST0000000000021 |           920021
+ TEST0000000000022 |           920022
+ TEST0000000000023 |           920023
+ TEST0000000000024 |           920024
+ TEST0000000000025 |                 
+ TEST0000000000026 |           920026
+ TEST0000000000027 |           920027
+ TEST0000000000028 |           920028
+ TEST0000000000029 |           920029
+ TEST0000000000030 |                 
+ TEST0000000000031 |           920031
+ TEST0000000000032 |           920032
+ TEST0000000000033 |           920033
+ TEST0000000000034 |           920034
+ TEST0000000000035 |                 
+ TEST0000000000036 |           920036
+ TEST0000000000037 |           920037
+ TEST0000000000038 |           920038
+ TEST0000000000039 |           920039
+ TEST0000000000040 |                 
+ TEST0000000000041 |           920041
+ TEST0000000000042 |           920042
+ TEST0000000000043 |           920043
+ TEST0000000000044 |           920044
+ TEST0000000000045 |                 
+ TEST0000000000046 |           920046
+ TEST0000000000047 |           920047
+ TEST0000000000048 |           920048
+ TEST0000000000049 |           920049
+ TEST0000000000050 |                 
+ TEST0000000000051 |           920051
+ TEST0000000000052 |           920052
+ TEST0000000000053 |           920053
+ TEST0000000000054 |           920054
+ TEST0000000000055 |                 
+ TEST0000000000056 |           920056
+ TEST0000000000057 |           920057
+ TEST0000000000058 |           920058
+ TEST0000000000059 |           920059
+ TEST0000000000060 |                 
+ TEST0000000000061 |           920061
+ TEST0000000000062 |           920062
+ TEST0000000000063 |           920063
+ TEST0000000000064 |           920064
+ TEST0000000000065 |                 
+ TEST0000000000066 |           920066
+ TEST0000000000067 |           920067
+ TEST0000000000068 |           920068
+ TEST0000000000069 |           920069
+ TEST0000000000070 |                 
+ TEST0000000000071 |           920071
+ TEST0000000000072 |           920072
+ TEST0000000000073 |           920073
+ TEST0000000000074 |           920074
+ TEST0000000000075 |                 
+ TEST0000000000076 |           920076
+ TEST0000000000077 |           920077
+ TEST0000000000078 |           920078
+ TEST0000000000079 |           920079
+ TEST0000000000080 |                 
+ TEST0000000000081 |           920081
+ TEST0000000000082 |           920082
+ TEST0000000000083 |           920083
+ TEST0000000000084 |           920084
+ TEST0000000000085 |                 
+ TEST0000000000086 |           920086
+ TEST0000000000087 |           920087
+ TEST0000000000088 |           920088
+ TEST0000000000089 |           920089
+ TEST0000000000090 |                 
+ TEST0000000000091 |           920091
+ TEST0000000000092 |           920092
+ TEST0000000000093 |           920093
+ TEST0000000000094 |           920094
+ TEST0000000000095 |                 
+ TEST0000000000096 |           920096
+ TEST0000000000097 |           920097
+ TEST0000000000098 |           920098
+ TEST0000000000099 |           920099
+ TEST0000000000100 |                 
+ TEST0000000000101 |           920101
+ TEST0000000000102 |           920102
+ TEST0000000000103 |           920103
+ TEST0000000000104 |           920104
+ TEST0000000000105 |                 
+ TEST0000000000106 |           920106
+ TEST0000000000107 |           920107
+ TEST0000000000108 |           920108
+ TEST0000000000109 |           920109
+ TEST0000000000110 |                 
+ TEST0000000000111 |           920111
+ TEST0000000000112 |           920112
+ TEST0000000000113 |           920113
+ TEST0000000000114 |           920114
+ TEST0000000000115 |                 
+ TEST0000000000116 |           920116
+ TEST0000000000117 |           920117
+ TEST0000000000118 |           920118
+ TEST0000000000119 |           920119
+ TEST0000000000120 |                 
+ TEST0000000000121 |           920121
+ TEST0000000000122 |           920122
+ TEST0000000000123 |           920123
+ TEST0000000000124 |           920124
+ TEST0000000000125 |                 
+ TEST0000000000126 |           920126
+ TEST0000000000127 |           920127
+ TEST0000000000128 |           920128
+ TEST0000000000129 |           920129
+ TEST0000000000130 |                 
+ TEST0000000000131 |           920131
+ TEST0000000000132 |           920132
+ TEST0000000000133 |           920133
+ TEST0000000000134 |           920134
+ TEST0000000000135 |                 
+ TEST0000000000136 |           920136
+ TEST0000000000137 |           920137
+ TEST0000000000138 |           920138
+ TEST0000000000139 |           920139
+ TEST0000000000140 |                 
+ TEST0000000000141 |           920141
+ TEST0000000000142 |           920142
+ TEST0000000000143 |           920143
+ TEST0000000000144 |           920144
+ TEST0000000000145 |                 
+ TEST0000000000146 |           920146
+ TEST0000000000147 |           920147
+ TEST0000000000148 |           920148
+ TEST0000000000149 |           920149
+ TEST0000000000150 |                 
+ TEST0000000000151 |           920151
+ TEST0000000000152 |           920152
+ TEST0000000000153 |           920153
+ TEST0000000000154 |           920154
+ TEST0000000000155 |                 
+ TEST0000000000156 |           920156
+ TEST0000000000157 |           920157
+ TEST0000000000158 |           920158
+ TEST0000000000159 |           920159
+ TEST0000000000160 |                 
+ TEST0000000000161 |           920161
+ TEST0000000000162 |           920162
+ TEST0000000000163 |           920163
+ TEST0000000000164 |           920164
+ TEST0000000000165 |                 
+ TEST0000000000166 |           920166
+ TEST0000000000167 |           920167
+ TEST0000000000168 |           920168
+ TEST0000000000169 |           920169
+ TEST0000000000170 |                 
+ TEST0000000000171 |           920171
+ TEST0000000000172 |           920172
+ TEST0000000000173 |           920173
+ TEST0000000000174 |           920174
+ TEST0000000000175 |                 
+ TEST0000000000176 |           920176
+ TEST0000000000177 |           920177
+ TEST0000000000178 |           920178
+ TEST0000000000179 |           920179
+ TEST0000000000180 |                 
+ TEST0000000000181 |           920181
+ TEST0000000000182 |           920182
+ TEST0000000000183 |           920183
+ TEST0000000000184 |           920184
+ TEST0000000000185 |                 
+ TEST0000000000186 |           920186
+ TEST0000000000187 |           920187
+ TEST0000000000188 |           920188
+ TEST0000000000189 |           920189
+ TEST0000000000190 |                 
+ TEST0000000000191 |           920191
+ TEST0000000000192 |           920192
+ TEST0000000000193 |           920193
+ TEST0000000000194 |           920194
+ TEST0000000000195 |                 
+ TEST0000000000196 |           920196
+ TEST0000000000197 |           920197
+ TEST0000000000198 |           920198
+ TEST0000000000199 |           920199
+ TEST0000000000200 |                 
+ TEST0000000000201 |           920201
+ TEST0000000000202 |           920202
+ TEST0000000000203 |           920203
+ TEST0000000000204 |           920204
+ TEST0000000000205 |                 
+ TEST0000000000206 |           920206
+ TEST0000000000207 |           920207
+ TEST0000000000208 |           920208
+ TEST0000000000209 |           920209
+ TEST0000000000210 |                 
+ TEST0000000000211 |           920211
+ TEST0000000000212 |           920212
+ TEST0000000000213 |           920213
+ TEST0000000000214 |           920214
+ TEST0000000000215 |                 
+ TEST0000000000216 |           920216
+ TEST0000000000217 |           920217
+ TEST0000000000218 |           920218
+ TEST0000000000219 |           920219
+ TEST0000000000220 |                 
+ TEST0000000000221 |           920221
+ TEST0000000000222 |           920222
+ TEST0000000000223 |           920223
+ TEST0000000000224 |           920224
+ TEST0000000000225 |                 
+ TEST0000000000226 |           920226
+ TEST0000000000227 |           920227
+ TEST0000000000228 |           920228
+ TEST0000000000229 |           920229
+ TEST0000000000230 |                 
+ TEST0000000000231 |           920231
+ TEST0000000000232 |           920232
+ TEST0000000000233 |           920233
+ TEST0000000000234 |           920234
+ TEST0000000000235 |                 
+ TEST0000000000236 |           920236
+ TEST0000000000237 |           920237
+ TEST0000000000238 |           920238
+ TEST0000000000239 |           920239
+ TEST0000000000240 |                 
+(240 rows)
+
+=== Q13: ¿Qué pares de vehículos comparten modelo y color? ===
+ vin_a | vin_b | id_modelo | color 
+-------+-------+-----------+-------
+(0 rows)
+
+=== Q14: ¿Qué contrato, cliente y modelo corresponden a cada renta? ===
+ id_contrato | cod_cliente |        vin        |   marca    |   nombre   
+-------------+-------------+-------------------+------------+------------
+      920001 |      900001 | TEST0000000000001 | Chevrolet  | Aveo
+      920002 |      900002 | TEST0000000000002 | Chevrolet  | Colorado
+      920003 |      900003 | TEST0000000000003 | Chevrolet  | Cruze
+      920004 |      900004 | TEST0000000000004 | Chevrolet  | Equinox
+      920005 |      900005 | TEST0000000000005 | Chevrolet  | Malibu
+      920006 |      900006 | TEST0000000000006 | Chevrolet  | Silverado
+      920007 |      900007 | TEST0000000000007 | Chevrolet  | Sonic
+      920008 |      900008 | TEST0000000000008 | Chevrolet  | Spark
+      920009 |      900009 | TEST0000000000009 | Chevrolet  | Suburban
+      920010 |      900010 | TEST0000000000010 | Chevrolet  | Tahoe
+      920011 |      900011 | TEST0000000000011 | Chevrolet  | Traverse
+      920012 |      900012 | TEST0000000000012 | Chevrolet  | Trax
+      920013 |      900013 | TEST0000000000013 | Honda      | Accord
+      920014 |      900014 | TEST0000000000014 | Honda      | Civic
+      920015 |      900015 | TEST0000000000015 | Honda      | CR-V
+      920016 |      900016 | TEST0000000000016 | Honda      | Fit
+      920017 |      900017 | TEST0000000000017 | Honda      | HR-V
+      920018 |      900018 | TEST0000000000018 | Honda      | Insight
+      920019 |      900019 | TEST0000000000019 | Honda      | Odyssey
+      920020 |      900020 | TEST0000000000020 | Honda      | Pilot
+      920021 |      900021 | TEST0000000000021 | Honda      | Ridgeline
+      920022 |      900022 | TEST0000000000022 | Hyundai    | Accent
+      920023 |      900023 | TEST0000000000023 | Hyundai    | Elantra
+      920024 |      900024 | TEST0000000000024 | Hyundai    | Kona
+      920025 |      900025 | TEST0000000000025 | Hyundai    | Santa Fe
+      920026 |      900026 | TEST0000000000026 | Hyundai    | Sonata
+      920027 |      900027 | TEST0000000000027 | Hyundai    | Tucson
+      920028 |      900028 | TEST0000000000028 | Hyundai    | Veloster
+      920029 |      900029 | TEST0000000000029 | Hyundai    | Venue
+      920030 |      900030 | TEST0000000000030 | Kia        | Carnival
+      920031 |      900031 | TEST0000000000031 | Kia        | Forte
+      920032 |      900032 | TEST0000000000032 | Kia        | K5
+      920033 |      900033 | TEST0000000000033 | Kia        | Optima
+      920034 |      900034 | TEST0000000000034 | Kia        | Rio
+      920035 |      900035 | TEST0000000000035 | Kia        | Rondo
+      920036 |      900036 | TEST0000000000036 | Kia        | Sedona
+      920037 |      900037 | TEST0000000000037 | Kia        | Seltos
+      920038 |      900038 | TEST0000000000038 | Kia        | Sorento
+      920039 |      900039 | TEST0000000000039 | Kia        | Soul
+      920040 |      900040 | TEST0000000000040 | Kia        | Sportage
+      920041 |      900041 | TEST0000000000041 | Kia        | Telluride
+      920042 |      900042 | TEST0000000000042 | Mazda      | CX-3
+      920043 |      900043 | TEST0000000000043 | Mazda      | CX-30
+      920044 |      900044 | TEST0000000000044 | Mazda      | CX-5
+      920045 |      900045 | TEST0000000000045 | Mazda      | CX-9
+      920046 |      900046 | TEST0000000000046 | Mazda      | Mazda3
+      920047 |      900047 | TEST0000000000047 | Mazda      | Mazda6
+      920048 |      900048 | TEST0000000000048 | Nissan     | Altima
+      920049 |      900049 | TEST0000000000049 | Nissan     | Frontier
+      920050 |      900050 | TEST0000000000050 | Nissan     | Kicks
+      920051 |      900051 | TEST0000000000051 | Nissan     | Maxima
+      920052 |      900052 | TEST0000000000052 | Nissan     | Murano
+      920053 |      900053 | TEST0000000000053 | Nissan     | Pathfinder
+      920054 |      900054 | TEST0000000000054 | Nissan     | Rogue
+      920055 |      900055 | TEST0000000000055 | Nissan     | Sentra
+      920056 |      900056 | TEST0000000000056 | Nissan     | Versa
+      920057 |      900057 | TEST0000000000057 | Toyota     | 4Runner
+      920058 |      900058 | TEST0000000000058 | Toyota     | Camry
+      920059 |      900059 | TEST0000000000059 | Toyota     | Corolla
+      920060 |      900060 | TEST0000000000060 | Toyota     | Highlander
+      920061 |      900061 | TEST0000000000061 | Toyota     | Prius
+      920062 |      900062 | TEST0000000000062 | Toyota     | RAV4
+      920063 |      900063 | TEST0000000000063 | Toyota     | Sienna
+      920064 |      900064 | TEST0000000000064 | Toyota     | Tacoma
+      920065 |      900065 | TEST0000000000065 | Toyota     | Tundra
+      920066 |      900066 | TEST0000000000066 | Toyota     | Yaris
+      920067 |      900067 | TEST0000000000067 | Volkswagen | Atlas
+      920068 |      900068 | TEST0000000000068 | Volkswagen | Beetle
+      920069 |      900069 | TEST0000000000069 | Volkswagen | Golf
+      920070 |      900070 | TEST0000000000070 | Volkswagen | Jetta
+      920071 |      900071 | TEST0000000000071 | Volkswagen | Passat
+      920072 |      900072 | TEST0000000000072 | Volkswagen | Taos
+      920073 |      900073 | TEST0000000000073 | Volkswagen | Tiguan
+      920074 |      900074 | TEST0000000000074 | Chevrolet  | Aveo
+      920075 |      900075 | TEST0000000000075 | Chevrolet  | Colorado
+      920076 |      900076 | TEST0000000000076 | Chevrolet  | Cruze
+      920077 |      900077 | TEST0000000000077 | Chevrolet  | Equinox
+      920078 |      900078 | TEST0000000000078 | Chevrolet  | Malibu
+      920079 |      900079 | TEST0000000000079 | Chevrolet  | Silverado
+      920080 |      900080 | TEST0000000000080 | Chevrolet  | Sonic
+      920081 |      900081 | TEST0000000000081 | Chevrolet  | Spark
+      920082 |      900082 | TEST0000000000082 | Chevrolet  | Suburban
+      920083 |      900083 | TEST0000000000083 | Chevrolet  | Tahoe
+      920084 |      900084 | TEST0000000000084 | Chevrolet  | Traverse
+      920085 |      900085 | TEST0000000000085 | Chevrolet  | Trax
+      920086 |      900086 | TEST0000000000086 | Honda      | Accord
+      920087 |      900087 | TEST0000000000087 | Honda      | Civic
+      920088 |      900088 | TEST0000000000088 | Honda      | CR-V
+      920089 |      900089 | TEST0000000000089 | Honda      | Fit
+      920090 |      900090 | TEST0000000000090 | Honda      | HR-V
+      920091 |      900091 | TEST0000000000091 | Honda      | Insight
+      920092 |      900092 | TEST0000000000092 | Honda      | Odyssey
+      920093 |      900093 | TEST0000000000093 | Honda      | Pilot
+      920094 |      900094 | TEST0000000000094 | Honda      | Ridgeline
+      920095 |      900095 | TEST0000000000095 | Hyundai    | Accent
+      920096 |      900096 | TEST0000000000096 | Hyundai    | Elantra
+      920097 |      900097 | TEST0000000000097 | Hyundai    | Kona
+      920098 |      900098 | TEST0000000000098 | Hyundai    | Santa Fe
+      920099 |      900099 | TEST0000000000099 | Hyundai    | Sonata
+      920100 |      900100 | TEST0000000000100 | Hyundai    | Tucson
+      920101 |      900101 | TEST0000000000101 | Hyundai    | Veloster
+      920102 |      900102 | TEST0000000000102 | Hyundai    | Venue
+      920103 |      900103 | TEST0000000000103 | Kia        | Carnival
+      920104 |      900104 | TEST0000000000104 | Kia        | Forte
+      920105 |      900105 | TEST0000000000105 | Kia        | K5
+      920106 |      900106 | TEST0000000000106 | Kia        | Optima
+      920107 |      900107 | TEST0000000000107 | Kia        | Rio
+      920108 |      900108 | TEST0000000000108 | Kia        | Rondo
+      920109 |      900109 | TEST0000000000109 | Kia        | Sedona
+      920110 |      900110 | TEST0000000000110 | Kia        | Seltos
+      920111 |      900111 | TEST0000000000111 | Kia        | Sorento
+      920112 |      900112 | TEST0000000000112 | Kia        | Soul
+      920113 |      900113 | TEST0000000000113 | Kia        | Sportage
+      920114 |      900114 | TEST0000000000114 | Kia        | Telluride
+      920115 |      900115 | TEST0000000000115 | Mazda      | CX-3
+      920116 |      900116 | TEST0000000000116 | Mazda      | CX-30
+      920117 |      900117 | TEST0000000000117 | Mazda      | CX-5
+      920118 |      900118 | TEST0000000000118 | Mazda      | CX-9
+      920119 |      900119 | TEST0000000000119 | Mazda      | Mazda3
+      920120 |      900120 | TEST0000000000120 | Mazda      | Mazda6
+      920121 |      900121 | TEST0000000000121 | Nissan     | Altima
+      920122 |      900122 | TEST0000000000122 | Nissan     | Frontier
+      920123 |      900123 | TEST0000000000123 | Nissan     | Kicks
+      920124 |      900124 | TEST0000000000124 | Nissan     | Maxima
+      920125 |      900125 | TEST0000000000125 | Nissan     | Murano
+      920126 |      900126 | TEST0000000000126 | Nissan     | Pathfinder
+      920127 |      900127 | TEST0000000000127 | Nissan     | Rogue
+      920128 |      900128 | TEST0000000000128 | Nissan     | Sentra
+      920129 |      900129 | TEST0000000000129 | Nissan     | Versa
+      920130 |      900130 | TEST0000000000130 | Toyota     | 4Runner
+      920131 |      900131 | TEST0000000000131 | Toyota     | Camry
+      920132 |      900132 | TEST0000000000132 | Toyota     | Corolla
+      920133 |      900133 | TEST0000000000133 | Toyota     | Highlander
+      920134 |      900134 | TEST0000000000134 | Toyota     | Prius
+      920135 |      900135 | TEST0000000000135 | Toyota     | RAV4
+      920136 |      900136 | TEST0000000000136 | Toyota     | Sienna
+      920137 |      900137 | TEST0000000000137 | Toyota     | Tacoma
+      920138 |      900138 | TEST0000000000138 | Toyota     | Tundra
+      920139 |      900139 | TEST0000000000139 | Toyota     | Yaris
+      920140 |      900140 | TEST0000000000140 | Volkswagen | Atlas
+      920141 |      900141 | TEST0000000000141 | Volkswagen | Beetle
+      920142 |      900142 | TEST0000000000142 | Volkswagen | Golf
+      920143 |      900143 | TEST0000000000143 | Volkswagen | Jetta
+      920144 |      900144 | TEST0000000000144 | Volkswagen | Passat
+      920145 |      900145 | TEST0000000000145 | Volkswagen | Taos
+      920146 |      900146 | TEST0000000000146 | Volkswagen | Tiguan
+      920147 |      900147 | TEST0000000000147 | Chevrolet  | Aveo
+      920148 |      900148 | TEST0000000000148 | Chevrolet  | Colorado
+      920149 |      900149 | TEST0000000000149 | Chevrolet  | Cruze
+      920150 |      900150 | TEST0000000000150 | Chevrolet  | Equinox
+      920151 |      900151 | TEST0000000000151 | Chevrolet  | Malibu
+      920152 |      900152 | TEST0000000000152 | Chevrolet  | Silverado
+      920153 |      900153 | TEST0000000000153 | Chevrolet  | Sonic
+      920154 |      900154 | TEST0000000000154 | Chevrolet  | Spark
+      920155 |      900155 | TEST0000000000155 | Chevrolet  | Suburban
+      920156 |      900156 | TEST0000000000156 | Chevrolet  | Tahoe
+      920157 |      900157 | TEST0000000000157 | Chevrolet  | Traverse
+      920158 |      900158 | TEST0000000000158 | Chevrolet  | Trax
+      920159 |      900159 | TEST0000000000159 | Honda      | Accord
+      920160 |      900160 | TEST0000000000160 | Honda      | Civic
+      920161 |      900161 | TEST0000000000161 | Honda      | CR-V
+      920162 |      900162 | TEST0000000000162 | Honda      | Fit
+      920163 |      900163 | TEST0000000000163 | Honda      | HR-V
+      920164 |      900164 | TEST0000000000164 | Honda      | Insight
+      920165 |      900165 | TEST0000000000165 | Honda      | Odyssey
+      920166 |      900166 | TEST0000000000166 | Honda      | Pilot
+      920167 |      900167 | TEST0000000000167 | Honda      | Ridgeline
+      920168 |      900168 | TEST0000000000168 | Hyundai    | Accent
+      920169 |      900169 | TEST0000000000169 | Hyundai    | Elantra
+      920170 |      900170 | TEST0000000000170 | Hyundai    | Kona
+      920171 |      900171 | TEST0000000000171 | Hyundai    | Santa Fe
+      920172 |      900172 | TEST0000000000172 | Hyundai    | Sonata
+      920173 |      900173 | TEST0000000000173 | Hyundai    | Tucson
+      920174 |      900174 | TEST0000000000174 | Hyundai    | Veloster
+      920175 |      900175 | TEST0000000000175 | Hyundai    | Venue
+      920176 |      900176 | TEST0000000000176 | Kia        | Carnival
+      920177 |      900177 | TEST0000000000177 | Kia        | Forte
+      920178 |      900178 | TEST0000000000178 | Kia        | K5
+      920179 |      900179 | TEST0000000000179 | Kia        | Optima
+      920180 |      900180 | TEST0000000000180 | Kia        | Rio
+      920181 |      900181 | TEST0000000000181 | Kia        | Rondo
+      920182 |      900182 | TEST0000000000182 | Kia        | Sedona
+      920183 |      900183 | TEST0000000000183 | Kia        | Seltos
+      920184 |      900184 | TEST0000000000184 | Kia        | Sorento
+      920185 |      900185 | TEST0000000000185 | Kia        | Soul
+      920186 |      900186 | TEST0000000000186 | Kia        | Sportage
+      920187 |      900187 | TEST0000000000187 | Kia        | Telluride
+      920188 |      900188 | TEST0000000000188 | Mazda      | CX-3
+      920189 |      900189 | TEST0000000000189 | Mazda      | CX-30
+      920190 |      900190 | TEST0000000000190 | Mazda      | CX-5
+      920191 |      900191 | TEST0000000000191 | Mazda      | CX-9
+      920192 |      900192 | TEST0000000000192 | Mazda      | Mazda3
+      920193 |      900193 | TEST0000000000193 | Mazda      | Mazda6
+      920194 |      900194 | TEST0000000000194 | Nissan     | Altima
+      920195 |      900195 | TEST0000000000195 | Nissan     | Frontier
+      920196 |      900196 | TEST0000000000196 | Nissan     | Kicks
+      920197 |      900197 | TEST0000000000197 | Nissan     | Maxima
+      920198 |      900198 | TEST0000000000198 | Nissan     | Murano
+      920199 |      900199 | TEST0000000000199 | Nissan     | Pathfinder
+      920200 |      900200 | TEST0000000000200 | Nissan     | Rogue
+      920201 |      900201 | TEST0000000000201 | Nissan     | Sentra
+      920202 |      900202 | TEST0000000000202 | Nissan     | Versa
+      920203 |      900203 | TEST0000000000203 | Toyota     | 4Runner
+      920204 |      900204 | TEST0000000000204 | Toyota     | Camry
+      920205 |      900205 | TEST0000000000205 | Toyota     | Corolla
+      920206 |      900206 | TEST0000000000206 | Toyota     | Highlander
+      920207 |      900207 | TEST0000000000207 | Toyota     | Prius
+      920208 |      900208 | TEST0000000000208 | Toyota     | RAV4
+      920209 |      900209 | TEST0000000000209 | Toyota     | Sienna
+      920210 |      900210 | TEST0000000000210 | Toyota     | Tacoma
+      920211 |      900211 | TEST0000000000211 | Toyota     | Tundra
+      920212 |      900212 | TEST0000000000212 | Toyota     | Yaris
+      920213 |      900213 | TEST0000000000213 | Volkswagen | Atlas
+      920214 |      900214 | TEST0000000000214 | Volkswagen | Beetle
+      920215 |      900215 | TEST0000000000215 | Volkswagen | Golf
+      920216 |      900216 | TEST0000000000216 | Volkswagen | Jetta
+      920217 |      900217 | TEST0000000000217 | Volkswagen | Passat
+      920218 |      900218 | TEST0000000000218 | Volkswagen | Taos
+      920219 |      900219 | TEST0000000000219 | Volkswagen | Tiguan
+      920220 |      900220 | TEST0000000000220 | Chevrolet  | Aveo
+      920221 |      900221 | TEST0000000000221 | Chevrolet  | Colorado
+      920222 |      900222 | TEST0000000000222 | Chevrolet  | Cruze
+      920223 |      900223 | TEST0000000000223 | Chevrolet  | Equinox
+      920224 |      900224 | TEST0000000000224 | Chevrolet  | Malibu
+      920225 |      900225 | TEST0000000000225 | Chevrolet  | Silverado
+      920226 |      900226 | TEST0000000000226 | Chevrolet  | Sonic
+      920227 |      900227 | TEST0000000000227 | Chevrolet  | Spark
+      920228 |      900228 | TEST0000000000228 | Chevrolet  | Suburban
+      920229 |      900229 | TEST0000000000229 | Chevrolet  | Tahoe
+      920230 |      900230 | TEST0000000000230 | Chevrolet  | Traverse
+      920231 |      900231 | TEST0000000000231 | Chevrolet  | Trax
+      920232 |      900232 | TEST0000000000232 | Honda      | Accord
+      920233 |      900233 | TEST0000000000233 | Honda      | Civic
+      920234 |      900234 | TEST0000000000234 | Honda      | CR-V
+      920235 |      900235 | TEST0000000000235 | Honda      | Fit
+      920236 |      900236 | TEST0000000000236 | Honda      | HR-V
+      920237 |      900237 | TEST0000000000237 | Honda      | Insight
+      920238 |      900238 | TEST0000000000238 | Honda      | Odyssey
+      920239 |      900239 | TEST0000000000239 | Honda      | Pilot
+      920240 |      900240 | TEST0000000000240 | Honda      | Ridgeline
+(240 rows)
+
+=== Q15: ¿Qué vehículos tienen revisión o reparación registrada? ===
+        vin        
+-------------------
+ TEST0000000000001
+ TEST0000000000002
+ TEST0000000000003
+ TEST0000000000004
+ TEST0000000000005
+ TEST0000000000006
+ TEST0000000000007
+ TEST0000000000008
+ TEST0000000000009
+ TEST0000000000010
+ TEST0000000000011
+ TEST0000000000012
+ TEST0000000000013
+ TEST0000000000014
+ TEST0000000000015
+ TEST0000000000016
+ TEST0000000000017
+ TEST0000000000018
+ TEST0000000000019
+ TEST0000000000020
+ TEST0000000000021
+ TEST0000000000022
+ TEST0000000000023
+ TEST0000000000024
+ TEST0000000000025
+ TEST0000000000026
+ TEST0000000000027
+ TEST0000000000028
+ TEST0000000000029
+ TEST0000000000030
+ TEST0000000000031
+ TEST0000000000032
+ TEST0000000000033
+ TEST0000000000034
+ TEST0000000000035
+ TEST0000000000036
+ TEST0000000000037
+ TEST0000000000038
+ TEST0000000000039
+ TEST0000000000040
+ TEST0000000000041
+ TEST0000000000042
+ TEST0000000000043
+ TEST0000000000044
+ TEST0000000000045
+ TEST0000000000046
+ TEST0000000000047
+ TEST0000000000048
+ TEST0000000000049
+ TEST0000000000050
+ TEST0000000000051
+ TEST0000000000052
+ TEST0000000000053
+ TEST0000000000054
+ TEST0000000000055
+ TEST0000000000056
+ TEST0000000000057
+ TEST0000000000058
+ TEST0000000000059
+ TEST0000000000060
+ TEST0000000000061
+ TEST0000000000062
+ TEST0000000000063
+ TEST0000000000064
+ TEST0000000000065
+ TEST0000000000066
+ TEST0000000000067
+ TEST0000000000068
+ TEST0000000000069
+ TEST0000000000070
+ TEST0000000000071
+ TEST0000000000072
+ TEST0000000000073
+ TEST0000000000074
+ TEST0000000000075
+ TEST0000000000076
+ TEST0000000000077
+ TEST0000000000078
+ TEST0000000000079
+ TEST0000000000080
+ TEST0000000000081
+ TEST0000000000082
+ TEST0000000000083
+ TEST0000000000084
+ TEST0000000000085
+ TEST0000000000086
+ TEST0000000000087
+ TEST0000000000088
+ TEST0000000000089
+ TEST0000000000090
+ TEST0000000000091
+ TEST0000000000092
+ TEST0000000000093
+ TEST0000000000094
+ TEST0000000000095
+ TEST0000000000096
+ TEST0000000000097
+ TEST0000000000098
+ TEST0000000000099
+ TEST0000000000100
+ TEST0000000000101
+ TEST0000000000102
+ TEST0000000000103
+ TEST0000000000104
+ TEST0000000000105
+ TEST0000000000106
+ TEST0000000000107
+ TEST0000000000108
+ TEST0000000000109
+ TEST0000000000110
+ TEST0000000000111
+ TEST0000000000112
+ TEST0000000000113
+ TEST0000000000114
+ TEST0000000000115
+ TEST0000000000116
+ TEST0000000000117
+ TEST0000000000118
+ TEST0000000000119
+ TEST0000000000120
+ TEST0000000000121
+ TEST0000000000122
+ TEST0000000000123
+ TEST0000000000124
+ TEST0000000000125
+ TEST0000000000126
+ TEST0000000000127
+ TEST0000000000128
+ TEST0000000000129
+ TEST0000000000130
+ TEST0000000000131
+ TEST0000000000132
+ TEST0000000000133
+ TEST0000000000134
+ TEST0000000000135
+ TEST0000000000136
+ TEST0000000000137
+ TEST0000000000138
+ TEST0000000000139
+ TEST0000000000140
+ TEST0000000000141
+ TEST0000000000142
+ TEST0000000000143
+ TEST0000000000144
+ TEST0000000000145
+ TEST0000000000146
+ TEST0000000000147
+ TEST0000000000148
+ TEST0000000000149
+ TEST0000000000150
+ TEST0000000000151
+ TEST0000000000152
+ TEST0000000000153
+ TEST0000000000154
+ TEST0000000000155
+ TEST0000000000156
+ TEST0000000000157
+ TEST0000000000158
+ TEST0000000000159
+ TEST0000000000160
+ TEST0000000000161
+ TEST0000000000162
+ TEST0000000000163
+ TEST0000000000164
+ TEST0000000000165
+ TEST0000000000166
+ TEST0000000000167
+ TEST0000000000168
+ TEST0000000000169
+ TEST0000000000170
+ TEST0000000000171
+ TEST0000000000172
+ TEST0000000000173
+ TEST0000000000174
+ TEST0000000000175
+ TEST0000000000176
+ TEST0000000000177
+ TEST0000000000178
+ TEST0000000000179
+ TEST0000000000180
+ TEST0000000000181
+ TEST0000000000182
+ TEST0000000000183
+ TEST0000000000184
+ TEST0000000000185
+ TEST0000000000186
+ TEST0000000000187
+ TEST0000000000188
+ TEST0000000000189
+ TEST0000000000190
+ TEST0000000000191
+ TEST0000000000192
+ TEST0000000000193
+ TEST0000000000194
+ TEST0000000000195
+ TEST0000000000196
+ TEST0000000000197
+ TEST0000000000198
+ TEST0000000000199
+ TEST0000000000200
+ TEST0000000000201
+ TEST0000000000202
+ TEST0000000000203
+ TEST0000000000204
+ TEST0000000000205
+ TEST0000000000206
+ TEST0000000000207
+ TEST0000000000208
+ TEST0000000000209
+ TEST0000000000210
+ TEST0000000000211
+ TEST0000000000212
+ TEST0000000000213
+ TEST0000000000214
+ TEST0000000000215
+ TEST0000000000216
+ TEST0000000000217
+ TEST0000000000218
+ TEST0000000000219
+ TEST0000000000220
+ TEST0000000000221
+ TEST0000000000222
+ TEST0000000000223
+ TEST0000000000224
+ TEST0000000000225
+ TEST0000000000226
+ TEST0000000000227
+ TEST0000000000228
+ TEST0000000000229
+ TEST0000000000230
+ TEST0000000000231
+ TEST0000000000232
+ TEST0000000000233
+ TEST0000000000234
+ TEST0000000000235
+ TEST0000000000236
+ TEST0000000000237
+ TEST0000000000238
+ TEST0000000000239
+ TEST0000000000240
+(240 rows)
+
+=== Q16: ¿Qué vehículos no tienen contrato vigente? ===
+        vin        
+-------------------
+ TEST0000000000005
+ TEST0000000000010
+ TEST0000000000015
+ TEST0000000000020
+ TEST0000000000025
+ TEST0000000000030
+ TEST0000000000035
+ TEST0000000000040
+ TEST0000000000045
+ TEST0000000000050
+ TEST0000000000055
+ TEST0000000000060
+ TEST0000000000065
+ TEST0000000000070
+ TEST0000000000075
+ TEST0000000000080
+ TEST0000000000085
+ TEST0000000000090
+ TEST0000000000095
+ TEST0000000000100
+ TEST0000000000105
+ TEST0000000000110
+ TEST0000000000115
+ TEST0000000000120
+ TEST0000000000125
+ TEST0000000000130
+ TEST0000000000135
+ TEST0000000000140
+ TEST0000000000145
+ TEST0000000000150
+ TEST0000000000155
+ TEST0000000000160
+ TEST0000000000165
+ TEST0000000000170
+ TEST0000000000175
+ TEST0000000000180
+ TEST0000000000185
+ TEST0000000000190
+ TEST0000000000195
+ TEST0000000000200
+ TEST0000000000205
+ TEST0000000000210
+ TEST0000000000215
+ TEST0000000000220
+ TEST0000000000225
+ TEST0000000000230
+ TEST0000000000235
+ TEST0000000000240
+(48 rows)
+
+=== Q17: ¿Qué contratos tienen pagos por encima del monto promedio de todos los pagos? ===
+ id_contrato 
+-------------
+      920003
+      920004
+      920008
+      920009
+      920013
+      920014
+      920018
+      920019
+      920023
+      920024
+      920028
+      920029
+      920033
+      920034
+      920038
+      920039
+      920043
+      920044
+      920048
+      920049
+      920053
+      920054
+      920058
+      920059
+      920063
+      920064
+      920068
+      920069
+      920073
+      920074
+      920078
+      920079
+      920083
+      920084
+      920088
+      920089
+      920093
+      920094
+      920098
+      920099
+      920103
+      920104
+      920108
+      920109
+      920113
+      920114
+      920118
+      920119
+      920123
+      920124
+      920128
+      920129
+      920133
+      920134
+      920138
+      920139
+      920143
+      920144
+      920148
+      920149
+      920153
+      920154
+      920158
+      920159
+      920163
+      920164
+      920168
+      920169
+      920173
+      920174
+      920178
+      920179
+      920183
+      920184
+      920188
+      920189
+      920193
+      920194
+      920198
+      920199
+      920203
+      920204
+      920208
+      920209
+      920213
+      920214
+      920218
+      920219
+      920223
+      920224
+      920228
+      920229
+      920233
+      920234
+      920238
+      920239
+(96 rows)
+
+=== Q18: ¿Qué vehículos pertenecen a modelos Honda o Toyota? ===
+        vin        | id_modelo 
+-------------------+-----------
+ TEST0000000000013 |        13
+ TEST0000000000014 |        14
+ TEST0000000000015 |        15
+ TEST0000000000016 |        16
+ TEST0000000000017 |        17
+ TEST0000000000018 |        18
+ TEST0000000000019 |        19
+ TEST0000000000020 |        20
+ TEST0000000000021 |        21
+ TEST0000000000057 |        57
+ TEST0000000000058 |        58
+ TEST0000000000059 |        59
+ TEST0000000000060 |        60
+ TEST0000000000061 |        61
+ TEST0000000000062 |        62
+ TEST0000000000063 |        63
+ TEST0000000000064 |        64
+ TEST0000000000065 |        65
+ TEST0000000000066 |        66
+ TEST0000000000086 |        13
+ TEST0000000000087 |        14
+ TEST0000000000088 |        15
+ TEST0000000000089 |        16
+ TEST0000000000090 |        17
+ TEST0000000000091 |        18
+ TEST0000000000092 |        19
+ TEST0000000000093 |        20
+ TEST0000000000094 |        21
+ TEST0000000000130 |        57
+ TEST0000000000131 |        58
+ TEST0000000000132 |        59
+ TEST0000000000133 |        60
+ TEST0000000000134 |        61
+ TEST0000000000135 |        62
+ TEST0000000000136 |        63
+ TEST0000000000137 |        64
+ TEST0000000000138 |        65
+ TEST0000000000139 |        66
+ TEST0000000000159 |        13
+ TEST0000000000160 |        14
+ TEST0000000000161 |        15
+ TEST0000000000162 |        16
+ TEST0000000000163 |        17
+ TEST0000000000164 |        18
+ TEST0000000000165 |        19
+ TEST0000000000166 |        20
+ TEST0000000000167 |        21
+ TEST0000000000203 |        57
+ TEST0000000000204 |        58
+ TEST0000000000205 |        59
+ TEST0000000000206 |        60
+ TEST0000000000207 |        61
+ TEST0000000000208 |        62
+ TEST0000000000209 |        63
+ TEST0000000000210 |        64
+ TEST0000000000211 |        65
+ TEST0000000000212 |        66
+ TEST0000000000232 |        13
+ TEST0000000000233 |        14
+ TEST0000000000234 |        15
+ TEST0000000000235 |        16
+ TEST0000000000236 |        17
+ TEST0000000000237 |        18
+ TEST0000000000238 |        19
+ TEST0000000000239 |        20
+ TEST0000000000240 |        21
+(66 rows)
+
+=== Q19: ¿Qué refacciones cuestan más que todos los precios de refacciones menores a 200 pesos? ===
+ cod_refaccion |         nombre          | costo  
+---------------+-------------------------+--------
+        940006 | Refaccion de prueba 006 | 210.00
+        940036 | Refaccion de prueba 036 | 210.00
+        940066 | Refaccion de prueba 066 | 210.00
+        940096 | Refaccion de prueba 096 | 210.00
+        940126 | Refaccion de prueba 126 | 210.00
+        940156 | Refaccion de prueba 156 | 210.00
+        940186 | Refaccion de prueba 186 | 210.00
+        940216 | Refaccion de prueba 216 | 210.00
+        940007 | Refaccion de prueba 007 | 225.00
+        940037 | Refaccion de prueba 037 | 225.00
+        940067 | Refaccion de prueba 067 | 225.00
+        940097 | Refaccion de prueba 097 | 225.00
+        940127 | Refaccion de prueba 127 | 225.00
+        940157 | Refaccion de prueba 157 | 225.00
+        940187 | Refaccion de prueba 187 | 225.00
+        940217 | Refaccion de prueba 217 | 225.00
+        940008 | Refaccion de prueba 008 | 240.00
+        940038 | Refaccion de prueba 038 | 240.00
+        940068 | Refaccion de prueba 068 | 240.00
+        940098 | Refaccion de prueba 098 | 240.00
+        940128 | Refaccion de prueba 128 | 240.00
+        940158 | Refaccion de prueba 158 | 240.00
+        940188 | Refaccion de prueba 188 | 240.00
+        940218 | Refaccion de prueba 218 | 240.00
+        940009 | Refaccion de prueba 009 | 255.00
+        940039 | Refaccion de prueba 039 | 255.00
+        940069 | Refaccion de prueba 069 | 255.00
+        940099 | Refaccion de prueba 099 | 255.00
+        940129 | Refaccion de prueba 129 | 255.00
+        940159 | Refaccion de prueba 159 | 255.00
+        940189 | Refaccion de prueba 189 | 255.00
+        940219 | Refaccion de prueba 219 | 255.00
+        940010 | Refaccion de prueba 010 | 270.00
+        940040 | Refaccion de prueba 040 | 270.00
+        940070 | Refaccion de prueba 070 | 270.00
+        940100 | Refaccion de prueba 100 | 270.00
+        940130 | Refaccion de prueba 130 | 270.00
+        940160 | Refaccion de prueba 160 | 270.00
+        940190 | Refaccion de prueba 190 | 270.00
+        940220 | Refaccion de prueba 220 | 270.00
+        940011 | Refaccion de prueba 011 | 285.00
+        940041 | Refaccion de prueba 041 | 285.00
+        940071 | Refaccion de prueba 071 | 285.00
+        940101 | Refaccion de prueba 101 | 285.00
+        940131 | Refaccion de prueba 131 | 285.00
+        940161 | Refaccion de prueba 161 | 285.00
+        940191 | Refaccion de prueba 191 | 285.00
+        940221 | Refaccion de prueba 221 | 285.00
+        940012 | Refaccion de prueba 012 | 300.00
+        940042 | Refaccion de prueba 042 | 300.00
+        940072 | Refaccion de prueba 072 | 300.00
+        940102 | Refaccion de prueba 102 | 300.00
+        940132 | Refaccion de prueba 132 | 300.00
+        940162 | Refaccion de prueba 162 | 300.00
+        940192 | Refaccion de prueba 192 | 300.00
+        940222 | Refaccion de prueba 222 | 300.00
+        940013 | Refaccion de prueba 013 | 315.00
+        940043 | Refaccion de prueba 043 | 315.00
+        940073 | Refaccion de prueba 073 | 315.00
+        940103 | Refaccion de prueba 103 | 315.00
+        940133 | Refaccion de prueba 133 | 315.00
+        940163 | Refaccion de prueba 163 | 315.00
+        940193 | Refaccion de prueba 193 | 315.00
+        940223 | Refaccion de prueba 223 | 315.00
+        940014 | Refaccion de prueba 014 | 330.00
+        940044 | Refaccion de prueba 044 | 330.00
+        940074 | Refaccion de prueba 074 | 330.00
+        940104 | Refaccion de prueba 104 | 330.00
+        940134 | Refaccion de prueba 134 | 330.00
+        940164 | Refaccion de prueba 164 | 330.00
+        940194 | Refaccion de prueba 194 | 330.00
+        940224 | Refaccion de prueba 224 | 330.00
+        940015 | Refaccion de prueba 015 | 345.00
+        940045 | Refaccion de prueba 045 | 345.00
+        940075 | Refaccion de prueba 075 | 345.00
+        940105 | Refaccion de prueba 105 | 345.00
+        940135 | Refaccion de prueba 135 | 345.00
+        940165 | Refaccion de prueba 165 | 345.00
+        940195 | Refaccion de prueba 195 | 345.00
+        940225 | Refaccion de prueba 225 | 345.00
+        940016 | Refaccion de prueba 016 | 360.00
+        940046 | Refaccion de prueba 046 | 360.00
+        940076 | Refaccion de prueba 076 | 360.00
+        940106 | Refaccion de prueba 106 | 360.00
+        940136 | Refaccion de prueba 136 | 360.00
+        940166 | Refaccion de prueba 166 | 360.00
+        940196 | Refaccion de prueba 196 | 360.00
+        940226 | Refaccion de prueba 226 | 360.00
+        940017 | Refaccion de prueba 017 | 375.00
+        940047 | Refaccion de prueba 047 | 375.00
+        940077 | Refaccion de prueba 077 | 375.00
+        940107 | Refaccion de prueba 107 | 375.00
+        940137 | Refaccion de prueba 137 | 375.00
+        940167 | Refaccion de prueba 167 | 375.00
+        940197 | Refaccion de prueba 197 | 375.00
+        940227 | Refaccion de prueba 227 | 375.00
+        940018 | Refaccion de prueba 018 | 390.00
+        940048 | Refaccion de prueba 048 | 390.00
+        940078 | Refaccion de prueba 078 | 390.00
+        940108 | Refaccion de prueba 108 | 390.00
+        940138 | Refaccion de prueba 138 | 390.00
+        940168 | Refaccion de prueba 168 | 390.00
+        940198 | Refaccion de prueba 198 | 390.00
+        940228 | Refaccion de prueba 228 | 390.00
+        940019 | Refaccion de prueba 019 | 405.00
+        940049 | Refaccion de prueba 049 | 405.00
+        940079 | Refaccion de prueba 079 | 405.00
+        940109 | Refaccion de prueba 109 | 405.00
+        940139 | Refaccion de prueba 139 | 405.00
+        940169 | Refaccion de prueba 169 | 405.00
+        940199 | Refaccion de prueba 199 | 405.00
+        940229 | Refaccion de prueba 229 | 405.00
+        940020 | Refaccion de prueba 020 | 420.00
+        940050 | Refaccion de prueba 050 | 420.00
+        940080 | Refaccion de prueba 080 | 420.00
+        940110 | Refaccion de prueba 110 | 420.00
+        940140 | Refaccion de prueba 140 | 420.00
+        940170 | Refaccion de prueba 170 | 420.00
+        940200 | Refaccion de prueba 200 | 420.00
+        940230 | Refaccion de prueba 230 | 420.00
+        940021 | Refaccion de prueba 021 | 435.00
+        940051 | Refaccion de prueba 051 | 435.00
+        940081 | Refaccion de prueba 081 | 435.00
+        940111 | Refaccion de prueba 111 | 435.00
+        940141 | Refaccion de prueba 141 | 435.00
+        940171 | Refaccion de prueba 171 | 435.00
+        940201 | Refaccion de prueba 201 | 435.00
+        940231 | Refaccion de prueba 231 | 435.00
+        940022 | Refaccion de prueba 022 | 450.00
+        940052 | Refaccion de prueba 052 | 450.00
+        940082 | Refaccion de prueba 082 | 450.00
+        940112 | Refaccion de prueba 112 | 450.00
+        940142 | Refaccion de prueba 142 | 450.00
+        940172 | Refaccion de prueba 172 | 450.00
+        940202 | Refaccion de prueba 202 | 450.00
+        940232 | Refaccion de prueba 232 | 450.00
+        940023 | Refaccion de prueba 023 | 465.00
+        940053 | Refaccion de prueba 053 | 465.00
+        940083 | Refaccion de prueba 083 | 465.00
+        940113 | Refaccion de prueba 113 | 465.00
+        940143 | Refaccion de prueba 143 | 465.00
+        940173 | Refaccion de prueba 173 | 465.00
+        940203 | Refaccion de prueba 203 | 465.00
+        940233 | Refaccion de prueba 233 | 465.00
+        940024 | Refaccion de prueba 024 | 480.00
+        940054 | Refaccion de prueba 054 | 480.00
+        940084 | Refaccion de prueba 084 | 480.00
+        940114 | Refaccion de prueba 114 | 480.00
+        940144 | Refaccion de prueba 144 | 480.00
+        940174 | Refaccion de prueba 174 | 480.00
+        940204 | Refaccion de prueba 204 | 480.00
+        940234 | Refaccion de prueba 234 | 480.00
+        940025 | Refaccion de prueba 025 | 495.00
+        940055 | Refaccion de prueba 055 | 495.00
+        940085 | Refaccion de prueba 085 | 495.00
+        940115 | Refaccion de prueba 115 | 495.00
+        940145 | Refaccion de prueba 145 | 495.00
+        940175 | Refaccion de prueba 175 | 495.00
+        940205 | Refaccion de prueba 205 | 495.00
+        940235 | Refaccion de prueba 235 | 495.00
+        940026 | Refaccion de prueba 026 | 510.00
+        940056 | Refaccion de prueba 056 | 510.00
+        940086 | Refaccion de prueba 086 | 510.00
+        940116 | Refaccion de prueba 116 | 510.00
+        940146 | Refaccion de prueba 146 | 510.00
+        940176 | Refaccion de prueba 176 | 510.00
+        940206 | Refaccion de prueba 206 | 510.00
+        940236 | Refaccion de prueba 236 | 510.00
+        940027 | Refaccion de prueba 027 | 525.00
+        940057 | Refaccion de prueba 057 | 525.00
+        940087 | Refaccion de prueba 087 | 525.00
+        940117 | Refaccion de prueba 117 | 525.00
+        940147 | Refaccion de prueba 147 | 525.00
+        940177 | Refaccion de prueba 177 | 525.00
+        940207 | Refaccion de prueba 207 | 525.00
+        940237 | Refaccion de prueba 237 | 525.00
+        940028 | Refaccion de prueba 028 | 540.00
+        940058 | Refaccion de prueba 058 | 540.00
+        940088 | Refaccion de prueba 088 | 540.00
+        940118 | Refaccion de prueba 118 | 540.00
+        940148 | Refaccion de prueba 148 | 540.00
+        940178 | Refaccion de prueba 178 | 540.00
+        940208 | Refaccion de prueba 208 | 540.00
+        940238 | Refaccion de prueba 238 | 540.00
+        940029 | Refaccion de prueba 029 | 555.00
+        940059 | Refaccion de prueba 059 | 555.00
+        940089 | Refaccion de prueba 089 | 555.00
+        940119 | Refaccion de prueba 119 | 555.00
+        940149 | Refaccion de prueba 149 | 555.00
+        940179 | Refaccion de prueba 179 | 555.00
+        940209 | Refaccion de prueba 209 | 555.00
+        940239 | Refaccion de prueba 239 | 555.00
+(192 rows)
+
+=== Q20: ¿Cuál es el promedio del total pagado por contrato? ===
+ promedio_por_contrato 
+-----------------------
+               9600.00
+(1 row)
+
+=== Q21: ¿Cuántos modelos distintos de cada marca están representados en la flota? ===
+   marca    | modelos_en_flota 
+------------+------------------
+ Chevrolet  |               12
+ Honda      |                9
+ Hyundai    |                8
+ Kia        |               12
+ Mazda      |                6
+ Nissan     |                9
+ Toyota     |               10
+ Volkswagen |                7
+(8 rows)
+
+=== Q22: ¿Qué vehículos tienen indicios de reparación externa en alguna revisión? ===
+        vin        
+-------------------
+ TEST0000000000013
+ TEST0000000000026
+ TEST0000000000039
+ TEST0000000000052
+ TEST0000000000065
+ TEST0000000000078
+ TEST0000000000091
+ TEST0000000000104
+ TEST0000000000117
+ TEST0000000000130
+ TEST0000000000143
+ TEST0000000000156
+ TEST0000000000169
+ TEST0000000000182
+ TEST0000000000195
+ TEST0000000000208
+ TEST0000000000221
+ TEST0000000000234
+(18 rows)
+
+=== Q23: ¿Qué vehículos carecen de una revisión registrada? ===
+ vin 
+-----
+(0 rows)
+
+=== Q24: ¿Qué contratos tienen pagos para todas las semanas 1 a 4? ===
+ id_contrato 
+-------------
+      920001
+      920002
+      920003
+      920004
+      920005
+      920006
+      920007
+      920008
+      920009
+      920010
+      920011
+      920012
+      920013
+      920014
+      920015
+      920016
+      920017
+      920018
+      920019
+      920020
+      920021
+      920022
+      920023
+      920024
+      920025
+      920026
+      920027
+      920028
+      920029
+      920030
+      920031
+      920032
+      920033
+      920034
+      920035
+      920036
+      920037
+      920038
+      920039
+      920040
+      920041
+      920042
+      920043
+      920044
+      920045
+      920046
+      920047
+      920048
+      920049
+      920050
+      920051
+      920052
+      920053
+      920054
+      920055
+      920056
+      920057
+      920058
+      920059
+      920060
+      920061
+      920062
+      920063
+      920064
+      920065
+      920066
+      920067
+      920068
+      920069
+      920070
+      920071
+      920072
+      920073
+      920074
+      920075
+      920076
+      920077
+      920078
+      920079
+      920080
+      920081
+      920082
+      920083
+      920084
+      920085
+      920086
+      920087
+      920088
+      920089
+      920090
+      920091
+      920092
+      920093
+      920094
+      920095
+      920096
+      920097
+      920098
+      920099
+      920100
+      920101
+      920102
+      920103
+      920104
+      920105
+      920106
+      920107
+      920108
+      920109
+      920110
+      920111
+      920112
+      920113
+      920114
+      920115
+      920116
+      920117
+      920118
+      920119
+      920120
+      920121
+      920122
+      920123
+      920124
+      920125
+      920126
+      920127
+      920128
+      920129
+      920130
+      920131
+      920132
+      920133
+      920134
+      920135
+      920136
+      920137
+      920138
+      920139
+      920140
+      920141
+      920142
+      920143
+      920144
+      920145
+      920146
+      920147
+      920148
+      920149
+      920150
+      920151
+      920152
+      920153
+      920154
+      920155
+      920156
+      920157
+      920158
+      920159
+      920160
+      920161
+      920162
+      920163
+      920164
+      920165
+      920166
+      920167
+      920168
+      920169
+      920170
+      920171
+      920172
+      920173
+      920174
+      920175
+      920176
+      920177
+      920178
+      920179
+      920180
+      920181
+      920182
+      920183
+      920184
+      920185
+      920186
+      920187
+      920188
+      920189
+      920190
+      920191
+      920192
+      920193
+      920194
+      920195
+      920196
+      920197
+      920198
+      920199
+      920200
+      920201
+      920202
+      920203
+      920204
+      920205
+      920206
+      920207
+      920208
+      920209
+      920210
+      920211
+      920212
+      920213
+      920214
+      920215
+      920216
+      920217
+      920218
+      920219
+      920220
+      920221
+      920222
+      920223
+      920224
+      920225
+      920226
+      920227
+      920228
+      920229
+      920230
+      920231
+      920232
+      920233
+      920234
+      920235
+      920236
+      920237
+      920238
+      920239
+      920240
+(240 rows)
+
+=== Q25: ¿Cuánto se ha pagado por marca de vehículo? ===
+   marca    |  cobrado  
+------------+-----------
+ Chevrolet  | 460200.00
+ Honda      | 346000.00
+ Kia        | 345400.00
+ Toyota     | 288000.00
+ Nissan     | 259400.00
+ Hyundai    | 230600.00
+ Volkswagen | 201800.00
+ Mazda      | 172600.00
+(8 rows)
+
+=== Q26: ¿Cómo se acumulan los pagos por semana dentro de cada contrato? ===
+ id_contrato | num_semana |  monto  | acumulado 
+-------------+------------+---------+-----------
+      920001 |          1 | 2350.00 |   2350.00
+      920001 |          2 | 2350.00 |   4700.00
+      920001 |          3 | 2350.00 |   7050.00
+      920001 |          4 | 2350.00 |   9400.00
+      920002 |          1 | 2400.00 |   2400.00
+      920002 |          2 | 2400.00 |   4800.00
+      920002 |          3 | 2400.00 |   7200.00
+      920002 |          4 | 2400.00 |   9600.00
+      920003 |          1 | 2450.00 |   2450.00
+      920003 |          2 | 2450.00 |   4900.00
+      920003 |          3 | 2450.00 |   7350.00
+      920003 |          4 | 2450.00 |   9800.00
+      920004 |          1 | 2500.00 |   2500.00
+      920004 |          2 | 2500.00 |   5000.00
+      920004 |          3 | 2500.00 |   7500.00
+      920004 |          4 | 2500.00 |  10000.00
+      920005 |          1 | 2300.00 |   2300.00
+      920005 |          2 | 2300.00 |   4600.00
+      920005 |          3 | 2300.00 |   6900.00
+      920005 |          4 | 2300.00 |   9200.00
+      920006 |          1 | 2350.00 |   2350.00
+      920006 |          2 | 2350.00 |   4700.00
+      920006 |          3 | 2350.00 |   7050.00
+      920006 |          4 | 2350.00 |   9400.00
+      920007 |          1 | 2400.00 |   2400.00
+      920007 |          2 | 2400.00 |   4800.00
+      920007 |          3 | 2400.00 |   7200.00
+      920007 |          4 | 2400.00 |   9600.00
+      920008 |          1 | 2450.00 |   2450.00
+      920008 |          2 | 2450.00 |   4900.00
+      920008 |          3 | 2450.00 |   7350.00
+      920008 |          4 | 2450.00 |   9800.00
+      920009 |          1 | 2500.00 |   2500.00
+      920009 |          2 | 2500.00 |   5000.00
+      920009 |          3 | 2500.00 |   7500.00
+      920009 |          4 | 2500.00 |  10000.00
+      920010 |          1 | 2300.00 |   2300.00
+      920010 |          2 | 2300.00 |   4600.00
+      920010 |          3 | 2300.00 |   6900.00
+      920010 |          4 | 2300.00 |   9200.00
+      920011 |          1 | 2350.00 |   2350.00
+      920011 |          2 | 2350.00 |   4700.00
+      920011 |          3 | 2350.00 |   7050.00
+      920011 |          4 | 2350.00 |   9400.00
+      920012 |          1 | 2400.00 |   2400.00
+      920012 |          2 | 2400.00 |   4800.00
+      920012 |          3 | 2400.00 |   7200.00
+      920012 |          4 | 2400.00 |   9600.00
+      920013 |          1 | 2450.00 |   2450.00
+      920013 |          2 | 2450.00 |   4900.00
+      920013 |          3 | 2450.00 |   7350.00
+      920013 |          4 | 2450.00 |   9800.00
+      920014 |          1 | 2500.00 |   2500.00
+      920014 |          2 | 2500.00 |   5000.00
+      920014 |          3 | 2500.00 |   7500.00
+      920014 |          4 | 2500.00 |  10000.00
+      920015 |          1 | 2300.00 |   2300.00
+      920015 |          2 | 2300.00 |   4600.00
+      920015 |          3 | 2300.00 |   6900.00
+      920015 |          4 | 2300.00 |   9200.00
+      920016 |          1 | 2350.00 |   2350.00
+      920016 |          2 | 2350.00 |   4700.00
+      920016 |          3 | 2350.00 |   7050.00
+      920016 |          4 | 2350.00 |   9400.00
+      920017 |          1 | 2400.00 |   2400.00
+      920017 |          2 | 2400.00 |   4800.00
+      920017 |          3 | 2400.00 |   7200.00
+      920017 |          4 | 2400.00 |   9600.00
+      920018 |          1 | 2450.00 |   2450.00
+      920018 |          2 | 2450.00 |   4900.00
+      920018 |          3 | 2450.00 |   7350.00
+      920018 |          4 | 2450.00 |   9800.00
+      920019 |          1 | 2500.00 |   2500.00
+      920019 |          2 | 2500.00 |   5000.00
+      920019 |          3 | 2500.00 |   7500.00
+      920019 |          4 | 2500.00 |  10000.00
+      920020 |          1 | 2300.00 |   2300.00
+      920020 |          2 | 2300.00 |   4600.00
+      920020 |          3 | 2300.00 |   6900.00
+      920020 |          4 | 2300.00 |   9200.00
+      920021 |          1 | 2350.00 |   2350.00
+      920021 |          2 | 2350.00 |   4700.00
+      920021 |          3 | 2350.00 |   7050.00
+      920021 |          4 | 2350.00 |   9400.00
+      920022 |          1 | 2400.00 |   2400.00
+      920022 |          2 | 2400.00 |   4800.00
+      920022 |          3 | 2400.00 |   7200.00
+      920022 |          4 | 2400.00 |   9600.00
+      920023 |          1 | 2450.00 |   2450.00
+      920023 |          2 | 2450.00 |   4900.00
+      920023 |          3 | 2450.00 |   7350.00
+      920023 |          4 | 2450.00 |   9800.00
+      920024 |          1 | 2500.00 |   2500.00
+      920024 |          2 | 2500.00 |   5000.00
+      920024 |          3 | 2500.00 |   7500.00
+      920024 |          4 | 2500.00 |  10000.00
+      920025 |          1 | 2300.00 |   2300.00
+      920025 |          2 | 2300.00 |   4600.00
+      920025 |          3 | 2300.00 |   6900.00
+      920025 |          4 | 2300.00 |   9200.00
+      920026 |          1 | 2350.00 |   2350.00
+      920026 |          2 | 2350.00 |   4700.00
+      920026 |          3 | 2350.00 |   7050.00
+      920026 |          4 | 2350.00 |   9400.00
+      920027 |          1 | 2400.00 |   2400.00
+      920027 |          2 | 2400.00 |   4800.00
+      920027 |          3 | 2400.00 |   7200.00
+      920027 |          4 | 2400.00 |   9600.00
+      920028 |          1 | 2450.00 |   2450.00
+      920028 |          2 | 2450.00 |   4900.00
+      920028 |          3 | 2450.00 |   7350.00
+      920028 |          4 | 2450.00 |   9800.00
+      920029 |          1 | 2500.00 |   2500.00
+      920029 |          2 | 2500.00 |   5000.00
+      920029 |          3 | 2500.00 |   7500.00
+      920029 |          4 | 2500.00 |  10000.00
+      920030 |          1 | 2300.00 |   2300.00
+      920030 |          2 | 2300.00 |   4600.00
+      920030 |          3 | 2300.00 |   6900.00
+      920030 |          4 | 2300.00 |   9200.00
+      920031 |          1 | 2350.00 |   2350.00
+      920031 |          2 | 2350.00 |   4700.00
+      920031 |          3 | 2350.00 |   7050.00
+      920031 |          4 | 2350.00 |   9400.00
+      920032 |          1 | 2400.00 |   2400.00
+      920032 |          2 | 2400.00 |   4800.00
+      920032 |          3 | 2400.00 |   7200.00
+      920032 |          4 | 2400.00 |   9600.00
+      920033 |          1 | 2450.00 |   2450.00
+      920033 |          2 | 2450.00 |   4900.00
+      920033 |          3 | 2450.00 |   7350.00
+      920033 |          4 | 2450.00 |   9800.00
+      920034 |          1 | 2500.00 |   2500.00
+      920034 |          2 | 2500.00 |   5000.00
+      920034 |          3 | 2500.00 |   7500.00
+      920034 |          4 | 2500.00 |  10000.00
+      920035 |          1 | 2300.00 |   2300.00
+      920035 |          2 | 2300.00 |   4600.00
+      920035 |          3 | 2300.00 |   6900.00
+      920035 |          4 | 2300.00 |   9200.00
+      920036 |          1 | 2350.00 |   2350.00
+      920036 |          2 | 2350.00 |   4700.00
+      920036 |          3 | 2350.00 |   7050.00
+      920036 |          4 | 2350.00 |   9400.00
+      920037 |          1 | 2400.00 |   2400.00
+      920037 |          2 | 2400.00 |   4800.00
+      920037 |          3 | 2400.00 |   7200.00
+      920037 |          4 | 2400.00 |   9600.00
+      920038 |          1 | 2450.00 |   2450.00
+      920038 |          2 | 2450.00 |   4900.00
+      920038 |          3 | 2450.00 |   7350.00
+      920038 |          4 | 2450.00 |   9800.00
+      920039 |          1 | 2500.00 |   2500.00
+      920039 |          2 | 2500.00 |   5000.00
+      920039 |          3 | 2500.00 |   7500.00
+      920039 |          4 | 2500.00 |  10000.00
+      920040 |          1 | 2300.00 |   2300.00
+      920040 |          2 | 2300.00 |   4600.00
+      920040 |          3 | 2300.00 |   6900.00
+      920040 |          4 | 2300.00 |   9200.00
+      920041 |          1 | 2350.00 |   2350.00
+      920041 |          2 | 2350.00 |   4700.00
+      920041 |          3 | 2350.00 |   7050.00
+      920041 |          4 | 2350.00 |   9400.00
+      920042 |          1 | 2400.00 |   2400.00
+      920042 |          2 | 2400.00 |   4800.00
+      920042 |          3 | 2400.00 |   7200.00
+      920042 |          4 | 2400.00 |   9600.00
+      920043 |          1 | 2450.00 |   2450.00
+      920043 |          2 | 2450.00 |   4900.00
+      920043 |          3 | 2450.00 |   7350.00
+      920043 |          4 | 2450.00 |   9800.00
+      920044 |          1 | 2500.00 |   2500.00
+      920044 |          2 | 2500.00 |   5000.00
+      920044 |          3 | 2500.00 |   7500.00
+      920044 |          4 | 2500.00 |  10000.00
+      920045 |          1 | 2300.00 |   2300.00
+      920045 |          2 | 2300.00 |   4600.00
+      920045 |          3 | 2300.00 |   6900.00
+      920045 |          4 | 2300.00 |   9200.00
+      920046 |          1 | 2350.00 |   2350.00
+      920046 |          2 | 2350.00 |   4700.00
+      920046 |          3 | 2350.00 |   7050.00
+      920046 |          4 | 2350.00 |   9400.00
+      920047 |          1 | 2400.00 |   2400.00
+      920047 |          2 | 2400.00 |   4800.00
+      920047 |          3 | 2400.00 |   7200.00
+      920047 |          4 | 2400.00 |   9600.00
+      920048 |          1 | 2450.00 |   2450.00
+      920048 |          2 | 2450.00 |   4900.00
+      920048 |          3 | 2450.00 |   7350.00
+      920048 |          4 | 2450.00 |   9800.00
+      920049 |          1 | 2500.00 |   2500.00
+      920049 |          2 | 2500.00 |   5000.00
+      920049 |          3 | 2500.00 |   7500.00
+      920049 |          4 | 2500.00 |  10000.00
+      920050 |          1 | 2300.00 |   2300.00
+      920050 |          2 | 2300.00 |   4600.00
+      920050 |          3 | 2300.00 |   6900.00
+      920050 |          4 | 2300.00 |   9200.00
+      920051 |          1 | 2350.00 |   2350.00
+      920051 |          2 | 2350.00 |   4700.00
+      920051 |          3 | 2350.00 |   7050.00
+      920051 |          4 | 2350.00 |   9400.00
+      920052 |          1 | 2400.00 |   2400.00
+      920052 |          2 | 2400.00 |   4800.00
+      920052 |          3 | 2400.00 |   7200.00
+      920052 |          4 | 2400.00 |   9600.00
+      920053 |          1 | 2450.00 |   2450.00
+      920053 |          2 | 2450.00 |   4900.00
+      920053 |          3 | 2450.00 |   7350.00
+      920053 |          4 | 2450.00 |   9800.00
+      920054 |          1 | 2500.00 |   2500.00
+      920054 |          2 | 2500.00 |   5000.00
+      920054 |          3 | 2500.00 |   7500.00
+      920054 |          4 | 2500.00 |  10000.00
+      920055 |          1 | 2300.00 |   2300.00
+      920055 |          2 | 2300.00 |   4600.00
+      920055 |          3 | 2300.00 |   6900.00
+      920055 |          4 | 2300.00 |   9200.00
+      920056 |          1 | 2350.00 |   2350.00
+      920056 |          2 | 2350.00 |   4700.00
+      920056 |          3 | 2350.00 |   7050.00
+      920056 |          4 | 2350.00 |   9400.00
+      920057 |          1 | 2400.00 |   2400.00
+      920057 |          2 | 2400.00 |   4800.00
+      920057 |          3 | 2400.00 |   7200.00
+      920057 |          4 | 2400.00 |   9600.00
+      920058 |          1 | 2450.00 |   2450.00
+      920058 |          2 | 2450.00 |   4900.00
+      920058 |          3 | 2450.00 |   7350.00
+      920058 |          4 | 2450.00 |   9800.00
+      920059 |          1 | 2500.00 |   2500.00
+      920059 |          2 | 2500.00 |   5000.00
+      920059 |          3 | 2500.00 |   7500.00
+      920059 |          4 | 2500.00 |  10000.00
+      920060 |          1 | 2300.00 |   2300.00
+      920060 |          2 | 2300.00 |   4600.00
+      920060 |          3 | 2300.00 |   6900.00
+      920060 |          4 | 2300.00 |   9200.00
+      920061 |          1 | 2350.00 |   2350.00
+      920061 |          2 | 2350.00 |   4700.00
+      920061 |          3 | 2350.00 |   7050.00
+      920061 |          4 | 2350.00 |   9400.00
+      920062 |          1 | 2400.00 |   2400.00
+      920062 |          2 | 2400.00 |   4800.00
+      920062 |          3 | 2400.00 |   7200.00
+      920062 |          4 | 2400.00 |   9600.00
+      920063 |          1 | 2450.00 |   2450.00
+      920063 |          2 | 2450.00 |   4900.00
+      920063 |          3 | 2450.00 |   7350.00
+      920063 |          4 | 2450.00 |   9800.00
+      920064 |          1 | 2500.00 |   2500.00
+      920064 |          2 | 2500.00 |   5000.00
+      920064 |          3 | 2500.00 |   7500.00
+      920064 |          4 | 2500.00 |  10000.00
+      920065 |          1 | 2300.00 |   2300.00
+      920065 |          2 | 2300.00 |   4600.00
+      920065 |          3 | 2300.00 |   6900.00
+      920065 |          4 | 2300.00 |   9200.00
+      920066 |          1 | 2350.00 |   2350.00
+      920066 |          2 | 2350.00 |   4700.00
+      920066 |          3 | 2350.00 |   7050.00
+      920066 |          4 | 2350.00 |   9400.00
+      920067 |          1 | 2400.00 |   2400.00
+      920067 |          2 | 2400.00 |   4800.00
+      920067 |          3 | 2400.00 |   7200.00
+      920067 |          4 | 2400.00 |   9600.00
+      920068 |          1 | 2450.00 |   2450.00
+      920068 |          2 | 2450.00 |   4900.00
+      920068 |          3 | 2450.00 |   7350.00
+      920068 |          4 | 2450.00 |   9800.00
+      920069 |          1 | 2500.00 |   2500.00
+      920069 |          2 | 2500.00 |   5000.00
+      920069 |          3 | 2500.00 |   7500.00
+      920069 |          4 | 2500.00 |  10000.00
+      920070 |          1 | 2300.00 |   2300.00
+      920070 |          2 | 2300.00 |   4600.00
+      920070 |          3 | 2300.00 |   6900.00
+      920070 |          4 | 2300.00 |   9200.00
+      920071 |          1 | 2350.00 |   2350.00
+      920071 |          2 | 2350.00 |   4700.00
+      920071 |          3 | 2350.00 |   7050.00
+      920071 |          4 | 2350.00 |   9400.00
+      920072 |          1 | 2400.00 |   2400.00
+      920072 |          2 | 2400.00 |   4800.00
+      920072 |          3 | 2400.00 |   7200.00
+      920072 |          4 | 2400.00 |   9600.00
+      920073 |          1 | 2450.00 |   2450.00
+      920073 |          2 | 2450.00 |   4900.00
+      920073 |          3 | 2450.00 |   7350.00
+      920073 |          4 | 2450.00 |   9800.00
+      920074 |          1 | 2500.00 |   2500.00
+      920074 |          2 | 2500.00 |   5000.00
+      920074 |          3 | 2500.00 |   7500.00
+      920074 |          4 | 2500.00 |  10000.00
+      920075 |          1 | 2300.00 |   2300.00
+      920075 |          2 | 2300.00 |   4600.00
+      920075 |          3 | 2300.00 |   6900.00
+      920075 |          4 | 2300.00 |   9200.00
+      920076 |          1 | 2350.00 |   2350.00
+      920076 |          2 | 2350.00 |   4700.00
+      920076 |          3 | 2350.00 |   7050.00
+      920076 |          4 | 2350.00 |   9400.00
+      920077 |          1 | 2400.00 |   2400.00
+      920077 |          2 | 2400.00 |   4800.00
+      920077 |          3 | 2400.00 |   7200.00
+      920077 |          4 | 2400.00 |   9600.00
+      920078 |          1 | 2450.00 |   2450.00
+      920078 |          2 | 2450.00 |   4900.00
+      920078 |          3 | 2450.00 |   7350.00
+      920078 |          4 | 2450.00 |   9800.00
+      920079 |          1 | 2500.00 |   2500.00
+      920079 |          2 | 2500.00 |   5000.00
+      920079 |          3 | 2500.00 |   7500.00
+      920079 |          4 | 2500.00 |  10000.00
+      920080 |          1 | 2300.00 |   2300.00
+      920080 |          2 | 2300.00 |   4600.00
+      920080 |          3 | 2300.00 |   6900.00
+      920080 |          4 | 2300.00 |   9200.00
+      920081 |          1 | 2350.00 |   2350.00
+      920081 |          2 | 2350.00 |   4700.00
+      920081 |          3 | 2350.00 |   7050.00
+      920081 |          4 | 2350.00 |   9400.00
+      920082 |          1 | 2400.00 |   2400.00
+      920082 |          2 | 2400.00 |   4800.00
+      920082 |          3 | 2400.00 |   7200.00
+      920082 |          4 | 2400.00 |   9600.00
+      920083 |          1 | 2450.00 |   2450.00
+      920083 |          2 | 2450.00 |   4900.00
+      920083 |          3 | 2450.00 |   7350.00
+      920083 |          4 | 2450.00 |   9800.00
+      920084 |          1 | 2500.00 |   2500.00
+      920084 |          2 | 2500.00 |   5000.00
+      920084 |          3 | 2500.00 |   7500.00
+      920084 |          4 | 2500.00 |  10000.00
+      920085 |          1 | 2300.00 |   2300.00
+      920085 |          2 | 2300.00 |   4600.00
+      920085 |          3 | 2300.00 |   6900.00
+      920085 |          4 | 2300.00 |   9200.00
+      920086 |          1 | 2350.00 |   2350.00
+      920086 |          2 | 2350.00 |   4700.00
+      920086 |          3 | 2350.00 |   7050.00
+      920086 |          4 | 2350.00 |   9400.00
+      920087 |          1 | 2400.00 |   2400.00
+      920087 |          2 | 2400.00 |   4800.00
+      920087 |          3 | 2400.00 |   7200.00
+      920087 |          4 | 2400.00 |   9600.00
+      920088 |          1 | 2450.00 |   2450.00
+      920088 |          2 | 2450.00 |   4900.00
+      920088 |          3 | 2450.00 |   7350.00
+      920088 |          4 | 2450.00 |   9800.00
+      920089 |          1 | 2500.00 |   2500.00
+      920089 |          2 | 2500.00 |   5000.00
+      920089 |          3 | 2500.00 |   7500.00
+      920089 |          4 | 2500.00 |  10000.00
+      920090 |          1 | 2300.00 |   2300.00
+      920090 |          2 | 2300.00 |   4600.00
+      920090 |          3 | 2300.00 |   6900.00
+      920090 |          4 | 2300.00 |   9200.00
+      920091 |          1 | 2350.00 |   2350.00
+      920091 |          2 | 2350.00 |   4700.00
+      920091 |          3 | 2350.00 |   7050.00
+      920091 |          4 | 2350.00 |   9400.00
+      920092 |          1 | 2400.00 |   2400.00
+      920092 |          2 | 2400.00 |   4800.00
+      920092 |          3 | 2400.00 |   7200.00
+      920092 |          4 | 2400.00 |   9600.00
+      920093 |          1 | 2450.00 |   2450.00
+      920093 |          2 | 2450.00 |   4900.00
+      920093 |          3 | 2450.00 |   7350.00
+      920093 |          4 | 2450.00 |   9800.00
+      920094 |          1 | 2500.00 |   2500.00
+      920094 |          2 | 2500.00 |   5000.00
+      920094 |          3 | 2500.00 |   7500.00
+      920094 |          4 | 2500.00 |  10000.00
+      920095 |          1 | 2300.00 |   2300.00
+      920095 |          2 | 2300.00 |   4600.00
+      920095 |          3 | 2300.00 |   6900.00
+      920095 |          4 | 2300.00 |   9200.00
+      920096 |          1 | 2350.00 |   2350.00
+      920096 |          2 | 2350.00 |   4700.00
+      920096 |          3 | 2350.00 |   7050.00
+      920096 |          4 | 2350.00 |   9400.00
+      920097 |          1 | 2400.00 |   2400.00
+      920097 |          2 | 2400.00 |   4800.00
+      920097 |          3 | 2400.00 |   7200.00
+      920097 |          4 | 2400.00 |   9600.00
+      920098 |          1 | 2450.00 |   2450.00
+      920098 |          2 | 2450.00 |   4900.00
+      920098 |          3 | 2450.00 |   7350.00
+      920098 |          4 | 2450.00 |   9800.00
+      920099 |          1 | 2500.00 |   2500.00
+      920099 |          2 | 2500.00 |   5000.00
+      920099 |          3 | 2500.00 |   7500.00
+      920099 |          4 | 2500.00 |  10000.00
+      920100 |          1 | 2300.00 |   2300.00
+      920100 |          2 | 2300.00 |   4600.00
+      920100 |          3 | 2300.00 |   6900.00
+      920100 |          4 | 2300.00 |   9200.00
+      920101 |          1 | 2350.00 |   2350.00
+      920101 |          2 | 2350.00 |   4700.00
+      920101 |          3 | 2350.00 |   7050.00
+      920101 |          4 | 2350.00 |   9400.00
+      920102 |          1 | 2400.00 |   2400.00
+      920102 |          2 | 2400.00 |   4800.00
+      920102 |          3 | 2400.00 |   7200.00
+      920102 |          4 | 2400.00 |   9600.00
+      920103 |          1 | 2450.00 |   2450.00
+      920103 |          2 | 2450.00 |   4900.00
+      920103 |          3 | 2450.00 |   7350.00
+      920103 |          4 | 2450.00 |   9800.00
+      920104 |          1 | 2500.00 |   2500.00
+      920104 |          2 | 2500.00 |   5000.00
+      920104 |          3 | 2500.00 |   7500.00
+      920104 |          4 | 2500.00 |  10000.00
+      920105 |          1 | 2300.00 |   2300.00
+      920105 |          2 | 2300.00 |   4600.00
+      920105 |          3 | 2300.00 |   6900.00
+      920105 |          4 | 2300.00 |   9200.00
+      920106 |          1 | 2350.00 |   2350.00
+      920106 |          2 | 2350.00 |   4700.00
+      920106 |          3 | 2350.00 |   7050.00
+      920106 |          4 | 2350.00 |   9400.00
+      920107 |          1 | 2400.00 |   2400.00
+      920107 |          2 | 2400.00 |   4800.00
+      920107 |          3 | 2400.00 |   7200.00
+      920107 |          4 | 2400.00 |   9600.00
+      920108 |          1 | 2450.00 |   2450.00
+      920108 |          2 | 2450.00 |   4900.00
+      920108 |          3 | 2450.00 |   7350.00
+      920108 |          4 | 2450.00 |   9800.00
+      920109 |          1 | 2500.00 |   2500.00
+      920109 |          2 | 2500.00 |   5000.00
+      920109 |          3 | 2500.00 |   7500.00
+      920109 |          4 | 2500.00 |  10000.00
+      920110 |          1 | 2300.00 |   2300.00
+      920110 |          2 | 2300.00 |   4600.00
+      920110 |          3 | 2300.00 |   6900.00
+      920110 |          4 | 2300.00 |   9200.00
+      920111 |          1 | 2350.00 |   2350.00
+      920111 |          2 | 2350.00 |   4700.00
+      920111 |          3 | 2350.00 |   7050.00
+      920111 |          4 | 2350.00 |   9400.00
+      920112 |          1 | 2400.00 |   2400.00
+      920112 |          2 | 2400.00 |   4800.00
+      920112 |          3 | 2400.00 |   7200.00
+      920112 |          4 | 2400.00 |   9600.00
+      920113 |          1 | 2450.00 |   2450.00
+      920113 |          2 | 2450.00 |   4900.00
+      920113 |          3 | 2450.00 |   7350.00
+      920113 |          4 | 2450.00 |   9800.00
+      920114 |          1 | 2500.00 |   2500.00
+      920114 |          2 | 2500.00 |   5000.00
+      920114 |          3 | 2500.00 |   7500.00
+      920114 |          4 | 2500.00 |  10000.00
+      920115 |          1 | 2300.00 |   2300.00
+      920115 |          2 | 2300.00 |   4600.00
+      920115 |          3 | 2300.00 |   6900.00
+      920115 |          4 | 2300.00 |   9200.00
+      920116 |          1 | 2350.00 |   2350.00
+      920116 |          2 | 2350.00 |   4700.00
+      920116 |          3 | 2350.00 |   7050.00
+      920116 |          4 | 2350.00 |   9400.00
+      920117 |          1 | 2400.00 |   2400.00
+      920117 |          2 | 2400.00 |   4800.00
+      920117 |          3 | 2400.00 |   7200.00
+      920117 |          4 | 2400.00 |   9600.00
+      920118 |          1 | 2450.00 |   2450.00
+      920118 |          2 | 2450.00 |   4900.00
+      920118 |          3 | 2450.00 |   7350.00
+      920118 |          4 | 2450.00 |   9800.00
+      920119 |          1 | 2500.00 |   2500.00
+      920119 |          2 | 2500.00 |   5000.00
+      920119 |          3 | 2500.00 |   7500.00
+      920119 |          4 | 2500.00 |  10000.00
+      920120 |          1 | 2300.00 |   2300.00
+      920120 |          2 | 2300.00 |   4600.00
+      920120 |          3 | 2300.00 |   6900.00
+      920120 |          4 | 2300.00 |   9200.00
+      920121 |          1 | 2350.00 |   2350.00
+      920121 |          2 | 2350.00 |   4700.00
+      920121 |          3 | 2350.00 |   7050.00
+      920121 |          4 | 2350.00 |   9400.00
+      920122 |          1 | 2400.00 |   2400.00
+      920122 |          2 | 2400.00 |   4800.00
+      920122 |          3 | 2400.00 |   7200.00
+      920122 |          4 | 2400.00 |   9600.00
+      920123 |          1 | 2450.00 |   2450.00
+      920123 |          2 | 2450.00 |   4900.00
+      920123 |          3 | 2450.00 |   7350.00
+      920123 |          4 | 2450.00 |   9800.00
+      920124 |          1 | 2500.00 |   2500.00
+      920124 |          2 | 2500.00 |   5000.00
+      920124 |          3 | 2500.00 |   7500.00
+      920124 |          4 | 2500.00 |  10000.00
+      920125 |          1 | 2300.00 |   2300.00
+      920125 |          2 | 2300.00 |   4600.00
+      920125 |          3 | 2300.00 |   6900.00
+      920125 |          4 | 2300.00 |   9200.00
+      920126 |          1 | 2350.00 |   2350.00
+      920126 |          2 | 2350.00 |   4700.00
+      920126 |          3 | 2350.00 |   7050.00
+      920126 |          4 | 2350.00 |   9400.00
+      920127 |          1 | 2400.00 |   2400.00
+      920127 |          2 | 2400.00 |   4800.00
+      920127 |          3 | 2400.00 |   7200.00
+      920127 |          4 | 2400.00 |   9600.00
+      920128 |          1 | 2450.00 |   2450.00
+      920128 |          2 | 2450.00 |   4900.00
+      920128 |          3 | 2450.00 |   7350.00
+      920128 |          4 | 2450.00 |   9800.00
+      920129 |          1 | 2500.00 |   2500.00
+      920129 |          2 | 2500.00 |   5000.00
+      920129 |          3 | 2500.00 |   7500.00
+      920129 |          4 | 2500.00 |  10000.00
+      920130 |          1 | 2300.00 |   2300.00
+      920130 |          2 | 2300.00 |   4600.00
+      920130 |          3 | 2300.00 |   6900.00
+      920130 |          4 | 2300.00 |   9200.00
+      920131 |          1 | 2350.00 |   2350.00
+      920131 |          2 | 2350.00 |   4700.00
+      920131 |          3 | 2350.00 |   7050.00
+      920131 |          4 | 2350.00 |   9400.00
+      920132 |          1 | 2400.00 |   2400.00
+      920132 |          2 | 2400.00 |   4800.00
+      920132 |          3 | 2400.00 |   7200.00
+      920132 |          4 | 2400.00 |   9600.00
+      920133 |          1 | 2450.00 |   2450.00
+      920133 |          2 | 2450.00 |   4900.00
+      920133 |          3 | 2450.00 |   7350.00
+      920133 |          4 | 2450.00 |   9800.00
+      920134 |          1 | 2500.00 |   2500.00
+      920134 |          2 | 2500.00 |   5000.00
+      920134 |          3 | 2500.00 |   7500.00
+      920134 |          4 | 2500.00 |  10000.00
+      920135 |          1 | 2300.00 |   2300.00
+      920135 |          2 | 2300.00 |   4600.00
+      920135 |          3 | 2300.00 |   6900.00
+      920135 |          4 | 2300.00 |   9200.00
+      920136 |          1 | 2350.00 |   2350.00
+      920136 |          2 | 2350.00 |   4700.00
+      920136 |          3 | 2350.00 |   7050.00
+      920136 |          4 | 2350.00 |   9400.00
+      920137 |          1 | 2400.00 |   2400.00
+      920137 |          2 | 2400.00 |   4800.00
+      920137 |          3 | 2400.00 |   7200.00
+      920137 |          4 | 2400.00 |   9600.00
+      920138 |          1 | 2450.00 |   2450.00
+      920138 |          2 | 2450.00 |   4900.00
+      920138 |          3 | 2450.00 |   7350.00
+      920138 |          4 | 2450.00 |   9800.00
+      920139 |          1 | 2500.00 |   2500.00
+      920139 |          2 | 2500.00 |   5000.00
+      920139 |          3 | 2500.00 |   7500.00
+      920139 |          4 | 2500.00 |  10000.00
+      920140 |          1 | 2300.00 |   2300.00
+      920140 |          2 | 2300.00 |   4600.00
+      920140 |          3 | 2300.00 |   6900.00
+      920140 |          4 | 2300.00 |   9200.00
+      920141 |          1 | 2350.00 |   2350.00
+      920141 |          2 | 2350.00 |   4700.00
+      920141 |          3 | 2350.00 |   7050.00
+      920141 |          4 | 2350.00 |   9400.00
+      920142 |          1 | 2400.00 |   2400.00
+      920142 |          2 | 2400.00 |   4800.00
+      920142 |          3 | 2400.00 |   7200.00
+      920142 |          4 | 2400.00 |   9600.00
+      920143 |          1 | 2450.00 |   2450.00
+      920143 |          2 | 2450.00 |   4900.00
+      920143 |          3 | 2450.00 |   7350.00
+      920143 |          4 | 2450.00 |   9800.00
+      920144 |          1 | 2500.00 |   2500.00
+      920144 |          2 | 2500.00 |   5000.00
+      920144 |          3 | 2500.00 |   7500.00
+      920144 |          4 | 2500.00 |  10000.00
+      920145 |          1 | 2300.00 |   2300.00
+      920145 |          2 | 2300.00 |   4600.00
+      920145 |          3 | 2300.00 |   6900.00
+      920145 |          4 | 2300.00 |   9200.00
+      920146 |          1 | 2350.00 |   2350.00
+      920146 |          2 | 2350.00 |   4700.00
+      920146 |          3 | 2350.00 |   7050.00
+      920146 |          4 | 2350.00 |   9400.00
+      920147 |          1 | 2400.00 |   2400.00
+      920147 |          2 | 2400.00 |   4800.00
+      920147 |          3 | 2400.00 |   7200.00
+      920147 |          4 | 2400.00 |   9600.00
+      920148 |          1 | 2450.00 |   2450.00
+      920148 |          2 | 2450.00 |   4900.00
+      920148 |          3 | 2450.00 |   7350.00
+      920148 |          4 | 2450.00 |   9800.00
+      920149 |          1 | 2500.00 |   2500.00
+      920149 |          2 | 2500.00 |   5000.00
+      920149 |          3 | 2500.00 |   7500.00
+      920149 |          4 | 2500.00 |  10000.00
+      920150 |          1 | 2300.00 |   2300.00
+      920150 |          2 | 2300.00 |   4600.00
+      920150 |          3 | 2300.00 |   6900.00
+      920150 |          4 | 2300.00 |   9200.00
+      920151 |          1 | 2350.00 |   2350.00
+      920151 |          2 | 2350.00 |   4700.00
+      920151 |          3 | 2350.00 |   7050.00
+      920151 |          4 | 2350.00 |   9400.00
+      920152 |          1 | 2400.00 |   2400.00
+      920152 |          2 | 2400.00 |   4800.00
+      920152 |          3 | 2400.00 |   7200.00
+      920152 |          4 | 2400.00 |   9600.00
+      920153 |          1 | 2450.00 |   2450.00
+      920153 |          2 | 2450.00 |   4900.00
+      920153 |          3 | 2450.00 |   7350.00
+      920153 |          4 | 2450.00 |   9800.00
+      920154 |          1 | 2500.00 |   2500.00
+      920154 |          2 | 2500.00 |   5000.00
+      920154 |          3 | 2500.00 |   7500.00
+      920154 |          4 | 2500.00 |  10000.00
+      920155 |          1 | 2300.00 |   2300.00
+      920155 |          2 | 2300.00 |   4600.00
+      920155 |          3 | 2300.00 |   6900.00
+      920155 |          4 | 2300.00 |   9200.00
+      920156 |          1 | 2350.00 |   2350.00
+      920156 |          2 | 2350.00 |   4700.00
+      920156 |          3 | 2350.00 |   7050.00
+      920156 |          4 | 2350.00 |   9400.00
+      920157 |          1 | 2400.00 |   2400.00
+      920157 |          2 | 2400.00 |   4800.00
+      920157 |          3 | 2400.00 |   7200.00
+      920157 |          4 | 2400.00 |   9600.00
+      920158 |          1 | 2450.00 |   2450.00
+      920158 |          2 | 2450.00 |   4900.00
+      920158 |          3 | 2450.00 |   7350.00
+      920158 |          4 | 2450.00 |   9800.00
+      920159 |          1 | 2500.00 |   2500.00
+      920159 |          2 | 2500.00 |   5000.00
+      920159 |          3 | 2500.00 |   7500.00
+      920159 |          4 | 2500.00 |  10000.00
+      920160 |          1 | 2300.00 |   2300.00
+      920160 |          2 | 2300.00 |   4600.00
+      920160 |          3 | 2300.00 |   6900.00
+      920160 |          4 | 2300.00 |   9200.00
+      920161 |          1 | 2350.00 |   2350.00
+      920161 |          2 | 2350.00 |   4700.00
+      920161 |          3 | 2350.00 |   7050.00
+      920161 |          4 | 2350.00 |   9400.00
+      920162 |          1 | 2400.00 |   2400.00
+      920162 |          2 | 2400.00 |   4800.00
+      920162 |          3 | 2400.00 |   7200.00
+      920162 |          4 | 2400.00 |   9600.00
+      920163 |          1 | 2450.00 |   2450.00
+      920163 |          2 | 2450.00 |   4900.00
+      920163 |          3 | 2450.00 |   7350.00
+      920163 |          4 | 2450.00 |   9800.00
+      920164 |          1 | 2500.00 |   2500.00
+      920164 |          2 | 2500.00 |   5000.00
+      920164 |          3 | 2500.00 |   7500.00
+      920164 |          4 | 2500.00 |  10000.00
+      920165 |          1 | 2300.00 |   2300.00
+      920165 |          2 | 2300.00 |   4600.00
+      920165 |          3 | 2300.00 |   6900.00
+      920165 |          4 | 2300.00 |   9200.00
+      920166 |          1 | 2350.00 |   2350.00
+      920166 |          2 | 2350.00 |   4700.00
+      920166 |          3 | 2350.00 |   7050.00
+      920166 |          4 | 2350.00 |   9400.00
+      920167 |          1 | 2400.00 |   2400.00
+      920167 |          2 | 2400.00 |   4800.00
+      920167 |          3 | 2400.00 |   7200.00
+      920167 |          4 | 2400.00 |   9600.00
+      920168 |          1 | 2450.00 |   2450.00
+      920168 |          2 | 2450.00 |   4900.00
+      920168 |          3 | 2450.00 |   7350.00
+      920168 |          4 | 2450.00 |   9800.00
+      920169 |          1 | 2500.00 |   2500.00
+      920169 |          2 | 2500.00 |   5000.00
+      920169 |          3 | 2500.00 |   7500.00
+      920169 |          4 | 2500.00 |  10000.00
+      920170 |          1 | 2300.00 |   2300.00
+      920170 |          2 | 2300.00 |   4600.00
+      920170 |          3 | 2300.00 |   6900.00
+      920170 |          4 | 2300.00 |   9200.00
+      920171 |          1 | 2350.00 |   2350.00
+      920171 |          2 | 2350.00 |   4700.00
+      920171 |          3 | 2350.00 |   7050.00
+      920171 |          4 | 2350.00 |   9400.00
+      920172 |          1 | 2400.00 |   2400.00
+      920172 |          2 | 2400.00 |   4800.00
+      920172 |          3 | 2400.00 |   7200.00
+      920172 |          4 | 2400.00 |   9600.00
+      920173 |          1 | 2450.00 |   2450.00
+      920173 |          2 | 2450.00 |   4900.00
+      920173 |          3 | 2450.00 |   7350.00
+      920173 |          4 | 2450.00 |   9800.00
+      920174 |          1 | 2500.00 |   2500.00
+      920174 |          2 | 2500.00 |   5000.00
+      920174 |          3 | 2500.00 |   7500.00
+      920174 |          4 | 2500.00 |  10000.00
+      920175 |          1 | 2300.00 |   2300.00
+      920175 |          2 | 2300.00 |   4600.00
+      920175 |          3 | 2300.00 |   6900.00
+      920175 |          4 | 2300.00 |   9200.00
+      920176 |          1 | 2350.00 |   2350.00
+      920176 |          2 | 2350.00 |   4700.00
+      920176 |          3 | 2350.00 |   7050.00
+      920176 |          4 | 2350.00 |   9400.00
+      920177 |          1 | 2400.00 |   2400.00
+      920177 |          2 | 2400.00 |   4800.00
+      920177 |          3 | 2400.00 |   7200.00
+      920177 |          4 | 2400.00 |   9600.00
+      920178 |          1 | 2450.00 |   2450.00
+      920178 |          2 | 2450.00 |   4900.00
+      920178 |          3 | 2450.00 |   7350.00
+      920178 |          4 | 2450.00 |   9800.00
+      920179 |          1 | 2500.00 |   2500.00
+      920179 |          2 | 2500.00 |   5000.00
+      920179 |          3 | 2500.00 |   7500.00
+      920179 |          4 | 2500.00 |  10000.00
+      920180 |          1 | 2300.00 |   2300.00
+      920180 |          2 | 2300.00 |   4600.00
+      920180 |          3 | 2300.00 |   6900.00
+      920180 |          4 | 2300.00 |   9200.00
+      920181 |          1 | 2350.00 |   2350.00
+      920181 |          2 | 2350.00 |   4700.00
+      920181 |          3 | 2350.00 |   7050.00
+      920181 |          4 | 2350.00 |   9400.00
+      920182 |          1 | 2400.00 |   2400.00
+      920182 |          2 | 2400.00 |   4800.00
+      920182 |          3 | 2400.00 |   7200.00
+      920182 |          4 | 2400.00 |   9600.00
+      920183 |          1 | 2450.00 |   2450.00
+      920183 |          2 | 2450.00 |   4900.00
+      920183 |          3 | 2450.00 |   7350.00
+      920183 |          4 | 2450.00 |   9800.00
+      920184 |          1 | 2500.00 |   2500.00
+      920184 |          2 | 2500.00 |   5000.00
+      920184 |          3 | 2500.00 |   7500.00
+      920184 |          4 | 2500.00 |  10000.00
+      920185 |          1 | 2300.00 |   2300.00
+      920185 |          2 | 2300.00 |   4600.00
+      920185 |          3 | 2300.00 |   6900.00
+      920185 |          4 | 2300.00 |   9200.00
+      920186 |          1 | 2350.00 |   2350.00
+      920186 |          2 | 2350.00 |   4700.00
+      920186 |          3 | 2350.00 |   7050.00
+      920186 |          4 | 2350.00 |   9400.00
+      920187 |          1 | 2400.00 |   2400.00
+      920187 |          2 | 2400.00 |   4800.00
+      920187 |          3 | 2400.00 |   7200.00
+      920187 |          4 | 2400.00 |   9600.00
+      920188 |          1 | 2450.00 |   2450.00
+      920188 |          2 | 2450.00 |   4900.00
+      920188 |          3 | 2450.00 |   7350.00
+      920188 |          4 | 2450.00 |   9800.00
+      920189 |          1 | 2500.00 |   2500.00
+      920189 |          2 | 2500.00 |   5000.00
+      920189 |          3 | 2500.00 |   7500.00
+      920189 |          4 | 2500.00 |  10000.00
+      920190 |          1 | 2300.00 |   2300.00
+      920190 |          2 | 2300.00 |   4600.00
+      920190 |          3 | 2300.00 |   6900.00
+      920190 |          4 | 2300.00 |   9200.00
+      920191 |          1 | 2350.00 |   2350.00
+      920191 |          2 | 2350.00 |   4700.00
+      920191 |          3 | 2350.00 |   7050.00
+      920191 |          4 | 2350.00 |   9400.00
+      920192 |          1 | 2400.00 |   2400.00
+      920192 |          2 | 2400.00 |   4800.00
+      920192 |          3 | 2400.00 |   7200.00
+      920192 |          4 | 2400.00 |   9600.00
+      920193 |          1 | 2450.00 |   2450.00
+      920193 |          2 | 2450.00 |   4900.00
+      920193 |          3 | 2450.00 |   7350.00
+      920193 |          4 | 2450.00 |   9800.00
+      920194 |          1 | 2500.00 |   2500.00
+      920194 |          2 | 2500.00 |   5000.00
+      920194 |          3 | 2500.00 |   7500.00
+      920194 |          4 | 2500.00 |  10000.00
+      920195 |          1 | 2300.00 |   2300.00
+      920195 |          2 | 2300.00 |   4600.00
+      920195 |          3 | 2300.00 |   6900.00
+      920195 |          4 | 2300.00 |   9200.00
+      920196 |          1 | 2350.00 |   2350.00
+      920196 |          2 | 2350.00 |   4700.00
+      920196 |          3 | 2350.00 |   7050.00
+      920196 |          4 | 2350.00 |   9400.00
+      920197 |          1 | 2400.00 |   2400.00
+      920197 |          2 | 2400.00 |   4800.00
+      920197 |          3 | 2400.00 |   7200.00
+      920197 |          4 | 2400.00 |   9600.00
+      920198 |          1 | 2450.00 |   2450.00
+      920198 |          2 | 2450.00 |   4900.00
+      920198 |          3 | 2450.00 |   7350.00
+      920198 |          4 | 2450.00 |   9800.00
+      920199 |          1 | 2500.00 |   2500.00
+      920199 |          2 | 2500.00 |   5000.00
+      920199 |          3 | 2500.00 |   7500.00
+      920199 |          4 | 2500.00 |  10000.00
+      920200 |          1 | 2300.00 |   2300.00
+      920200 |          2 | 2300.00 |   4600.00
+      920200 |          3 | 2300.00 |   6900.00
+      920200 |          4 | 2300.00 |   9200.00
+      920201 |          1 | 2350.00 |   2350.00
+      920201 |          2 | 2350.00 |   4700.00
+      920201 |          3 | 2350.00 |   7050.00
+      920201 |          4 | 2350.00 |   9400.00
+      920202 |          1 | 2400.00 |   2400.00
+      920202 |          2 | 2400.00 |   4800.00
+      920202 |          3 | 2400.00 |   7200.00
+      920202 |          4 | 2400.00 |   9600.00
+      920203 |          1 | 2450.00 |   2450.00
+      920203 |          2 | 2450.00 |   4900.00
+      920203 |          3 | 2450.00 |   7350.00
+      920203 |          4 | 2450.00 |   9800.00
+      920204 |          1 | 2500.00 |   2500.00
+      920204 |          2 | 2500.00 |   5000.00
+      920204 |          3 | 2500.00 |   7500.00
+      920204 |          4 | 2500.00 |  10000.00
+      920205 |          1 | 2300.00 |   2300.00
+      920205 |          2 | 2300.00 |   4600.00
+      920205 |          3 | 2300.00 |   6900.00
+      920205 |          4 | 2300.00 |   9200.00
+      920206 |          1 | 2350.00 |   2350.00
+      920206 |          2 | 2350.00 |   4700.00
+      920206 |          3 | 2350.00 |   7050.00
+      920206 |          4 | 2350.00 |   9400.00
+      920207 |          1 | 2400.00 |   2400.00
+      920207 |          2 | 2400.00 |   4800.00
+      920207 |          3 | 2400.00 |   7200.00
+      920207 |          4 | 2400.00 |   9600.00
+      920208 |          1 | 2450.00 |   2450.00
+      920208 |          2 | 2450.00 |   4900.00
+      920208 |          3 | 2450.00 |   7350.00
+      920208 |          4 | 2450.00 |   9800.00
+      920209 |          1 | 2500.00 |   2500.00
+      920209 |          2 | 2500.00 |   5000.00
+      920209 |          3 | 2500.00 |   7500.00
+      920209 |          4 | 2500.00 |  10000.00
+      920210 |          1 | 2300.00 |   2300.00
+      920210 |          2 | 2300.00 |   4600.00
+      920210 |          3 | 2300.00 |   6900.00
+      920210 |          4 | 2300.00 |   9200.00
+      920211 |          1 | 2350.00 |   2350.00
+      920211 |          2 | 2350.00 |   4700.00
+      920211 |          3 | 2350.00 |   7050.00
+      920211 |          4 | 2350.00 |   9400.00
+      920212 |          1 | 2400.00 |   2400.00
+      920212 |          2 | 2400.00 |   4800.00
+      920212 |          3 | 2400.00 |   7200.00
+      920212 |          4 | 2400.00 |   9600.00
+      920213 |          1 | 2450.00 |   2450.00
+      920213 |          2 | 2450.00 |   4900.00
+      920213 |          3 | 2450.00 |   7350.00
+      920213 |          4 | 2450.00 |   9800.00
+      920214 |          1 | 2500.00 |   2500.00
+      920214 |          2 | 2500.00 |   5000.00
+      920214 |          3 | 2500.00 |   7500.00
+      920214 |          4 | 2500.00 |  10000.00
+      920215 |          1 | 2300.00 |   2300.00
+      920215 |          2 | 2300.00 |   4600.00
+      920215 |          3 | 2300.00 |   6900.00
+      920215 |          4 | 2300.00 |   9200.00
+      920216 |          1 | 2350.00 |   2350.00
+      920216 |          2 | 2350.00 |   4700.00
+      920216 |          3 | 2350.00 |   7050.00
+      920216 |          4 | 2350.00 |   9400.00
+      920217 |          1 | 2400.00 |   2400.00
+      920217 |          2 | 2400.00 |   4800.00
+      920217 |          3 | 2400.00 |   7200.00
+      920217 |          4 | 2400.00 |   9600.00
+      920218 |          1 | 2450.00 |   2450.00
+      920218 |          2 | 2450.00 |   4900.00
+      920218 |          3 | 2450.00 |   7350.00
+      920218 |          4 | 2450.00 |   9800.00
+      920219 |          1 | 2500.00 |   2500.00
+      920219 |          2 | 2500.00 |   5000.00
+      920219 |          3 | 2500.00 |   7500.00
+      920219 |          4 | 2500.00 |  10000.00
+      920220 |          1 | 2300.00 |   2300.00
+      920220 |          2 | 2300.00 |   4600.00
+      920220 |          3 | 2300.00 |   6900.00
+      920220 |          4 | 2300.00 |   9200.00
+      920221 |          1 | 2350.00 |   2350.00
+      920221 |          2 | 2350.00 |   4700.00
+      920221 |          3 | 2350.00 |   7050.00
+      920221 |          4 | 2350.00 |   9400.00
+      920222 |          1 | 2400.00 |   2400.00
+      920222 |          2 | 2400.00 |   4800.00
+      920222 |          3 | 2400.00 |   7200.00
+      920222 |          4 | 2400.00 |   9600.00
+      920223 |          1 | 2450.00 |   2450.00
+      920223 |          2 | 2450.00 |   4900.00
+      920223 |          3 | 2450.00 |   7350.00
+      920223 |          4 | 2450.00 |   9800.00
+      920224 |          1 | 2500.00 |   2500.00
+      920224 |          2 | 2500.00 |   5000.00
+      920224 |          3 | 2500.00 |   7500.00
+      920224 |          4 | 2500.00 |  10000.00
+      920225 |          1 | 2300.00 |   2300.00
+      920225 |          2 | 2300.00 |   4600.00
+      920225 |          3 | 2300.00 |   6900.00
+      920225 |          4 | 2300.00 |   9200.00
+      920226 |          1 | 2350.00 |   2350.00
+      920226 |          2 | 2350.00 |   4700.00
+      920226 |          3 | 2350.00 |   7050.00
+      920226 |          4 | 2350.00 |   9400.00
+      920227 |          1 | 2400.00 |   2400.00
+      920227 |          2 | 2400.00 |   4800.00
+      920227 |          3 | 2400.00 |   7200.00
+      920227 |          4 | 2400.00 |   9600.00
+      920228 |          1 | 2450.00 |   2450.00
+      920228 |          2 | 2450.00 |   4900.00
+      920228 |          3 | 2450.00 |   7350.00
+      920228 |          4 | 2450.00 |   9800.00
+      920229 |          1 | 2500.00 |   2500.00
+      920229 |          2 | 2500.00 |   5000.00
+      920229 |          3 | 2500.00 |   7500.00
+      920229 |          4 | 2500.00 |  10000.00
+      920230 |          1 | 2300.00 |   2300.00
+      920230 |          2 | 2300.00 |   4600.00
+      920230 |          3 | 2300.00 |   6900.00
+      920230 |          4 | 2300.00 |   9200.00
+      920231 |          1 | 2350.00 |   2350.00
+      920231 |          2 | 2350.00 |   4700.00
+      920231 |          3 | 2350.00 |   7050.00
+      920231 |          4 | 2350.00 |   9400.00
+      920232 |          1 | 2400.00 |   2400.00
+      920232 |          2 | 2400.00 |   4800.00
+      920232 |          3 | 2400.00 |   7200.00
+      920232 |          4 | 2400.00 |   9600.00
+      920233 |          1 | 2450.00 |   2450.00
+      920233 |          2 | 2450.00 |   4900.00
+      920233 |          3 | 2450.00 |   7350.00
+      920233 |          4 | 2450.00 |   9800.00
+      920234 |          1 | 2500.00 |   2500.00
+      920234 |          2 | 2500.00 |   5000.00
+      920234 |          3 | 2500.00 |   7500.00
+      920234 |          4 | 2500.00 |  10000.00
+      920235 |          1 | 2300.00 |   2300.00
+      920235 |          2 | 2300.00 |   4600.00
+      920235 |          3 | 2300.00 |   6900.00
+      920235 |          4 | 2300.00 |   9200.00
+      920236 |          1 | 2350.00 |   2350.00
+      920236 |          2 | 2350.00 |   4700.00
+      920236 |          3 | 2350.00 |   7050.00
+      920236 |          4 | 2350.00 |   9400.00
+      920237 |          1 | 2400.00 |   2400.00
+      920237 |          2 | 2400.00 |   4800.00
+      920237 |          3 | 2400.00 |   7200.00
+      920237 |          4 | 2400.00 |   9600.00
+      920238 |          1 | 2450.00 |   2450.00
+      920238 |          2 | 2450.00 |   4900.00
+      920238 |          3 | 2450.00 |   7350.00
+      920238 |          4 | 2450.00 |   9800.00
+      920239 |          1 | 2500.00 |   2500.00
+      920239 |          2 | 2500.00 |   5000.00
+      920239 |          3 | 2500.00 |   7500.00
+      920239 |          4 | 2500.00 |  10000.00
+      920240 |          1 | 2300.00 |   2300.00
+      920240 |          2 | 2300.00 |   4600.00
+      920240 |          3 | 2300.00 |   6900.00
+      920240 |          4 | 2300.00 |   9200.00
+(960 rows)
+
+=== Q27: ¿Qué marcas ocupan los primeros lugares por tamaño de flota? ===
+   marca    | unidades | posicion 
+------------+----------+----------
+ Chevrolet  |       48 |        1
+ Honda      |       36 |        2
+ Kia        |       36 |        2
+ Toyota     |       30 |        3
+ Nissan     |       27 |        4
+ Hyundai    |       24 |        5
+ Volkswagen |       21 |        6
+ Mazda      |       18 |        7
+(8 rows)
+
+COMMIT
+=== DISPARADORES ===
+Pager usage is off.
+DO
+BEGIN
+=== T01 BEFORE: RECHAZO DE PAGO ANTERIOR AL CONTRATO ===
+NOTICE:  RECHAZO ESPERADO: 23514 | La fecha del pago es anterior al inicio del contrato
+DO
+=== T02 AFTER: AUDITORIA DE CAMBIO REAL Y NO-OP ===
+SELECT 1
+SET
+UPDATE 1
+UPDATE 1
+RESET
+        vin        | color_anterior | color_nuevo | usuario_sesion |   rol_efectivo    |         cambiado_en          
+-------------------+----------------+-------------+----------------+-------------------+------------------------------
+ TEST0000000000001 | Gris           | Verde       | postgres       | usuario_app_renta | 2026-12-11 06:51:04.06383+00
+(1 row)
+
+ nuevas_auditorias 
+-------------------
+                 1
+(1 row)
+
+DO
+=== T03 DERIVADO: ANTES / ALTA VALIDA / CAMBIO DE CONTRATO / BAJA ===
+CREATE VIEW
+CREATE FUNCTION
+ etapa | id_contrato | pagos_registrados | real 
+-------+-------------+-------------------+------
+ ANTES |      920001 |                 4 |    4
+ ANTES |      920002 |                 4 |    4
+(2 rows)
+
+ verificar_pagos 
+-----------------
+ 
+(1 row)
+
+INSERT 0 1
+    etapa    | id_contrato | pagos_registrados | real 
+-------------+-------------+-------------------+------
+ ALTA VALIDA |      920001 |                 5 |    5
+ ALTA VALIDA |      920002 |                 4 |    4
+(2 rows)
+
+ verificar_pagos 
+-----------------
+ 
+(1 row)
+
+UPDATE 1
+              etapa              | id_contrato | pagos_registrados | real 
+---------------------------------+-------------+-------------------+------
+ CAMBIO MONTO (NO CAMBIA CONTEO) |      920001 |                 5 |    5
+ CAMBIO MONTO (NO CAMBIA CONTEO) |      920002 |                 4 |    4
+(2 rows)
+
+ verificar_pagos 
+-----------------
+ 
+(1 row)
+
+UPDATE 1
+  etapa   | id_contrato | pagos_registrados | real 
+----------+-------------+-------------------+------
+ TRASLADO |      920001 |                 4 |    4
+ TRASLADO |      920002 |                 5 |    5
+(2 rows)
+
+ verificar_pagos 
+-----------------
+ 
+(1 row)
+
+DELETE 1
+ etapa | id_contrato | pagos_registrados | real 
+-------+-------------+-------------------+------
+ BAJA  |      920001 |                 4 |    4
+ BAJA  |      920002 |                 4 |    4
+(2 rows)
+
+ verificar_pagos 
+-----------------
+ 
+(1 row)
+
+ contratos_descuadrados 
+------------------------
+                      0
+(1 row)
+
+ROLLBACK
+        vin        | color 
+-------------------+-------
+ TEST0000000000001 | Gris
+(1 row)
+
+ auditorias_persistentes 
+-------------------------
+                       0
+(1 row)
+
+=== TRES TRIGGERS COMPROBADOS ===
+=== PROCEDIMIENTOS Y PERMISOS ===
+Pager usage is off.
+DO
+BEGIN
+=== P01 ANTES ===
+ contratos | pagos 
+-----------+-------
+       240 |   960
+(1 row)
+
+SELECT 1
+=== P02 PERMISOS DE APLICACION ===
+SET
+   current_user    | insert_directo | update_directo | delete_directo | execute_registrar 
+-------------------+----------------+----------------+----------------+-------------------
+ usuario_app_renta | f              | f              | f              | t
+(1 row)
+
+NOTICE:  RECHAZO DIRECTO ESPERADO: 42501 | permission denied for table pago_semanal
+DO
+=== P03 LLAMADA EXITOSA: CONTRATO Y PRIMER PAGO ===
+CALL
+ id_contrato | estado  | pagos_registrados 
+-------------+---------+-------------------
+      990001 | VIGENTE |                 1
+(1 row)
+
+ id_contrato | num_semana |  monto  |   fecha    
+-------------+------------+---------+------------
+      990001 |          1 | 2300.00 | 2026-01-01
+(1 row)
+
+RESET
+ contratos | pagos 
+-----------+-------
+       241 |   961
+(1 row)
+
+DO
+=== P04 LLAMADA RECHAZADA: FECHA INVALIDA, SIN CONTRATO HUERFANO ===
+SET
+DO
+RESET
+NOTICE:  RECHAZO ESPERADO: 23514 | La fecha del pago es anterior al inicio del contrato
+ contratos | pagos | contrato_invalido 
+-----------+-------+-------------------
+       241 |   961 |                 0
+(1 row)
+
+DO
+=== P05 CERRAR CONTRATO: RECHAZO Y EXITO ===
+SET
+NOTICE:  RECHAZO CIERRE ESPERADO: 22023 | Fecha de cierre invalida o anterior a un pago
+DO
+ id_contrato | estado  | fecha_cierre 
+-------------+---------+--------------
+      990001 | VIGENTE | 
+(1 row)
+
+CALL
+ id_contrato | estado  | fecha_cierre | pagos_registrados 
+-------------+---------+--------------+-------------------
+      990001 | CERRADO | 2026-01-08   |                 1
+(1 row)
+
+RESET
+DO
+ contratos | pagos 
+-----------+-------
+       241 |   961
+(1 row)
+
+ROLLBACK
+ contratos_finales | pagos_finales 
+-------------------+---------------
+               240 |           960
+(1 row)
+
+=== PROCEDIMIENTOS Y PERMISOS COMPROBADOS ===
+=== CONTROL FINAL ===
+DO
+ contratos 
+-----------
+       240
+(1 row)
+
+ pagos 
+-------
+   960
+(1 row)
+
+=== INTEGRACION SEMANAL AUTOS COMPLETA ===
+ Container pg-practicas912-ci Running 
+ Container pg-practicas912-ci Waiting 
+ Container pg-practicas912-ci Healthy 
+DROP DATABASE
+DROP DATABASE
+CREATE DATABASE
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+COMMIT
+BEGIN
+DO
+INSERT 0 7
+INSERT 0 15
+INSERT 0 15
+INSERT 0 21
+INSERT 0 19
+INSERT 0 19
+INSERT 0 17
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+INSERT 0 6
+INSERT 0 4
+INSERT 0 1
+ setval 
+--------
+      7
+(1 row)
+
+ setval 
+--------
+     19
+(1 row)
+
+ setval 
+--------
+      3
+(1 row)
+
+ setval 
+--------
+     10
+(1 row)
+
+COMMIT
+21. Nombre completo de profesores y departamento.
+        profesor         |        departamento        
+-------------------------+----------------------------
+ Sofía Castro Sol        | Seguridad Informática
+ Marco Flores Paz        | Inteligencia Artificial
+ Ana García Martínez     | Ciencias de la Computación
+ Patricia Hernández Cruz | Sistemas de Información
+ Mario López Díaz        | Matemáticas
+ Irene Méndez Mar        | Inteligencia Artificial
+ Laura Núñez Gil         | Redes
+ Diego Ortiz Ríos        | Redes
+ Luis Pérez Luna         | Ciencias de la Computación
+ Jorge Ramos Cruz        | Ingeniería de Software
+ Elena Ruiz Soto         | Matemáticas
+ Pablo Santos Rey        | Seguridad Informática
+ Roberto Silva Moreno    | Ciencias de la Computación
+ Eva Torres León         | Sistemas de Información
+ Lucía Vega Mora         | Ingeniería de Software
+(15 rows)
+
+22. Estudiantes inscritos en Ciencias de la Computación.
+ estudiantes 
+-------------
+           7
+(1 row)
+
+23. Asignaturas y prerrequisitos.
+ codigo |        asignatura         | cod_prereq |       prerequisito        
+--------+---------------------------+------------+---------------------------
+ AI201  | Inteligencia Artificial I | MA301      | Álgebra Lineal
+ AI301  | Aprendizaje Automático    | AI201      | Inteligencia Artificial I
+ AI301  | Aprendizaje Automático    | CS202      | Algoritmos
+ CS102  | Estructuras de Datos      | CS101      | Programación I
+ CS201  | Bases de Datos            | CS102      | Estructuras de Datos
+ CS202  | Algoritmos                | CS102      | Estructuras de Datos
+ CS301  | Sistemas Operativos       | CS201      | Bases de Datos
+ CS302  | Computación Distribuida   | CS202      | Algoritmos
+ CS302  | Computación Distribuida   | CS301      | Sistemas Operativos
+ MA201  | Cálculo II                | MA101      | Cálculo I
+ MA301  | Álgebra Lineal            | MA201      | Cálculo II
+ NET301 | Redes II                  | NET201     | Redes I
+ SE202  | Ingeniería de Software II | SE201      | Ingeniería de Software I
+ SE301  | Arquitectura de Software  | CS201      | Bases de Datos
+ SE301  | Arquitectura de Software  | SE202      | Ingeniería de Software II
+ SEC301 | Seguridad de Redes        | SEC201     | Fundamentos de Seguridad
+ SEC401 | Seguridad Avanzada        | NET301     | Redes II
+ SEC401 | Seguridad Avanzada        | SEC301     | Seguridad de Redes
+ SI301  | Gestión de Información    | SI201      | Sistemas de Información
+(19 rows)
+
+24. Profesores TIT con grupos en 2024-1.
+ profesores_tit 
+----------------
+              6
+(1 row)
+
+25. Estudiantes con tutor de Matemáticas.
+ estudiantes 
+-------------
+           2
+(1 row)
+
+26. Salario más alto (incluye empates).
+  nombre  |    apellido    | salario  
+----------+----------------+----------
+ Patricia | Hernández Cruz | 60000.00
+(1 row)
+
+27. Profesores por encima del salario promedio.
+ profesores 
+------------
+          6
+(1 row)
+
+28. Estudiante con promedio más alto (incluye empates).
+ nombre |  apellido   | promedio 
+--------+-------------+----------
+ Carmen | Flores Vega |     9.50
+(1 row)
+
+29. Asignaturas con créditos por encima del promedio.
+ asignaturas 
+-------------
+           6
+(1 row)
+
+30. Mayor presupuesto (incluye empates).
+         nombre          | presupuesto 
+-------------------------+-------------
+ Inteligencia Artificial |   600000.00
+(1 row)
+
+31. Departamento con más profesores (incluye empates).
+           nombre           | cantidad 
+----------------------------+----------
+ Ciencias de la Computación |        3
+(1 row)
+
+32. Profesor que imparte más grupos (incluye empates).
+      profesor       | grupos 
+---------------------+--------
+ Ana García Martínez |      4
+(1 row)
+
+33. Tutores con más de dos estudiantes.
+ dni  | nombre |    apellido     | estudiantes 
+------+--------+-----------------+-------------
+ P001 | Ana    | García Martínez |           3
+(1 row)
+
+34. Promedio de calificaciones finales aprobadas.
+ promedio_aprobados 
+--------------------
+ 8.8842857142857143
+(1 row)
+
+35. Asignaturas por nivel.
+      nivel      | asignaturas 
+-----------------+-------------
+ Avanzado        |           7
+ Básico          |           4
+ Especialización |           2
+ Intermedio      |           8
+(4 rows)
+
+36. Grupos al límite o sobrecupo (cifra oficial almacenada, NO COUNT de inscripciones).
+ grupos_al_limite 
+------------------
+                2
+(1 row)
+
+37. Asignaturas sin prerrequisitos.
+ asignaturas 
+-------------
+           6
+(1 row)
+
+38. Profesores que no imparten grupos en 2024-1.
+ profesores 
+------------
+          1
+(1 row)
+
+39. Estudiantes con promedio superior al promedio general.
+ estudiantes 
+-------------
+           8
+(1 row)
+
+40. Asignatura con más inscripciones registradas (incluye empates).
+ codigo |        nombre        | inscripciones 
+--------+----------------------+---------------
+ CS102  | Estructuras de Datos |             3
+(1 row)
+
+CREATE DATABASE
+BEGIN
+DO
+UPDATE 19
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+COMMIT
+BEGIN
+DO
+CREATE VIEW
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+DELETE 1
+INSERT 0 1
+DO
+NOTICE:  Eliminacion rechazada correctamente
+INSERT 0 1
+DELETE 1
+INSERT 0 1
+DO
+         prueba          | total_inscripciones | inconsistencias 
+-------------------------+---------------------+-----------------
+ Estado inicial          |                  17 |               0
+ Alta de inscripcion     |                  18 |               0
+ Cambio de grupo         |                  18 |               0
+ Baja de inscripcion     |                  17 |               0
+ Eliminacion restringida |                  17 |               0
+ Eliminacion en cascada  |                  15 |               0
+(6 rows)
+
+ROLLBACK
+ inscripciones_restauradas 
+---------------------------
+                        17
+(1 row)
+
+=== INTEGRACION UNIVERSIDAD COMPLETA ===
+ Container pg-practicas912-ci Running 
+ Container pg-practicas912-ci Waiting 
+ Container pg-practicas912-ci Healthy 
+DROP DATABASE
+NOTICE:  database "sismos_analiticas_lab" does not exist, skipping
+CREATE DATABASE
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 3
+COPY 3
+COPY 2
+COPY 2
+COMMIT
+DO
+Pager usage is off.
+BEGIN
+=== S01: RESUMEN ANUAL DEL MAPA, MAGNITUD >= 7, 2017 ===
+ anio | sismos | magnitud_maxima | primera_fecha | ultima_fecha 
+------+--------+-----------------+---------------+--------------
+ 2017 |      2 |             8.2 | 2017-09-07    | 2017-09-19
+(1 row)
+
+=== S02: SISMOS POR MES EN 2017, ACUMULADO, MAGNITUD >= 7 ===
+ mes | sismos | maxima | acumulado 
+-----+--------+--------+-----------
+   9 |      2 |    8.2 |         2
+(1 row)
+
+=== S03: CLASIFICACION POR ZONA DE EVENTOS ASOCIADOS A HECHOS EN 2017, MAGNITUD >= 6 ===
+ nom_ent | eventos | maxima | posicion 
+---------+---------+--------+----------
+ Oaxaca  |       1 |    6.1 |        1
+ Puebla  |       1 |    7.1 |        1
+(2 rows)
+
+=== CONTROL: EVENTOS DISTINTOS DEL ALMACEN DE HECHOS ===
+ eventos_distintos 
+-------------------
+                 2
+(1 row)
+
+COMMIT
+=== SISMOS ANALITICAS COMPLETAS ===
+=== INTEGRACION SISMOS COMPLETA ===
+=== INTEGRACION DE LOS TRES PROYECTOS COMPLETA ===
