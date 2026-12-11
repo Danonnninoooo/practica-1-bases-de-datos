@@ -17,12 +17,18 @@ jobs:
         run: |
           set -o pipefail
           bash practica9-12/integrar.sh 2>&1 | tee resultados-integracion.txt
+      - name: Universidad
+        run: |
+          set -o pipefail
+          bash practica9-12/integrar-universidad.sh 2>&1 | tee resultados-universidad.txt
       - name: Guardar evidencia
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: resultados-integracion
-          path: resultados-integracion.txt
+          path: |
+            resultados-integracion.txt
+            resultados-universidad.txt
       - name: Eliminar contenedor de pruebas
         if: always()
         run: docker compose down -v
