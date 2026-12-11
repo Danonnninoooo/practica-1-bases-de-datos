@@ -19,4 +19,6 @@ Generative AI assisted in drafting code and documentation. Actual results, indiv
 
 - [Assigned seismic warehouse analytics](sismos.md): three grouped queries with window functions executed locally; evidence upload pending.
 
-- [Project triggers](disparadores.md): three row triggers and rollback tests; execution pending.
+- [Project triggers](disparadores.md): three row triggers and rollback tests completed locally; full evidence pending.
+
+- [Stored procedures and permissions](procedimientos.md): two procedures and restricted payment writes; execution pending.

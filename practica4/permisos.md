@@ -54,3 +54,18 @@ La matriz de permisos efectivos devolvió 39 filas (13 tablas por tres usuarios)
 En la prueba anterior de REVOKE y GRANT se retiró SELECT sobre modelo al rol de consulta; la consulta fue rechazada y, después de restaurar el permiso, devolvió 73 modelos. También se comprobó UPDATE denegado con una conexión directa del usuario de consulta.
 
 Evidencias: [04](evidencias/04-pruebas-permisos.png), [05](evidencias/05-prueba-revoke.png), [42 parte 1](evidencias/42-pruebas-roles-parte1.png), [42 parte 2](evidencias/42-pruebas-roles-parte2.png). El final de la ejecución de roles aparece también al inicio de la [evidencia 43](evidencias/43-sismos-restricciones-dominio.png). Las capturas 42 y 43 fueron observadas localmente y están pendientes de subir.
+
+## 4. Actualización para prácticas 9–12 (solo practica912_lab)
+
+Las migraciones 003, 007 y 008 se aplican después de la carga. La matriz anterior sigue describiendo practica45, no Neon ni la base de laboratorio actualizada.
+
+| Objeto | Aplicación | Consulta | Administración |
+|---|---|---|---|
+| cliente | S/I/U/D | Sin SELECT directo | Permisos originales |
+| v_cliente_publico | Sin concesión nueva | S | Propietario; sin concesión nueva al rol |
+| contrato | S/I columnas originales; U excepto id_contrato y pagos_registrados; sin D | S | Permisos originales |
+| pago_semanal | S; sin I/U/D/T | S | Permisos originales |
+| auditoria_color | Sin acceso directo | Sin acceso directo | S |
+| registrar_renta y cerrar_renta | EXECUTE | Sin EXECUTE | EXECUTE |
+
+El dueño de los objetos sigue teniendo sus permisos implícitos. Los restantes permisos no se modifican en 008. Pruebas locales pendientes: [procedimientos](../practica9-12/procedimientos.md).
