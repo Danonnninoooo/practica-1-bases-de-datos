@@ -1,5 +1,17 @@
 # Semanal Autos | Bases de Datos
 
+[![Integración prácticas 9-12](https://github.com/Danonnninoooo/practica-1-bases-de-datos/actions/workflows/practicas9-12.yml/badge.svg?branch=practica9-12)](https://github.com/Danonnninoooo/practica-1-bases-de-datos/actions/workflows/practicas9-12.yml)
+
+## Prácticas 9–12 / Practices 9–12
+
+Run the Semanal Autos integration suite from the repository root (Docker Compose and Bash required):
+
+```bash
+bash practica9-12/integrar.sh
+```
+
+The command uses an isolated PostgreSQL container and does not connect to Neon. [Documentación y avances](practica9-12/README.md).
+
 **Instituto Politécnico Nacional · Escuela Superior de Cómputo (ESCOM)**  
 Ingeniería en Sistemas Computacionales · Plan 2020 · Grupo 3CV4  
 Profesor: Gabriel Hurtado Avilés · Semestre 2027-1
