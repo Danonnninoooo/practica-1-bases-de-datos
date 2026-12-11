@@ -4,13 +4,13 @@
 
 ## Prácticas 9–12 / Practices 9–12
 
-Run the Semanal Autos integration suite from the repository root (Docker Compose and Bash required):
+Run the integration suite for Semanal Autos, Universidad and Sismos from the repository root (Docker Compose and Bash required):
 
 ```bash
-bash practica9-12/integrar.sh
+bash practica9-12/integrar-todo.sh
 ```
 
-The command uses an isolated PostgreSQL container and does not connect to Neon. [Documentación y avances](practica9-12/README.md).
+The command uses an isolated PostgreSQL container and does not connect to Neon. Universidad uses reconstructed teaching data; Sismos uses a filtered extract of the original warehouse. Generative AI was used to assist with code and documentation. [Documentación y avances](practica9-12/README.md).
 
 **Instituto Politécnico Nacional · Escuela Superior de Cómputo (ESCOM)**  
 Ingeniería en Sistemas Computacionales · Plan 2020 · Grupo 3CV4  
@@ -43,6 +43,7 @@ La aplicación de Autos requiere las credenciales de demostración entregadas po
 | [practica4](practica4/) | [Dominios](practica4/dominios.md), [fuentes](practica4/fuente.md), [migraciones](practica4/migraciones/), [carga](practica4/poblar/poblar.sh), [permisos](practica4/permisos.md), [pruebas](practica4/pruebas-dominio.md), [dominios de Sismos](practica4/dominios-sismos.md). |
 | [practica5](practica5/) | [Referencias](practica5/referencias.md), [DML](practica5/edicion-de-valores.md), [auditoría](practica5/auditoria-integridad.md), [prueba individual](practica5/individual/daniel-patino-farias.md), [integridad de Sismos](practica5/sismos-integridad.md). |
 | [practica6-8](practica6-8/) | [Normalización](practica6-8/normalizacion.md), [álgebra](practica6-8/algebra.md), [SQL](practica6-8/consultas.sql), [RelaX](practica6-8/grupo-relax.txt), [Sismos y R3](practica6-8/sismos/). |
+| [practica9-12](practica9-12/) | Consultas, disparadores, procedimientos, rendimiento e integración automática. |
 | [web](web/) | Aplicación Flask, Dockerfile, configuración y evidencias. |
 | [exposicion](exposicion/) | Índice para la defensa y materiales de exposición. |
 | [entorno](entorno/) | Configuración del entorno Docker local. |
