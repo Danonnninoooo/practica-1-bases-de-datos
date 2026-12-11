@@ -13,11 +13,25 @@ Las pruebas se realizan en bases de datos locales, independientes del entorno de
 - [Análisis de sismos](sismos.md): tres consultas agrupadas con funciones de ventana, ejecutadas en la base local.
 - [Disparadores](disparadores.md): tres disparadores del proyecto y pruebas de reversión de transacciones.
 - [Procedimientos y permisos](procedimientos.md): dos procedimientos y pruebas de restricciones de escritura directa.
-- **Universidad:** reconstrucción didáctica del esquema y los datos, comprobación de 21 claves foráneas, cuestionario 21–40 y copia local para las pruebas de disparadores. Los archivos originales de la versión 2027-1 no están disponibles; la reconstrucción no los sustituye como fuente oficial. Revisión y publicación de evidencias pendientes.
+- **Universidad:** reconstrucción didáctica del esquema y los datos, comprobación de 21 claves foráneas, cuestionario 21–40 y copia local para las pruebas de disparadores. Los archivos originales de la versión 2027-1 no están disponibles; la reconstrucción no los sustituye como fuente oficial. [Resultados y pruebas](universidad/README.md).
 
 ## Integración
 
-Pendientes: publicación de evidencias locales, pruebas de disparadores de Universidad, trabajo individual, integración continua y revisión y fusión del Pull Request.
+Desde la raíz, con Docker Compose y Bash:
+
+```bash
+bash practica9-12/integrar-todo.sh
+```
+
+La ejecución local terminó correctamente: Semanal Autos conservó 240 contratos y 960 pagos; Universidad obtuvo cero inconsistencias en las seis etapas y restauró 17 inscripciones; Sismos reprodujo sus tres consultas con el subconjunto exportado del almacén. [Salida completa](resultados-integracion-total.txt) · [Captura](evidencias/50-integracion-total.png) · [Evidencias](evidencias/).
+
+El flujo de GitHub Actions ejecuta el mismo comando. Se comprobó previamente la ejecución remota de Semanal Autos; falta confirmar el flujo ampliado.
+
+## Trabajo individual y pendientes
+
+- [Daniel](integrantes/daniel-patino-farias.md): tres consultas y comprobación documentadas; firma y revisión personal pendientes.
+- [Arath](integrantes/arath-sebastian-sanchez-valenzuela.md): formato por completar.
+- Pendientes: aportaciones restantes de integrantes, cotejo de consultas y resultados, comprobación de división universal en RelaX, ejecución del flujo en Pull Request fallido y exitoso, revisión de otro integrante y fusión. La base oficial de Universidad no se encuentra disponible. El extracto de Sismos no sustituye el almacén completo.
 
 ## Herramientas utilizadas
 
