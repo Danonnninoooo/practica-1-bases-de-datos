@@ -26,4 +26,4 @@ Mejora observada: 31.166 / 7.697 = 4.049 veces; reducción del tiempo 75.30%. El
 
 La segunda inserción fue 19.27% más rápida en esta medición. Esto no demuestra que el índice reduzca el costo de escribir: las dos mediciones son secuenciales, con posibles diferencias de caché, limpieza y estado de páginas. Mantener un índice requiere trabajo y espacio adicionales. La consulta por id_modelo no usa el índice compuesto de color y año; sí usa la PK de modelo para resolver su subconsulta.
 
-Pendiente: recuperar bytes y tamaño del índice, conteos inicial/final y coincidencias de ambos filtros, y anexar el log completo con EXPLAIN ANALYZE. No se inventan estos valores.
+La captura 15-tamano-indice confirma 300 000 filas iniciales y finales, tabla de 17 MB, índice de 2 113 536 bytes (2064 kB) y 2571 coincidencias en ambas fases. Pendiente anexar el log completo con EXPLAIN ANALYZE desde el equipo local.
