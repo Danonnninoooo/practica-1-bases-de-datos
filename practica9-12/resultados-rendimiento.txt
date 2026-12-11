@@ -1,0 +1,156 @@
+Pager usage is off.
+DO
+CREATE TABLE
+=== PREPARACION: 300000 VEHICULOS SINTETICOS ===
+NOTICE:  index "ix_rendimiento_color_anio" does not exist, skipping
+DROP INDEX
+TRUNCATE TABLE
+INSERT 0 300000
+ANALYZE
+ filas  | tamano_tabla 
+--------+--------------
+ 300000 | 17 MB
+(1 row)
+
+ coincidencias 
+---------------
+          2571
+(1 row)
+
+=== PLAN SIN INDICE COMPUESTO ===
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=6373.98..6547.63 rows=1510 width=25) (actual time=29.064..31.023 rows=2571 loops=1)
+   Workers Planned: 1
+   Workers Launched: 1
+   Buffers: shared hit=2252
+   ->  Sort  (cost=5373.97..5377.74 rows=1510 width=25) (actual time=26.317..26.434 rows=1286 loops=2)
+         Sort Key: anio, vin
+         Sort Method: quicksort  Memory: 133kB
+         Buffers: shared hit=2252
+         Worker 0:  Sort Method: quicksort  Memory: 105kB
+         ->  Parallel Seq Scan on vehiculo_rendimiento  (cost=0.00..5294.24 rows=1510 width=25) (actual time=0.023..21.356 rows=1286 loops=2)
+               Filter: ((anio >= 2020) AND (anio <= 2022) AND ((color)::text = ANY ('{Blanco,Azul}'::text[])))
+               Rows Removed by Filter: 148714
+               Buffers: shared hit=2209
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.100 ms
+ Execution Time: 31.166 ms
+(17 rows)
+
+=== INSERT MASIVO SIN INDICE COMPUESTO (50000 FILAS) ===
+BEGIN
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Insert on vehiculo_rendimiento  (cost=4.36..3254.37 rows=0 width=0) (actual time=345.296..345.298 rows=0 loops=1)
+   Buffers: shared hit=102224 dirtied=617 written=617
+   ->  Nested Loop  (cost=4.36..3254.37 rows=50000 width=136) (actual time=4.047..50.857 rows=50000 loops=1)
+         Buffers: shared hit=1
+         ->  Aggregate  (cost=4.36..4.37 rows=1 width=32) (actual time=0.042..0.044 rows=1 loops=1)
+               Buffers: shared hit=1
+               ->  Sort  (cost=3.99..4.17 rows=73 width=4) (actual time=0.023..0.028 rows=73 loops=1)
+                     Sort Key: modelo.id_modelo
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on modelo  (cost=0.00..1.73 rows=73 width=4) (actual time=0.009..0.015 rows=73 loops=1)
+                           Buffers: shared hit=1
+         ->  Function Scan on generate_series s  (cost=0.00..500.00 rows=50000 width=4) (actual time=3.991..10.122 rows=50000 loops=1)
+ Planning Time: 0.126 ms
+ Trigger for constraint vehiculo_rendimiento_id_modelo_fkey: time=614.397 calls=50000
+ Execution Time: 964.967 ms
+(16 rows)
+
+ROLLBACK
+VACUUM
+=== CREAR INDICE COMPUESTO ===
+CREATE INDEX
+ANALYZE
+=== PLAN CON INDICE COMPUESTO ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2543.73..2549.96 rows=2492 width=25) (actual time=7.467..7.557 rows=2571 loops=1)
+   Sort Key: anio, vin
+   Sort Method: quicksort  Memory: 237kB
+   Buffers: shared hit=1492 read=6
+   ->  Bitmap Heap Scan on vehiculo_rendimiento  (cost=48.62..2403.14 rows=2492 width=25) (actual time=0.354..1.628 rows=2571 loops=1)
+         Recheck Cond: (((color)::text = ANY ('{Blanco,Azul}'::text[])) AND (anio >= 2020) AND (anio <= 2022))
+         Heap Blocks: exact=1487
+         Buffers: shared hit=1492 read=6
+         ->  Bitmap Index Scan on ix_rendimiento_color_anio  (cost=0.00..48.00 rows=2492 width=0) (actual time=0.184..0.185 rows=2571 loops=1)
+               Index Cond: (((color)::text = ANY ('{Blanco,Azul}'::text[])) AND (anio >= 2020) AND (anio <= 2022))
+               Buffers: shared hit=5 read=6
+ Planning:
+   Buffers: shared hit=20 read=1
+ Planning Time: 0.158 ms
+ Execution Time: 7.697 ms
+(15 rows)
+
+ coincidencias 
+---------------
+          2571
+(1 row)
+
+=== ESPACIO DEL INDICE ===
+ bytes_indice | tamano_indice 
+--------------+---------------
+      2113536 | 2064 kB
+(1 row)
+
+=== CONSULTA QUE NO APROVECHA EL INDICE ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.33..5823.22 rows=4110 width=25) (actual time=0.560..15.778 rows=4109 loops=1)
+   Workers Planned: 1
+   Params Evaluated: $1
+   Workers Launched: 1
+   Buffers: shared hit=2208
+   InitPlan 2 (returns $1)
+     ->  Result  (cost=0.32..0.33 rows=1 width=4) (actual time=0.018..0.019 rows=1 loops=1)
+           Buffers: shared hit=2
+           InitPlan 1 (returns $0)
+             ->  Limit  (cost=0.14..0.32 rows=1 width=4) (actual time=0.016..0.017 rows=1 loops=1)
+                   Buffers: shared hit=2
+                   ->  Index Only Scan using pk_modelo on modelo  (cost=0.14..13.42 rows=73 width=4) (actual time=0.015..0.016 rows=1 loops=1)
+                         Index Cond: (id_modelo IS NOT NULL)
+                         Heap Fetches: 1
+                         Buffers: shared hit=2
+   ->  Parallel Seq Scan on vehiculo_rendimiento  (cost=0.00..4411.88 rows=2418 width=25) (actual time=0.011..11.452 rows=2054 loops=2)
+         Filter: (id_modelo = $1)
+         Rows Removed by Filter: 147946
+         Buffers: shared hit=2206
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.094 ms
+ Execution Time: 16.030 ms
+(23 rows)
+
+=== INSERT MASIVO CON INDICE COMPUESTO (50000 FILAS) ===
+BEGIN
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Insert on vehiculo_rendimiento  (cost=4.36..3254.37 rows=0 width=0) (actual time=453.684..453.685 rows=0 loops=1)
+   Buffers: shared hit=301070 read=30 dirtied=793 written=758
+   ->  Nested Loop  (cost=4.36..3254.37 rows=50000 width=136) (actual time=2.365..35.573 rows=50000 loops=1)
+         Buffers: shared hit=1
+         ->  Aggregate  (cost=4.36..4.37 rows=1 width=32) (actual time=0.032..0.033 rows=1 loops=1)
+               Buffers: shared hit=1
+               ->  Sort  (cost=3.99..4.17 rows=73 width=4) (actual time=0.017..0.021 rows=73 loops=1)
+                     Sort Key: modelo.id_modelo
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on modelo  (cost=0.00..1.73 rows=73 width=4) (actual time=0.005..0.010 rows=73 loops=1)
+                           Buffers: shared hit=1
+         ->  Function Scan on generate_series s  (cost=0.00..500.00 rows=50000 width=4) (actual time=2.323..5.787 rows=50000 loops=1)
+ Planning Time: 0.108 ms
+ Trigger for constraint vehiculo_rendimiento_id_modelo_fkey: time=322.481 calls=50000
+ Execution Time: 778.987 ms
+(16 rows)
+
+ROLLBACK
+ filas_finales 
+---------------
+        300000
+(1 row)
+
+=== RENDIMIENTO COMPLETO ===

@@ -1,0 +1,195 @@
+=== RECONSTRUCCION LOCAL: pg-curso / practica912_lab ===
+DROP DATABASE
+CREATE DATABASE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+=== practica4/migraciones/001-dominios.sql ===
+BEGIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+DROP VIEW
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE VIEW
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+=== practica4/migraciones/002-motores-mx.sql ===
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+DO
+GRANT ROLE
+GRANT ROLE
+NOTICE:  role "usuario_app_renta" has already been granted membership in role "rol_app_renta" by role "postgres"
+NOTICE:  role "usuario_consulta_renta" has already been granted membership in role "rol_consulta_renta" by role "postgres"
+GRANT ROLE
+NOTICE:  role "usuario_admin_renta" has already been granted membership in role "rol_admin_renta" by role "postgres"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+        rolname         | rolcanlogin 
+------------------------+-------------
+ rol_admin_renta        | f
+ rol_app_renta          | f
+ rol_consulta_renta     | f
+ usuario_admin_renta    | t
+ usuario_app_renta      | t
+ usuario_consulta_renta | t
+(6 rows)
+
+Base: practica912_lab | Contenedor: pg-curso | Usuario de aplicacion: postgres
+La carga se ejecuta en UNA sola transaccion; un error revierte todos los INSERT/COPY.
+BEGIN
+CREATE TABLE
+SELECT 13
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+COPY 1
+CREATE TABLE
+INSERT 0 73
+SELECT 723
+SELECT 73
+DO
+ cilindradas_actualizadas 
+--------------------------
+                        0
+(1 row)
+
+ tabla  | leidos | descartados_por_filtro | insertados | ya_existian 
+--------+--------+------------------------+------------+-------------
+ modelo |    723 |                    650 |         73 |           0
+(1 row)
+
+ modelos | cilindradas_documentadas | sin_confirmar 
+---------+--------------------------+---------------
+      73 |                       68 |             5
+(1 row)
+
+   marca    | aceptados |                                             modelos                                              
+------------+-----------+--------------------------------------------------------------------------------------------------
+ Chevrolet  |        12 | Aveo, Colorado, Cruze, Equinox, Malibu, Silverado, Sonic, Spark, Suburban, Tahoe, Traverse, Trax
+ Honda      |         9 | Accord, Civic, CR-V, Fit, HR-V, Insight, Odyssey, Pilot, Ridgeline
+ Hyundai    |         8 | Accent, Elantra, Kona, Santa Fe, Sonata, Tucson, Veloster, Venue
+ Kia        |        12 | Carnival, Forte, K5, Optima, Rio, Rondo, Sedona, Seltos, Sorento, Soul, Sportage, Telluride
+ Mazda      |         6 | CX-3, CX-30, CX-5, CX-9, Mazda3, Mazda6
+ Nissan     |         9 | Altima, Frontier, Kicks, Maxima, Murano, Pathfinder, Rogue, Sentra, Versa
+ Toyota     |        10 | 4Runner, Camry, Corolla, Highlander, Prius, RAV4, Sienna, Tacoma, Tundra, Yaris
+ Volkswagen |         7 | Atlas, Beetle, Golf, Jetta, Passat, Taos, Tiguan
+(8 rows)
+
+DO
+INSERT 0 240
+INSERT 0 240
+INSERT 0 440
+INSERT 0 220
+INSERT 0 220
+INSERT 0 240
+INSERT 0 240
+INSERT 0 960
+INSERT 0 240
+INSERT 0 720
+INSERT 0 240
+INSERT 0 240
+      tabla       | antes | insertados | rechazados_por_restriccion | total_actual 
+------------------+-------+------------+----------------------------+--------------
+ administrativo   |     0 |        220 |                          0 |          220
+ cliente          |     0 |        240 |                          0 |          240
+ cliente_telefono |     0 |        240 |                          0 |          240
+ contrato         |     0 |        240 |                          0 |          240
+ empleado         |     0 |        440 |                          0 |          440
+ inspeccion       |     0 |        720 |                          0 |          720
+ mecanico         |     0 |        220 |                          0 |          220
+ modelo           |     0 |         73 |                          0 |           73
+ pago_semanal     |     0 |        960 |                          0 |          960
+ refaccion        |     0 |        240 |                          0 |          240
+ reparacion       |     0 |        240 |                          0 |          240
+ revision         |     0 |        240 |                          0 |          240
+ vehiculo         |     0 |        240 |                          0 |          240
+(13 rows)
+
+ registros_vpic | modelos_seleccionados | fuera_de_lista 
+----------------+-----------------------+----------------
+            723 |                    73 |            650
+(1 row)
+
+COMMIT
+CARGA COMPLETADA: ejecutala una segunda vez para verificar que inserte 0 filas.
+=== practica9-12/migraciones/003-vistas.sql ===
+BEGIN
+CREATE VIEW
+CREATE VIEW
+REVOKE
+GRANT
+CREATE VIEW
+GRANT
+GRANT
+COMMIT
+=== CONTEOS FINALES ===
+      base       
+-----------------
+ practica912_lab
+(1 row)
+
+      tabla       | filas 
+------------------+-------
+ administrativo   |   220
+ cliente          |   240
+ cliente_telefono |   240
+ contrato         |   240
+ empleado         |   440
+ inspeccion       |   720
+ mecanico         |   220
+ modelo           |    73
+ pago_semanal     |   960
+ refaccion        |   240
+ reparacion       |   240
+ revision         |   240
+ vehiculo         |   240
+(13 rows)
+
+=== RECONSTRUCCION COMPLETA ===

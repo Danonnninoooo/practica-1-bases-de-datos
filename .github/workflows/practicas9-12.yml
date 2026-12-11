@@ -1,0 +1,28 @@
+name: Integración prácticas 9-12
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [practica9-12, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstrucción y pruebas
+        run: |
+          set -o pipefail
+          bash practica9-12/integrar-todo.sh 2>&1 | tee resultados-integracion-total.txt
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-integracion
+          path: resultados-integracion-total.txt
+      - name: Eliminar contenedor de pruebas
+        if: always()
+        run: docker compose down -v
