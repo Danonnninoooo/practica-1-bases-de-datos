@@ -33,3 +33,9 @@ Evidencia observada en la captura de terminal del usuario; archivo `09-reconstru
 ## Resultados observados de 2.2
 
 La captura de terminal muestra 5 filas en el reporte; el rol usuario_consulta_renta tiene SELECT sobre la vista y no sobre cliente (f/t), se observó SQLSTATE 42501 al consultar la tabla original y 3 filas de la vista. information_schema muestra YES para v_cliente_publico y v_vehiculo_edicion, NO para v_reporte_rentas. La actualización de la vista cambió el vehículo TEST0000000000001 de Gris a Verde y ROLLBACK restauró Gris. La prueba de actualización se ejecutó como postgres. Evidencia 10-pruebas-vistas.png pendiente de subir desde el equipo.
+
+## 2.4. Edición de valores en lote
+
+Se archivan los pagos de contratos cerrados antes del 1 de enero de 2026. Se usa la fecha fija para que el experimento sea reproducible. La migración [004](migraciones/004-historial-pagos.sql) crea una tabla histórica con la misma clave del pago y metadatos de archivo. La [transacción](consultas/04-edicion-lote.sql) toma una copia temporal del conjunto original, inserta desde una consulta, actualiza el indicador de verificación al cotejar los valores, y borra con subconsulta únicamente los pagos copiados y verificados. Se compara el multiconjunto completo de cuatro atributos antes y después mediante EXCEPT ALL, se comprueba que no haya claves duplicadas entre tablas y que no queden candidatos pendientes. Si falla una comprobación, la transacción se revierte. Se confirma con COMMIT exclusivamente en practica912_lab; para volver al conjunto inicial se ejecuta reconstruir.sh antes de las consultas siguientes. El historial no debe confundirse con el pago activo: los reportes históricos de producción tendrían que consultar ambas tablas. No se modifica Neon.
+
+Resultados pendientes de ejecución. Con la carga base se esperan 960 pagos, 192 candidatos (48 contratos cerrados por cuatro pagos), 768 pagos restantes y 192 históricos, sin pérdidas ni duplicados.

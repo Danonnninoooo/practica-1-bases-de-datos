@@ -33,4 +33,16 @@ py -3 practica9-12\portabilidad\comparar.py
 
 Si el lanzador py no existe, usar python en su lugar, siempre que Python 3 esté instalado.
 
-Resultados pendientes de ejecución: 13 tablas, 13 FK, cero violaciones e igualdad de las cinco consultas son expectativas, no evidencias.
+## Resultados observados
+
+En SQLite 3.37.2, la ejecución local completó la carga de las 13 tablas con los mismos conteos que PostgreSQL, 13 claves foráneas, cero violaciones y `integrity_check=ok`.
+
+| Consulta | PostgreSQL | SQLite | Diferencias |
+|---|---:|---:|---:|
+| Vehículos blancos | 60 | 60 | 0 |
+| Marcas distintas | 8 | 8 | 0 |
+| Vehículos Honda | 36 | 36 | 0 |
+| Contratos cerrados con pago semana 4 | 48 | 48 | 0 |
+| Marcas sin Aveo | 7 | 7 | 0 |
+
+La primera ejecución falló por un escape incorrecto del patrón de correo; una corrección intermedia duplicó contenido. El commit 1523e49 restauró el esquema y corrigió el patrón. La captura del usuario muestra PORTABILIDAD COMPLETA. Evidencia 11-portabilidad-sqlite.png pendiente de subir desde el equipo local. La comparación corresponde a las 13 tablas originales y migraciones hasta 003; no a las tablas auxiliares incorporadas posteriormente.
