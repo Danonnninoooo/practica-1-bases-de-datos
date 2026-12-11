@@ -3,7 +3,7 @@
 Work in progress. The branch was created from main after merging PR #9. Do not run destructive scripts against Neon. Local verification only.
 
 - [Relational calculus](calculo.md): five TRC expressions, DRC comparison, division in three languages, read-only SQL checks. Execution evidence pending.
-- Remaining: batch transaction, 27 SQL queries, university questionnaire 21–40, performance benchmark, seismic analytics, triggers, procedures, privileges, individual work, CI and final reviewed merge.
+- Remaining: SQL query verification, university questionnaire 21–40, performance benchmark, seismic analytics, triggers, procedures, privileges, individual work, CI and final reviewed merge.
 
 Generative AI assisted in drafting code and documentation. Actual results, individual contributions and reviews must be verified and reported honestly.
 
@@ -11,4 +11,6 @@ Generative AI assisted in drafting code and documentation. Actual results, indiv
 
 - [Portability to SQLite](portabilidad.md): schema and five full-set comparisons verified locally on SQLite 3.37.2.
 
-- [Batch archiving](creacion.md#24-edición-de-valores-en-lote): transactional transfer with exact conservation checks; execution pending.
+- [Batch archiving](creacion.md#24-edición-de-valores-en-lote): transactional transfer with exact conservation checks verified locally.
+
+- [27 domain SQL queries](consultas.md): all ten categories; execution and result verification pending.
