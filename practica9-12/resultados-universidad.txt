@@ -1,0 +1,261 @@
+ Container pg-practicas912-ci Running 
+ Container pg-practicas912-ci Waiting 
+ Container pg-practicas912-ci Healthy 
+DROP DATABASE
+NOTICE:  database "universidad_disparadores" does not exist, skipping
+DROP DATABASE
+NOTICE:  database "universidad_avanzada" does not exist, skipping
+CREATE DATABASE
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+COMMIT
+BEGIN
+DO
+INSERT 0 7
+INSERT 0 15
+INSERT 0 15
+INSERT 0 21
+INSERT 0 19
+INSERT 0 19
+INSERT 0 17
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+INSERT 0 6
+INSERT 0 4
+INSERT 0 1
+ setval 
+--------
+      7
+(1 row)
+
+ setval 
+--------
+     19
+(1 row)
+
+ setval 
+--------
+      3
+(1 row)
+
+ setval 
+--------
+     10
+(1 row)
+
+COMMIT
+21. Nombre completo de profesores y departamento.
+        profesor         |        departamento        
+-------------------------+----------------------------
+ Sofía Castro Sol        | Seguridad Informática
+ Marco Flores Paz        | Inteligencia Artificial
+ Ana García Martínez     | Ciencias de la Computación
+ Patricia Hernández Cruz | Sistemas de Información
+ Mario López Díaz        | Matemáticas
+ Irene Méndez Mar        | Inteligencia Artificial
+ Laura Núñez Gil         | Redes
+ Diego Ortiz Ríos        | Redes
+ Luis Pérez Luna         | Ciencias de la Computación
+ Jorge Ramos Cruz        | Ingeniería de Software
+ Elena Ruiz Soto         | Matemáticas
+ Pablo Santos Rey        | Seguridad Informática
+ Roberto Silva Moreno    | Ciencias de la Computación
+ Eva Torres León         | Sistemas de Información
+ Lucía Vega Mora         | Ingeniería de Software
+(15 rows)
+
+22. Estudiantes inscritos en Ciencias de la Computación.
+ estudiantes 
+-------------
+           7
+(1 row)
+
+23. Asignaturas y prerrequisitos.
+ codigo |        asignatura         | cod_prereq |       prerequisito        
+--------+---------------------------+------------+---------------------------
+ AI201  | Inteligencia Artificial I | MA301      | Álgebra Lineal
+ AI301  | Aprendizaje Automático    | AI201      | Inteligencia Artificial I
+ AI301  | Aprendizaje Automático    | CS202      | Algoritmos
+ CS102  | Estructuras de Datos      | CS101      | Programación I
+ CS201  | Bases de Datos            | CS102      | Estructuras de Datos
+ CS202  | Algoritmos                | CS102      | Estructuras de Datos
+ CS301  | Sistemas Operativos       | CS201      | Bases de Datos
+ CS302  | Computación Distribuida   | CS202      | Algoritmos
+ CS302  | Computación Distribuida   | CS301      | Sistemas Operativos
+ MA201  | Cálculo II                | MA101      | Cálculo I
+ MA301  | Álgebra Lineal            | MA201      | Cálculo II
+ NET301 | Redes II                  | NET201     | Redes I
+ SE202  | Ingeniería de Software II | SE201      | Ingeniería de Software I
+ SE301  | Arquitectura de Software  | CS201      | Bases de Datos
+ SE301  | Arquitectura de Software  | SE202      | Ingeniería de Software II
+ SEC301 | Seguridad de Redes        | SEC201     | Fundamentos de Seguridad
+ SEC401 | Seguridad Avanzada        | NET301     | Redes II
+ SEC401 | Seguridad Avanzada        | SEC301     | Seguridad de Redes
+ SI301  | Gestión de Información    | SI201      | Sistemas de Información
+(19 rows)
+
+24. Profesores TIT con grupos en 2024-1.
+ profesores_tit 
+----------------
+              6
+(1 row)
+
+25. Estudiantes con tutor de Matemáticas.
+ estudiantes 
+-------------
+           2
+(1 row)
+
+26. Salario más alto (incluye empates).
+  nombre  |    apellido    | salario  
+----------+----------------+----------
+ Patricia | Hernández Cruz | 60000.00
+(1 row)
+
+27. Profesores por encima del salario promedio.
+ profesores 
+------------
+          6
+(1 row)
+
+28. Estudiante con promedio más alto (incluye empates).
+ nombre |  apellido   | promedio 
+--------+-------------+----------
+ Carmen | Flores Vega |     9.50
+(1 row)
+
+29. Asignaturas con créditos por encima del promedio.
+ asignaturas 
+-------------
+           6
+(1 row)
+
+30. Mayor presupuesto (incluye empates).
+         nombre          | presupuesto 
+-------------------------+-------------
+ Inteligencia Artificial |   600000.00
+(1 row)
+
+31. Departamento con más profesores (incluye empates).
+           nombre           | cantidad 
+----------------------------+----------
+ Ciencias de la Computación |        3
+(1 row)
+
+32. Profesor que imparte más grupos (incluye empates).
+      profesor       | grupos 
+---------------------+--------
+ Ana García Martínez |      4
+(1 row)
+
+33. Tutores con más de dos estudiantes.
+ dni  | nombre |    apellido     | estudiantes 
+------+--------+-----------------+-------------
+ P001 | Ana    | García Martínez |           3
+(1 row)
+
+34. Promedio de calificaciones finales aprobadas.
+ promedio_aprobados 
+--------------------
+ 8.8842857142857143
+(1 row)
+
+35. Asignaturas por nivel.
+      nivel      | asignaturas 
+-----------------+-------------
+ Avanzado        |           7
+ Básico          |           4
+ Especialización |           2
+ Intermedio      |           8
+(4 rows)
+
+36. Grupos al límite o sobrecupo (cifra oficial almacenada, NO COUNT de inscripciones).
+ grupos_al_limite 
+------------------
+                2
+(1 row)
+
+37. Asignaturas sin prerrequisitos.
+ asignaturas 
+-------------
+           6
+(1 row)
+
+38. Profesores que no imparten grupos en 2024-1.
+ profesores 
+------------
+          1
+(1 row)
+
+39. Estudiantes con promedio superior al promedio general.
+ estudiantes 
+-------------
+           8
+(1 row)
+
+40. Asignatura con más inscripciones registradas (incluye empates).
+ codigo |        nombre        | inscripciones 
+--------+----------------------+---------------
+ CS102  | Estructuras de Datos |             3
+(1 row)
+
+CREATE DATABASE
+BEGIN
+DO
+UPDATE 19
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+COMMIT
+BEGIN
+DO
+CREATE VIEW
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+DELETE 1
+INSERT 0 1
+NOTICE:  Eliminacion rechazada correctamente
+DO
+INSERT 0 1
+DELETE 1
+INSERT 0 1
+DO
+         prueba          | total_inscripciones | inconsistencias 
+-------------------------+---------------------+-----------------
+ Estado inicial          |                  17 |               0
+ Alta de inscripcion     |                  18 |               0
+ Cambio de grupo         |                  18 |               0
+ Baja de inscripcion     |                  17 |               0
+ Eliminacion restringida |                  17 |               0
+ Eliminacion en cascada  |                  15 |               0
+(6 rows)
+
+ROLLBACK
+ inscripciones_restauradas 
+---------------------------
+                        17
+(1 row)
+
+=== INTEGRACION UNIVERSIDAD COMPLETA ===
