@@ -1,6 +1,6 @@
 # Práctica 9 — Cálculo relacional
 
-Grupo de RelaX: [exportado en prácticas 6–8](../practica6-8/grupo-relax.txt). `semanas` es una relación auxiliar de cuatro valores; las demás relaciones son proyecciones sin datos personales. Las expresiones se formulan antes de su traducción a SQL. Todas las variables están ligadas a una relación. Las expresiones TRC requieren validación en el editor; no se presentan resultados inventados.
+Grupo de RelaX: [exportado en prácticas 6–8](../practica6-8/grupo-relax.txt). `semanas` es una relación auxiliar de cuatro valores; las demás relaciones son proyecciones sin datos personales. Las expresiones se formulan antes de su traducción a SQL. Todas las variables están ligadas a una relación. Las capturas SQL muestran 60, 8, 36, 48 y 240 filas para las consultas originales, con 0 diferencias en los controles 03–05 y COMMIT. Las capturas TRC 01 y 02 muestran 60 y 8 filas. La nueva consulta 05 sustituye a la anterior solo en el ejercicio 1.1; la división permanece en 1.3. Falta comprobar los conjuntos completos.
 
 ## 01. ¿Qué VIN corresponden a vehículos blancos?
 
@@ -74,7 +74,31 @@ SELECT DISTINCT c.id_contrato FROM contrato c WHERE c.estado = 'CERRADO' AND EXI
 
 **Resultado, número de filas y captura TRC:** pendientes de ejecución y comparación de conjuntos.
 
-## 05. ¿Qué contratos tienen pagos registrados en todas las semanas 1 a 4?
+## 05. ¿En qué marcas todos los modelos tienen nombre distinto de Aveo?
+
+**TRC**
+
+```text
+{ a.marca | modelo(a) and not exists m (modelo(m) and m.marca = a.marca and m.nombre = 'Aveo') }
+```
+
+**SQL equivalente**
+
+```sql
+SELECT DISTINCT a.marca FROM modelo a WHERE NOT EXISTS (SELECT 1 FROM modelo m WHERE m.marca = a.marca AND m.nombre = 'Aveo') ORDER BY a.marca;
+```
+
+Resultado esperado: 7 marcas. El navegador se bloqueó repetidamente con la división en TRC; esta consulta usa una relación de 73 filas y un solo NOT EXISTS para cumplir el cuantificador universal de 1.1. Ejecución SQL complementaria y evidencia pendientes de verificar.
+
+## 1.2. Cálculo de dominios (consulta 01)
+
+Expresión: `{ <v> | ∃c ∃a ∃m (vehiculo(v,c,a,m) ∧ c = 'Blanco') }`.
+
+En cálculo de dominios las variables v,c,a,m representan valores individuales (VIN, color, año, id_modelo). En el cálculo de tuplas v representa una fila completa y se proyecta v.vin. Los dos expresan el mismo conjunto; para esta consulta es más clara la notación de tuplas por los nombres de atributos. No hay pestaña DRC en RelaX; se entrega razonada.
+
+## 1.3. Una pregunta en tres lenguajes
+
+Se conserva la pregunta original: ¿qué contratos tienen pagos registrados en todas las semanas 1 a 4?
 
 **Cálculo de tuplas (TRC)**
 
@@ -90,17 +114,17 @@ SELECT DISTINCT p.id_contrato FROM pago_semanal p WHERE NOT EXISTS (SELECT 1 FRO
 
 **Comprobación propuesta:** Se compara con GROUP BY y COUNT(DISTINCT num_semana)=4 después de filtrar las semanas 1 a 4. Es la división de prácticas 6–8.
 
-**Resultado, número de filas y captura TRC:** pendientes de ejecución y comparación de conjuntos.
+SQL observado: 240 filas, 0 diferencias frente a GROUP BY. TRC original bloqueó el navegador; falta comprobar su ejecución.
 
-## 1.2. Cálculo de dominios (consulta 01)
 
-Expresión: `{ <v> | ∃c ∃a ∃m (vehiculo(v,c,a,m) ∧ c = 'Blanco') }`.
+**TRC alternativo para las cuatro semanas fijas (sin cuantificadores anidados):**
 
-En cálculo de dominios las variables v,c,a,m representan valores individuales (VIN, color, año, id_modelo). En el cálculo de tuplas v representa una fila completa y se proyecta v.vin. Los dos expresan el mismo conjunto; para esta consulta es más clara la notación de tuplas por los nombres de atributos. No hay pestaña DRC en RelaX; se entrega razonada.
+```text
+{ c.id_contrato | contrato(c) and exists p (pago_semanal(p) and p.id_contrato = c.id_contrato and p.num_semana = 1) and exists q (pago_semanal(q) and q.id_contrato = c.id_contrato and q.num_semana = 2) and exists r (pago_semanal(r) and r.id_contrato = c.id_contrato and r.num_semana = 3) and exists t (pago_semanal(t) and t.id_contrato = c.id_contrato and t.num_semana = 4) }
+```
 
-## 1.3. Una pregunta en tres lenguajes
+Es equivalente para el grupo semanas={1,2,3,4} y con la FK de pagos a contratos. Su ejecución no está comprobada. Si también bloquea el navegador, se documentará la limitación, sin atribuir resultados no observados.
 
-La consulta 05 reutiliza exactamente la división de prácticas 6–8.
 
 ```text
 (π id_contrato,num_semana (pago_semanal)) ÷ semanas
