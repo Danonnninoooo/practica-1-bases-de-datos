@@ -8,4 +8,26 @@ El script [reconstruir.sh](reconstruir.sh) borra y crea exclusivamente `practica
 
 La migración [003](migraciones/003-vistas.sql) añade un reporte de cuatro tablas, una vista de seguridad con datos básicos y una vista actualizable de vehículos. La prueba [03](consultas/03-pruebas-vistas.sql) verifica SELECT, rechazo de lectura directa y UPDATE seguido de ROLLBACK. La vista de seguridad no pretende anonimizar por completo los nombres, solo omite CURP, correo, domicilio y cuenta bancaria. Los permisos solo cambian en la base de laboratorio. PostgreSQL permite actualizar vistas simples de una tabla sin agregaciones ni agrupación, sujeto a permisos y restricciones de la tabla base. La vista de reporte con JOIN no es automáticamente actualizable. La vista de seguridad también es potencialmente actualizable por estructura, pero al rol de consulta solo se concede SELECT.
 
-Resultados de reconstrucción y pruebas: pendientes de ejecución local.
+## Resultados observados de 2.1
+
+El usuario ejecutó dos veces consecutivas `reconstruir.sh` en el contenedor local. Ambas salidas muestran `RECONSTRUCCION COMPLETA` y los mismos conteos de las 13 tablas. La segunda corrida confirma la base `practica912_lab`.
+
+| Tabla | Primera corrida | Segunda corrida |
+|---|---:|---:|
+| administrativo | 220 | 220 |
+| cliente | 240 | 240 |
+| cliente_telefono | 240 | 240 |
+| contrato | 240 | 240 |
+| empleado | 440 | 440 |
+| inspeccion | 720 | 720 |
+| mecanico | 220 | 220 |
+| modelo | 73 | 73 |
+| pago_semanal | 960 | 960 |
+| refaccion | 240 | 240 |
+| reparacion | 240 | 240 |
+| revision | 240 | 240 |
+| vehiculo | 240 | 240 |
+
+Evidencia observada en la captura de terminal del usuario; archivo `09-reconstruccion-base.png` y log `resultados-reconstruccion.txt` pendientes de incorporar desde el equipo local. La igualdad de conteos no implica por sí sola igualdad de todos los valores.
+
+Pruebas de vistas (2.2): pendientes de ejecución local.
