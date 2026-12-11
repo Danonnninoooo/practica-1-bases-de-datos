@@ -141,3 +141,7 @@ docker exec -i pg-curso psql -U postgres -d practica45 -X -v ON_ERROR_STOP=1 -P 
 ```
 
 El script es de solo lectura. En RelaX, cargar el grupo de 6–8 en Group Editor y ejecutar cada expresión en TRC. Guardar capturas y comparar todas las filas (el orden no es significativo). Si los datos locales difieren del grupo, volver a exportarlo. Registrar también la división en RA.
+
+## Avance observado posteriormente
+
+La consulta universal alternativa devolvió Honda, Hyundai, Kia, Mazda, Nissan, Toyota y Volkswagen en PostgreSQL (7 filas y cero diferencias frente a EXCEPT); el usuario reportó 7 filas en TRC. La división en álgebra relacional devolvió 240 filas, igual que SQL. La división en TRC aún no se ha comprobado por bloqueo del navegador; los conjuntos completos no se han cotejado a partir de exportaciones. Capturas a incorporar desde el equipo local.
