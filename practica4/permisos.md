@@ -69,3 +69,5 @@ Las migraciones 003, 007 y 008 se aplican después de la carga. La matriz anteri
 | registrar_renta y cerrar_renta | EXECUTE | Sin EXECUTE | EXECUTE |
 
 El dueño de los objetos sigue teniendo sus permisos implícitos. Los restantes permisos no se modifican en 008. Pruebas locales pendientes: [procedimientos](../practica9-12/procedimientos.md).
+
+La prueba de 008 terminó localmente con PROCEDIMIENTOS Y PERMISOS COMPROBADOS y restauró 240 contratos y 960 pagos; las aserciones del script comprobaron la denegación de escritura directa y la llamada permitida. Falta incorporar evidencia completa.

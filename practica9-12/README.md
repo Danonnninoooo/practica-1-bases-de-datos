@@ -21,4 +21,4 @@ Generative AI assisted in drafting code and documentation. Actual results, indiv
 
 - [Project triggers](disparadores.md): three row triggers and rollback tests completed locally; full evidence pending.
 
-- [Stored procedures and permissions](procedimientos.md): two procedures and restricted payment writes; execution pending.
+- [Stored procedures and permissions](procedimientos.md): two procedures and restricted payment writes tested locally; full evidence pending.

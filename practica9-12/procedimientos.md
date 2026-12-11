@@ -7,3 +7,7 @@ Ambos procedimientos SECURITY DEFINER se ejecutan con los permisos del propietar
 [Pruebas](consultas/06-pruebas-procedimientos.sql): se usa SET LOCAL ROLE (permisos efectivos, no autenticación independiente). Se espera 240 contratos y 960 pagos antes; 241 y 961 después de una llamada válida, los mismos conteos después de una llamada rechazada y cero contratos inválidos. El cierre incorrecto se rechaza y el correcto cambia el estado a CERRADO. ROLLBACK restaura los conteos originales. Las pruebas están pendientes de ejecución.
 
 La matriz original se actualiza mediante un apartado específico de la base de laboratorio en [permisos](../practica4/permisos.md).
+
+## Resultados observados
+
+La captura 18-procedimientos-permisos muestra el primer pago de 2300.00, 241 contratos y 961 pagos tras el alta, rechazo 23514 de fecha de pago anterior al inicio con cero contratos inválidos y conteos sin cambios, rechazo 22023 de cierre inválido, cierre válido el 2026-01-08 con un pago registrado, y ROLLBACK con 240 contratos y 960 pagos. El marcador PROCEDIMIENTOS Y PERMISOS COMPROBADOS indica que también se superaron las aserciones previas de permisos y rechazo de escritura directa del script ejecutado con ON_ERROR_STOP; sus mensajes iniciales no están visibles en la captura. Pendiente incorporar la captura y log completo desde el equipo local.
