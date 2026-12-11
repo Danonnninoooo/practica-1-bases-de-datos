@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Ejecutar exclusivamente contra el contenedor local pg-curso.
+# Ejecutar exclusivamente contra contenedores locales de laboratorio.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 db=practica912_lab
-container=pg-curso
+container="${CONTENEDOR:-pg-curso}"
+case "$container" in
+  pg-curso|pg-practicas912-ci) ;;
+  *) echo "Contenedor no autorizado: $container" >&2; exit 1 ;;
+esac
 run() { docker exec -i "$container" psql -X -v ON_ERROR_STOP=1 -P pager=off -U postgres -d "$db" "$@"; }
 echo "=== RECONSTRUCCION LOCAL: $container / $db ==="
 docker exec "$container" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres -c 'DROP DATABASE IF EXISTS practica912_lab;'
