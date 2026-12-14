@@ -10,7 +10,7 @@ Profesor: Gabriel Hurtado Avilés
 |---|---|
 | Página pública | [Semanal Autos](https://danonnninoooo.github.io/practica-1-bases-de-datos/) · [Aplicación en Render](https://semanal-autos.onrender.com/) |
 | Repositorio de prácticas | [Código y pruebas](https://github.com/Danonnninoooo/practica-1-bases-de-datos) |
-| Sismos de México | [Mapa de 2017 · M ≥ 7](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7) · [Código del mapa](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/tree/render-sismos) |
+| Sismos de México | [Mapa de 2017 · M ≥ 7](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7) · [Comparar M ≥ 7 y M ≥ 8](https://danonnninoooo.github.io/practica-1-bases-de-datos/mapas-2017.html) · [Código del mapa](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/tree/render-sismos) |
 | Observatorio | [Catálogos sísmicos](https://danonnninoooo.github.io/Seismic_Data_Geosciences/) |
 | Exposición del primer parcial | [Presentación](https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/exposicion/presentacion-del-proyecto.pdf) |
 
