@@ -62,6 +62,15 @@
   .btn:hover { background: #ffd333; }
   .cta p { color: var(--muted); margin-bottom: 20px; }
 
+  .project-lead { max-width: 74ch; color: var(--muted); margin-bottom: 24px; }
+  #proyecto .steps a { display: inline-block; padding: 3px 0; text-underline-offset: 3px; color: var(--road); }
+  .cta .repo-link { display: block; margin: 16px 0 0; }
+  @media (max-width: 700px) {
+    nav { flex-wrap: wrap; gap: 12px; }
+    nav div { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav a.link { margin-left: 0; }
+  }
+
   footer { background: var(--ink); color: #c7d3de; padding: 28px 0; font-size: .9rem; }
   @media (max-width: 560px) { .week { grid-template-columns: repeat(4, 1fr); } }
 </style>
@@ -75,7 +84,7 @@
       <div>
         <a class="link" href="#como">Cómo funciona</a>
         <a class="link" href="#autos">Autos</a>
-        <a class="link" href="#contacto">Contacto</a>
+        <a class="link" href="#proyecto">Proyecto</a>
       </div>
     </nav>
     <div class="hero">
@@ -130,17 +139,30 @@
     </div>
   </section>
 
+  <section id="proyecto">
+    <div class="wrap">
+      <h2>Proyecto de Bases de Datos</h2>
+      <p class="project-lead">El sistema relaciona clientes, vehículos y contratos para conservar el historial de rentas, pagos y revisiones.</p>
+      <div class="steps">
+        <div><h3>Integrantes</h3><p><a href="https://github.com/Danonnninoooo">Daniel Patiño Farias</a><br><a href="https://github.com/Zuzuuuu2729">Arath Sebastian Sanchez Valenzuela</a></p><p>ESCOM · IPN · 3CV4</p></div>
+        <div><h3>Semanal Autos</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/diagramas_BD.pdf">Modelo EER (PDF)</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/exposicion/modelo-relacional.md">Modelo relacional actualizado</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/practica3/sql/esquema.sql">Esquema SQL</a></p></div>
+        <div><h3>Sismos de México</h3><p><a href="https://sismos-mexico.onrender.com/?anio=2017&amp;magnitud=7">Mapa de 2017 · M ≥ 7</a><br><a href="https://danonnninoooo.github.io/Seismic_Data_Geosciences/">Observatorio de catálogos</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/practica9-12/consultas/sismos-analiticas.sql">Consultas del mapa</a></p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta" id="contacto">
     <div class="wrap">
-      <h2>Empieza esta semana</h2>
-      <p>Esta página es la portada del sistema terminado: la base de datos y el sistema completo viven en el repositorio del proyecto.</p>
-      <a class="btn" href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Ver el repositorio</a>
+      <h2>Prueba Semanal Autos</h2>
+      <p>Consulta la disponibilidad y registra un cliente ficticio con el acceso de demostración.</p>
+      <a class="btn" href="https://semanal-autos.onrender.com/">Abrir la aplicación</a>
+      <a class="repo-link" href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Ver el repositorio</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Proyecto de Bases de Datos, ESCOM-IPN, grupo 3CV4. Daniel Patiño Farias, Arath Sebastian Sanchez Valenzuela y Alejandro Rivas Ramirez.</div>
+  <div class="wrap">Bases de Datos · ESCOM · IPN · 3CV4 · 2027-1</div>
 </footer>
 
 </body>

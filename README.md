@@ -8,19 +8,18 @@ Profesor: Gabriel Hurtado Avilés
 
 | Elemento | Dirección |
 |---|---|
-| Landing page (GitHub Pages) | [COMPLETAR cuando exista] |
-| Proyecto asignado: Sismos (fork) | [COMPLETAR] |
-| Versión publicada de Sismos | [COMPLETAR] |
-| Commit con el que se levantó Sismos | [COMPLETAR] |
-| Presentación (PDF) | [COMPLETAR: exposicion/presentacion.pdf] |
+| Página pública | [Semanal Autos](https://danonnninoooo.github.io/practica-1-bases-de-datos/) · [Aplicación en Render](https://semanal-autos.onrender.com/) |
+| Repositorio de prácticas | [Código y pruebas](https://github.com/Danonnninoooo/practica-1-bases-de-datos) |
+| Sismos de México | [Mapa de 2017 · M ≥ 7](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7) · [Código del mapa](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/tree/render-sismos) |
+| Observatorio | [Catálogos sísmicos](https://danonnninoooo.github.io/Seismic_Data_Geosciences/) |
+| Exposición del primer parcial | [Presentación](https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/exposicion/presentacion-del-proyecto.pdf) |
 
-## Integrantes
+## Equipo de la entrega final
 
 | Integrante | Usuario GitHub | Participación |
 |---|---|---|
-| Daniel Patiño Farias | Danonnninoooo | Modelo EER, esquema.sql, pruebas de restricciones, diagrama relacional, diccionario de datos, transformación, proyecto asignado (Sismos) |
-| Arath Sebastian Sanchez Valenzuela | Zuzuuuu2729 | Revisión y fusión de Pull Requests |
-| Alejandro Rivas Ramirez | [sin usuario en el repositorio] | Sin participación en el repositorio a la fecha. |
+| [Daniel Patiño Farias](https://github.com/Danonnninoooo) | [@Danonnninoooo](https://github.com/Danonnninoooo) | [Esquema SQL](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/386c38ebf61ab73a5a13ae88ebdf3b0908e6ad14), [aplicación web](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/b7ab566a8e879640c7c9c83a13f6f8584f299f89), pruebas, documentación y montaje de Sismos. |
+| [Arath Sebastian Sanchez Valenzuela](https://github.com/Zuzuuuu2729) | [@Zuzuuuu2729](https://github.com/Zuzuuuu2729) | [Presentación del proyecto](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/6254c8a293d204a142daa2d5352647306d1a9062) e [integración de cambios](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/5). |
 
 ## Proyecto propio
 
@@ -48,9 +47,9 @@ PostgreSQL 16 en contenedor Docker, configurado en [entorno/compose.yaml](entorn
 - Marca, nombre y litros del motor pasaron a MODELO.
 - Se agregó la jerarquía EMPLEADO (mecánico / administrativo) y la ternaria reparación.
 
-## Issues de propuestas de mejora
+## Propuestas de mejora
 
-[COMPLETAR: enlaces a los issues]
+[Análisis del manuscrito R3 y propuestas de validación y cobertura](https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/practica6-8/sismos/manuscrito-r3.md).
 
 ## Uso de inteligencia artificial generativa
 
