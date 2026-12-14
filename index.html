@@ -78,6 +78,14 @@
   .form-intro { color:var(--muted); max-width:78ch; margin-bottom:22px; }
   @media (max-width:650px) { .form-grid {grid-template-columns:1fr;} .form-card {padding:18px;} }
 
+  .project-lead { max-width: 74ch; color: var(--muted); margin-bottom: 24px; }
+  #proyecto .steps a { display: inline-block; padding: 3px 0; text-underline-offset: 3px; color: var(--road); }
+  @media (max-width: 700px) {
+    nav { flex-wrap: wrap; gap: 12px; }
+    nav div { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav a.link { margin-left: 0; }
+  }
+
   footer { background: var(--ink); color: #c7d3de; padding: 28px 0; font-size: .9rem; }
   @media (max-width: 560px) { .week { grid-template-columns: repeat(4, 1fr); } }
 </style>
@@ -180,26 +188,26 @@
 
   <section id="proyecto">
     <div class="wrap">
-      <h2>Proyecto de Bases de Datos — Renta semanal de vehículos</h2>
-      <p class="form-intro">El problema consiste en organizar clientes, vehículos, contratos, pagos semanales y mantenimiento sin duplicar rentas vigentes ni perder el historial de reparaciones.</p>
+      <h2>Proyecto de Bases de Datos</h2>
+      <p class="project-lead">El sistema relaciona clientes, vehículos y contratos para conservar el historial de rentas, pagos y revisiones.</p>
       <div class="steps">
-        <div><h3>Integrantes</h3><p>Daniel Patiño Farias<br>Arath Sebastian Sanchez Valenzuela<br>Alejandro Rivas Ramirez</p><p>ESCOM-IPN · 3CV4</p></div>
-        <div><h3>Diseño de la base</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/diagramas_BD.pdf">Diagramas del proyecto (PDF)</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/practica3/proyecto-propio/diagrama-relacional.png">Diagrama relacional</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/rescate-practicas-4-5/practica3/sql/esquema.sql">Esquema SQL</a></p></div>
-        <div><h3>Repositorios</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Semanal Autos</a><br><a href="https://github.com/Danonnninoooo/Seismic-Data-Visualization-System">Sismos — almacén PostgreSQL</a><br><a href="https://danonnninoooo.github.io/Seismic_Data_Geosciences/">Observatorio publicado (fork)</a></p></div>
+        <div><h3>Integrantes</h3><p><a href="https://github.com/Danonnninoooo">Daniel Patiño Farias</a><br><a href="https://github.com/Zuzuuuu2729">Arath Sebastian Sanchez Valenzuela</a></p><p>ESCOM · IPN · 3CV4</p></div>
+        <div><h3>Semanal Autos</h3><p><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/diagramas_BD.pdf">Modelo EER (PDF)</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/exposicion/modelo-relacional.md">Modelo relacional actualizado</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/practica3/sql/esquema.sql">Esquema SQL</a></p></div>
+        <div><h3>Sismos de México</h3><p><a href="https://sismos-mexico.onrender.com/?anio=2017&amp;magnitud=7">Mapa de 2017 · M ≥ 7</a><br><a href="https://danonnninoooo.github.io/Seismic_Data_Geosciences/">Observatorio de catálogos</a><br><a href="https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/practica9-12/consultas/sismos-analiticas.sql">Consultas del mapa</a></p></div>
       </div>
     </div>
   </section>
   <section class="cta" id="contacto">
     <div class="wrap">
       <h2>Empieza esta semana</h2>
-      <p>El registro se demuestra en la versión local con Docker y PostgreSQL. GitHub Pages muestra la portada; las claves de acceso solo se guardan en el servidor.</p>
+      <p>Consulta el código del formulario, las consultas SQL y las pruebas de los dos proyectos.</p>
       <a class="btn" href="https://github.com/Danonnninoooo/practica-1-bases-de-datos">Ver el repositorio</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Proyecto de Bases de Datos, ESCOM-IPN, grupo 3CV4. Daniel Patiño Farias, Arath Sebastian Sanchez Valenzuela y Alejandro Rivas Ramirez.</div>
+  <div class="wrap">Bases de Datos · ESCOM · IPN · 3CV4 · 2027-1</div>
 </footer>
 
 
