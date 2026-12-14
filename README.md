@@ -20,12 +20,12 @@ Sistema de renta semanal de vehículos: administración de clientes, vehículos,
 
 ---
 
-## Acceso rápido · Segundo parcial
+## Aplicaciones y evidencias
 
 | Proyecto | Aplicación | Código y documentación |
 |---|---|---|
 | **Semanal Autos** | [Abrir aplicación en Render](https://semanal-autos.onrender.com/) | [Backend Flask](web/app.py) · [Montaje](web/README.md) |
-| **Sismos México** | [Abrir mapa en Render](https://sismos-mexico.onrender.com/) | [Fork PHP/PostgreSQL](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/tree/render-sismos) · [Consultas](practica6-8/sismos/consultas.md) |
+| **Sismos México** | [Mapa de 2017 · M ≥ 7](https://sismos-mexico.onrender.com/?anio=2017&magnitud=7) | [Fork PHP/PostgreSQL](https://github.com/Danonnninoooo/Seismic-Data-Visualization-System/tree/render-sismos) · [Consultas](practica6-8/sismos/consultas.md) |
 | **Observatorio sísmico R3** | [Abrir observatorio en GitHub Pages](https://danonnninoooo.github.io/Seismic_Data_Geosciences/) | [Fork actualizado](https://github.com/Danonnninoooo/Seismic_Data_Geosciences) · [Montaje y SQL/RelaX](practica6-8/sismos/observatorio-actual.md) |
 
 ### [→ ABRIR ÍNDICE DE EXPOSICIÓN](exposicion/README.md)
@@ -78,18 +78,19 @@ La fuente de modelos es NHTSA/vPIC; los vehículos, identificadores y clientes d
 
 ## Integrantes
 
-| Integrante | GitHub | Aportaciones registradas previamente |
+Equipo de la entrega final del grupo 3CV4.
+
+| Integrante | GitHub | Aportaciones documentadas |
 |---|---|---|
-| Daniel Patiño Farias | [Danonnninoooo](https://github.com/Danonnninoooo) | Modelo, esquema, pruebas, documentación, landing y montaje de Sismos. |
-| Arath Sebastian Sanchez Valenzuela | [Zuzuuuu2729](https://github.com/Zuzuuuu2729) | Presentación, revisión y fusión de Pull Requests. |
-| Alejandro Rivas Ramirez | [AlejandrRrz](https://github.com/AlejandrRrz) | Aportaciones pendientes de precisar por el equipo. |
+| [Daniel Patiño Farias](https://github.com/Danonnninoooo) | [@Danonnninoooo](https://github.com/Danonnninoooo) | [Esquema SQL](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/386c38ebf61ab73a5a13ae88ebdf3b0908e6ad14), [aplicación web](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/b7ab566a8e879640c7c9c83a13f6f8584f299f89), pruebas, documentación y montaje de Sismos. |
+| [Arath Sebastian Sanchez Valenzuela](https://github.com/Zuzuuuu2729) | [@Zuzuuuu2729](https://github.com/Zuzuuuu2729) | [Presentación del proyecto](https://github.com/Danonnninoooo/practica-1-bases-de-datos/commit/6254c8a293d204a142daa2d5352647306d1a9062) e [integración de cambios](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/5). |
 
 ## Referencias y entrega
 
 - [Manuscrito R3 y dos propuestas de mejora](practica6-8/sismos/manuscrito-r3.md).
 - [Presentación del primer parcial](exposicion/presentacion-del-proyecto.pdf) y [fichas de artículos](exposicion/fichas-articulos.md).
-- [Landing original en GitHub Pages](https://danonnninoooo.github.io/practica-1-bases-de-datos/).
-- [Pull Request de integración #9](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/9).
+- [Página pública en GitHub Pages](https://danonnninoooo.github.io/practica-1-bases-de-datos/).
+- [Prácticas 4 a 8 y segundo parcial](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/9) · [Prácticas 9 a 12](https://github.com/Danonnninoooo/practica-1-bases-de-datos/pull/10).
 
-**Cierre pendiente:** subir evidencias remotas restantes, verificar ambas aplicaciones con Docker detenido, confirmar revisión/fusión de cambios, preparar grabación de respaldo y verificar aportaciones reales y presentación del segundo parcial. No se afirma que todos los requisitos de cada práctica estén concluidos.
+**Entrega final.** [Guía del curso](https://github.com/gabrielhuav/DB-Coursework-2027-1/blob/main/PROJECT_3.md) · [Índice de exposición](https://github.com/Danonnninoooo/practica-1-bases-de-datos/blob/main/exposicion/README.md).
 
